@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ADS - arquitetura orientada por ontologias
 
 Projeto 1 de Arquitetura e Desenho de Software: conhecimento sobre horários,
@@ -346,3 +347,7 @@ demorar a abrir devido ao volume.
 
 `data/raw/` e `ontology/ads_completo.owl` continuam excluídos do Git. Nenhum
 script faz commit, push, instalação de plugins ou publicação automática.
+=======
+# Gestao_Horarios
+Projeto de Arquitetura e Desenho de Software - Gestão de Horários do ISCTE
+>>>>>>> 99a031e34df5d4f4cbb1abdff63af22f3c52ff47
