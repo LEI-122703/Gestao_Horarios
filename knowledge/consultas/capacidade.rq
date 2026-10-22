@@ -1,0 +1,14 @@
+PREFIX ads: <https://example.org/ads/iscte#>
+
+# Auditoria de dados conhecidos, não inferência OWL/SWRL.
+# A aplicação identifica separadamente ausências, ambiguidades e valores inválidos.
+# Esta consulta fornece a decisão e o excesso para as linhas com dados suficientes.
+SELECT ?aula ?resultado ?excesso
+WHERE {
+    ?aula a ads:Aula ; ads:ocorreEm ?sala ; ads:inscritosTurno ?inscritos .
+    ?sala a ads:Sala ; ads:capacidadeNormal ?capacidade .
+    FILTER (isNumeric(?inscritos) && isNumeric(?capacidade))
+    BIND (?inscritos > ?capacidade AS ?ultrapassa)
+    BIND (IF(?ultrapassa, "Violação", "Conforme") AS ?resultado)
+    BIND (IF(?ultrapassa, ?inscritos - ?capacidade, 0) AS ?excesso)
+}

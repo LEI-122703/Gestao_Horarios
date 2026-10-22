@@ -1,0 +1,118 @@
+@prefix ads: <https://example.org/ads/iscte#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix swrla: <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#> .
+
+<https://example.org/ads/iscte> a owl:Ontology ;
+    rdfs:label "Ontologia ADS - ISCTE"@pt ;
+    rdfs:comment "Modelo conceptual independente dos CSV. Regras e consultas são compostas localmente na geração, sem owl:imports."@pt .
+
+# Conceitos. Os papéis de professor e responsável podem coincidir na mesma pessoa.
+ads:Pessoa a owl:Class ; owl:disjointWith ads:Aula, ads:Sala .
+ads:Professor a owl:Class ; rdfs:subClassOf ads:Pessoa .
+ads:ResponsavelHorario a owl:Class ; rdfs:subClassOf ads:Pessoa .
+ads:Curso a owl:Class .
+ads:UnidadeExecucao a owl:Class ;
+    rdfs:comment "Mantém o conceito e IRI da origem. Não se inventa uma UnidadeCurricular abstrata nem uma edição anual a partir da designação."@pt .
+ads:Turno a owl:Class .
+ads:Turma a owl:Class .
+ads:Horario a owl:Class ;
+    rdfs:comment "Organização de aulas; as suas versões permitem identificar estados a comparar."@pt .
+ads:VersaoHorario a owl:Class ; owl:disjointWith ads:Horario .
+ads:Regra a owl:Class .
+ads:PedidoAlteracao a owl:Class ;
+    rdfs:comment "Pedido de alteração de aulas, associado a uma versão de referência e, quando aplicável, a uma sala pretendida. Não altera automaticamente o horário."@pt .
+ads:CriterioQualidade a owl:Class ;
+    rdfs:comment "Critério para avaliar versões de horários. Não se atribuem pontuações nem pesos sem uma política de avaliação definida."@pt .
+ads:CaracteristicaSala a owl:Class .
+ads:Violacao a owl:Class ; owl:disjointWith ads:Aula, ads:Sala, ads:Regra .
+ads:ViolacaoCapacidade a owl:Class ; rdfs:subClassOf ads:Violacao .
+ads:AulaSobrelotada a owl:Class ; rdfs:subClassOf ads:Aula ;
+    rdfs:comment "Classificação concluída pela regra SWRL quando há inscritos e capacidade conhecidos. Não é escrita pela auditoria operacional."@pt .
+
+# Restrições de classe: condições lógicas sob a hipótese do mundo aberto.
+ads:Aula a owl:Class ;
+    owl:disjointWith ads:Sala, ads:Edificio ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty ads:temTurno ; owl:someValuesFrom ads:Turno ],
+        [ a owl:Restriction ; owl:onProperty ads:pertenceAHorario ; owl:someValuesFrom ads:Horario ],
+        [ a owl:Restriction ; owl:onProperty ads:ocorreEm ; owl:allValuesFrom ads:Sala ],
+        [ a owl:Restriction ; owl:onProperty ads:ocorreEm ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ads:Sala ] .
+ads:Sala a owl:Class ;
+    owl:disjointWith ads:Edificio ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ads:localizadaEm ;
+                     owl:someValuesFrom ads:Edificio ] ;
+    rdfs:comment "Uma sala física situa-se num edifício. A sua identidade pode ser desconhecida; a ausência da asserção não é uma contradição nem autoriza inventar o edifício."@pt .
+ads:Edificio a owl:Class .
+
+# Relações existentes: IRIs conservados.
+ads:pertenceACurso a owl:ObjectProperty ; rdfs:domain ads:Turno ; rdfs:range ads:Curso .
+ads:eDeUnidade a owl:ObjectProperty ; rdfs:domain ads:Turno ; rdfs:range ads:UnidadeExecucao .
+ads:temTurno a owl:ObjectProperty ; rdfs:domain ads:Aula ; rdfs:range ads:Turno ;
+    owl:inverseOf ads:temAula .
+ads:temAula a owl:ObjectProperty ; rdfs:domain ads:Turno ; rdfs:range ads:Aula .
+ads:temTurma a owl:ObjectProperty ; rdfs:domain ads:Aula ; rdfs:range ads:Turma .
+ads:ocorreEm a owl:ObjectProperty ; rdfs:domain ads:Aula ; rdfs:range ads:Sala ;
+    owl:inverseOf ads:recebeAula .
+ads:recebeAula a owl:ObjectProperty ; rdfs:domain ads:Sala ; rdfs:range ads:Aula .
+ads:localizadaEm a owl:ObjectProperty ; rdfs:domain ads:Sala ; rdfs:range ads:Edificio ;
+    owl:inverseOf ads:contemSala .
+ads:contemSala a owl:ObjectProperty ; rdfs:domain ads:Edificio ; rdfs:range ads:Sala .
+ads:pertenceAHorario a owl:ObjectProperty ; rdfs:domain ads:Aula ; rdfs:range ads:Horario ;
+    owl:inverseOf ads:incluiAula .
+ads:incluiAula a owl:ObjectProperty ; rdfs:domain ads:Horario ; rdfs:range ads:Aula .
+ads:temVersao a owl:ObjectProperty ; rdfs:domain ads:Horario ; rdfs:range ads:VersaoHorario ;
+    owl:inverseOf ads:versaoDe .
+ads:versaoDe a owl:ObjectProperty ; rdfs:domain ads:VersaoHorario ; rdfs:range ads:Horario .
+ads:pertenceAVersao a owl:ObjectProperty ; rdfs:domain ads:Aula ; rdfs:range ads:VersaoHorario ;
+    owl:inverseOf ads:incluiAulaNaVersao .
+ads:incluiAulaNaVersao a owl:ObjectProperty ; rdfs:domain ads:VersaoHorario ; rdfs:range ads:Aula .
+ads:temCaracteristica a owl:ObjectProperty ; rdfs:domain ads:Sala ; rdfs:range ads:CaracteristicaSala .
+
+# Pessoas, pedidos e critérios: sem indivíduos inventados na importação real.
+ads:leciona a owl:ObjectProperty ; rdfs:domain ads:Professor ; rdfs:range ads:Aula ;
+    owl:inverseOf ads:lecionadaPor .
+ads:lecionadaPor a owl:ObjectProperty ; rdfs:domain ads:Aula ; rdfs:range ads:Professor .
+ads:gereHorario a owl:ObjectProperty ; rdfs:domain ads:ResponsavelHorario ; rdfs:range ads:Horario ;
+    owl:inverseOf ads:geridoPor .
+ads:geridoPor a owl:ObjectProperty ; rdfs:domain ads:Horario ; rdfs:range ads:ResponsavelHorario .
+ads:solicitaAlteracao a owl:ObjectProperty ; rdfs:domain ads:Pessoa ; rdfs:range ads:PedidoAlteracao ;
+    owl:inverseOf ads:solicitadaPor .
+ads:solicitadaPor a owl:ObjectProperty ; rdfs:domain ads:PedidoAlteracao ; rdfs:range ads:Pessoa .
+ads:afetaAula a owl:ObjectProperty ; rdfs:domain ads:PedidoAlteracao ; rdfs:range ads:Aula ;
+    owl:inverseOf ads:afetadaPorPedido .
+ads:afetadaPorPedido a owl:ObjectProperty ; rdfs:domain ads:Aula ; rdfs:range ads:PedidoAlteracao .
+ads:salaPretendida a owl:ObjectProperty ; rdfs:domain ads:PedidoAlteracao ; rdfs:range ads:Sala .
+ads:referenteAVersao a owl:ObjectProperty ; rdfs:domain ads:PedidoAlteracao ; rdfs:range ads:VersaoHorario .
+ads:avaliaVersao a owl:ObjectProperty ; rdfs:domain ads:CriterioQualidade ; rdfs:range ads:VersaoHorario ;
+    owl:inverseOf ads:avaliadaPor .
+ads:avaliadaPor a owl:ObjectProperty ; rdfs:domain ads:VersaoHorario ; rdfs:range ads:CriterioQualidade .
+
+# Evidência da auditoria: a violação é um indivíduo distinto da aula e da sala.
+ads:violacaoDaAula a owl:ObjectProperty ; rdfs:domain ads:Violacao ; rdfs:range ads:Aula .
+ads:violacaoNaSala a owl:ObjectProperty ; rdfs:domain ads:ViolacaoCapacidade ; rdfs:range ads:Sala .
+ads:violaRegra a owl:ObjectProperty ; rdfs:domain ads:Violacao ; rdfs:range ads:Regra .
+
+# Propriedades de dados existentes e respetivos tipos.
+ads:nome a owl:DatatypeProperty ; rdfs:domain ads:UnidadeExecucao ; rdfs:range xsd:string .
+ads:codigo a owl:DatatypeProperty ; rdfs:domain ads:Turno ; rdfs:range xsd:string .
+ads:capacidadeNormal a owl:DatatypeProperty ; rdfs:domain ads:Sala ; rdfs:range xsd:integer .
+ads:capacidadeExame a owl:DatatypeProperty ; rdfs:domain ads:Sala ; rdfs:range xsd:integer .
+ads:lotacaoReportada a owl:DatatypeProperty ; rdfs:domain ads:Aula ; rdfs:range xsd:integer .
+ads:inscritosTurno a owl:DatatypeProperty ; rdfs:domain ads:Aula ; rdfs:range xsd:integer .
+ads:dataAula a owl:DatatypeProperty ; rdfs:domain ads:Aula ; rdfs:range xsd:date .
+ads:horaInicio a owl:DatatypeProperty ; rdfs:domain ads:Aula ; rdfs:range xsd:time .
+ads:horaFim a owl:DatatypeProperty ; rdfs:domain ads:Aula ; rdfs:range xsd:time .
+ads:diaSemana a owl:DatatypeProperty ; rdfs:domain ads:Aula ; rdfs:range xsd:string .
+ads:caracteristicaPedida a owl:DatatypeProperty ; rdfs:domain ads:Aula ; rdfs:range xsd:string .
+ads:caracteristicaReal a owl:DatatypeProperty ; rdfs:domain ads:Aula ; rdfs:range xsd:string .
+ads:inscritosObservados a owl:DatatypeProperty ; rdfs:domain ads:ViolacaoCapacidade ; rdfs:range xsd:integer .
+ads:capacidadeObservada a owl:DatatypeProperty ; rdfs:domain ads:ViolacaoCapacidade ; rdfs:range xsd:integer .
+ads:excesso a owl:DatatypeProperty ; rdfs:domain ads:ViolacaoCapacidade ; rdfs:range xsd:integer .
+ads:descricaoViolacao a owl:DatatypeProperty ; rdfs:domain ads:Violacao ; rdfs:range xsd:string .
+
+# Metadado reconhecido pelo SWRLAPI; declarar não significa executar um motor.
+swrla:isRuleEnabled a owl:AnnotationProperty .

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+.vscode/
+.env
+.DS_Store
+# Dados completos (não publicar automaticamente; manter apenas amostras)
+data/raw/
+# Exportação integral gerada a partir de dados de origem
+ontology/ads_completo.owl
+tmp/
