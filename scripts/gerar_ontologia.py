@@ -1,18 +1,19 @@
-"""Lê os CSV do ISCTE e gera ads_teste.owl e ads_completo.owl."""
+"""Lê modelo.owl e gera apenas horarios.owl com os indivíduos dos CSV do ISCTE."""
 import argparse
 import csv
+from collections import Counter
 from datetime import date, datetime, timedelta
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from rdflib import Graph, Literal, XSD
+from rdflib import Literal, XSD
 
 # Os testes importam este módulo; a linha de comandos executa-o diretamente.
 if __package__:
-    from .modelo_ontologia import BASE, ROOT, load_knowledge, make, stable_id
+    from .modelo_ontologia import BASE, ROOT, load_model, make, slug, stable_id
     from .validar_capacidade import materialize_violations, write_report
 else:
-    from modelo_ontologia import BASE, ROOT, load_knowledge, make, stable_id
+    from modelo_ontologia import BASE, ROOT, load_model, make, slug, stable_id
     from validar_capacidade import materialize_violations, write_report
 
 
@@ -201,13 +202,16 @@ def load_classes(graph, filename, limite=None):
 
         unit_id = stable_id(course, unit)
         turno_id = stable_id(course, unit, turn)
-        unit_node = make(graph, "UnidadeExecucao", unit_id, unit)
+        # Conserva os IRIs dos indivíduos anteriores; o tipo é o da classe
+        # UnidadeCurricular já existente no modelo validado no Protégé.
+        unit_node = make(graph, "UnidadeCurricular", unit_id, unit, iri_prefix="unidadeexecucao")
         turno = make(graph, "Turno", turno_id, turn)
         graph.add((turno, BASE.eDeUnidade, unit_node))
         graph.add((turno, BASE.codigo, Literal(turn)))
         if course:
             curso = make(graph, "Curso", course, course)
             graph.add((turno, BASE.pertenceACurso, curso))
+            graph.add((curso, BASE.temUnidadeExecucao, unit_node))
 
         # Usa todas as colunas, em ordem fixa, para identificar o conteúdo.
         signature_parts = []
@@ -299,7 +303,8 @@ def add_controlled_scenarios(graph, extended=True):
         if not extended and key not in ("valida", "sobrelotada", "sem-capacidade"):
             continue
         aula = make(graph, "Aula", f"demo-{key}", title)
-        unidade = make(graph, "UnidadeExecucao", f"demo-{key}", f"UC de demonstração {key}")
+        unidade = make(graph, "UnidadeCurricular", f"demo-{key}", f"UC de demonstração {key}",
+                       iri_prefix="unidadeexecucao")
         turno = make(graph, "Turno", f"demo-{key}", f"Turno {key}")
         graph.add((turno, BASE.eDeUnidade, unidade))
         graph.add((aula, BASE.temTurno, turno))
@@ -316,51 +321,150 @@ def add_controlled_scenarios(graph, extended=True):
     return graph
 
 
-def build_controlled_ontology():
-    """Primeira etapa: conhecimento e três exemplos, sem abrir qualquer CSV."""
-    graph = load_knowledge()
+def build_controlled_ontology(model_path=None):
+    """Cria três exemplos apenas em memória, sem abrir qualquer CSV."""
+    graph = load_model(model_path)
     add_controlled_scenarios(graph, extended=False)
     results = materialize_violations(graph)
     return graph, results
 
 
-def build_ontology(horarios, salas, limite=None, controlled=False, knowledge_dir=None):
-    """Carrega conhecimento definido previamente e importa apenas indivíduos."""
-    graph = load_knowledge(knowledge_dir)
+def build_ontology(horarios, salas, limite=None, model_path=None):
+    """Lê o OWL conceptual já gravado e acrescenta os indivíduos dos CSV."""
+    graph = load_model(model_path)
     load_rooms(graph, salas)
     count = load_classes(graph, horarios, limite)
-    if controlled:
-        add_controlled_scenarios(graph)
     results = materialize_violations(graph)
     return graph, count, results
 
 
-def generate_ontologies(horarios, salas, amostra=100):
+def build_sample_ontology(horarios, salas, limite=100, model_path=None):
+    """Mantém a amostra e os seis cenários de regressão fora dos OWL finais."""
+    graph, count, _ = build_ontology(horarios, salas, limite, model_path)
+    add_controlled_scenarios(graph)
+    results = materialize_violations(graph)
+    return graph, count, results
+
+
+def write_quality_report(horarios, salas, results, destination):
+    """Regenera o Markdown de qualidade com os leitores e conversões da importação."""
+    lessons = list(csv_rows(horarios))
+    rooms = list(csv_rows(salas))
+    without_date = [line for line, row in enumerate(lessons, 2) if not row.get("Dia")]
+    without_room = [line for line, row in enumerate(lessons, 2) if not row.get("Sala da aula")]
+    invalid_dates = [line for line, row in enumerate(lessons, 2)
+                     if row.get("Dia") and as_date(row["Dia"]) is None]
+    catalog = {row["Nome sala"] for row in rooms if row.get("Nome sala")}
+    referenced = Counter(row["Sala da aula"] for row in lessons if row.get("Sala da aula"))
+    missing_rooms = sorted(set(referenced) - catalog)
+    collisions = {}
+    categories = {"Sala": list(catalog)}
+    for cls, column in (("Curso", "Curso"), ("Turno", "Turno"),
+                        ("Turma", "Turma"), ("UC", "Unidade de execução")):
+        categories[cls] = [row.get(column, "") for row in lessons]
+    for cls, names in categories.items():
+        by_slug = {}
+        for name in names:
+            if name:
+                by_slug.setdefault(slug(name), set()).add(name)
+        collisions[cls] = sum(len(values) > 1 for values in by_slug.values())
+    stats = {
+        "aulas": len(lessons), "sem_data": len(without_date),
+        "datas_invalidas": len(invalid_dates), "sem_sala": len(without_room),
+        "registos_catalogo": len(rooms), "salas_catalogo": len(catalog),
+        "salas_referenciadas": len(referenced),
+        "salas_referenciadas_no_catalogo": len(set(referenced) & catalog),
+        "salas_ontologia": len(catalog | set(referenced)),
+        "salas_fora_catalogo": {name: referenced[name] for name in missing_rooms},
+        "linhas_sem_data": without_date, "linhas_datas_invalidas": invalid_dates,
+        "colisoes_slug": collisions,
+        "resultados": dict(Counter(row["resultado"] for row in results)),
+    }
+    names = []
+    for source in (horarios, salas):
+        path = Path(source).resolve()
+        try:
+            path = path.relative_to(ROOT)
+        except ValueError:
+            pass
+        names.append(path.as_posix())
+    lines = ["# Relatório de qualidade dos dados", "",
+             f"Análise de `{names[0]}` e `{names[1]}`, com o mesmo leitor CSV e "
+             "as mesmas conversões da importação. Este relatório é regenerado automaticamente.", "",
+             "A auditoria executa `knowledge/consultas/capacidade.rq` por RDFLib. "
+             "Os resultados não são inferência OWL/SWRL; `AulaSobrelotada` depende de um motor compatível.", "",
+             "## Resumo", ""]
+    for key, label in (("aulas", "Registos de aulas no CSV"),
+                       ("sem_data", "Aulas com Dia vazio"),
+                       ("datas_invalidas", "Datas não vazias que falharam a conversão"),
+                       ("sem_sala", "Aulas sem sala atribuída"),
+                       ("registos_catalogo", "Registos do catálogo de salas"),
+                       ("salas_catalogo", "Salas distintas no catálogo"),
+                       ("salas_referenciadas", "Salas distintas referenciadas nos horários"),
+                       ("salas_referenciadas_no_catalogo", "Salas referenciadas existentes no catálogo"),
+                       ("salas_ontologia", "Salas distintas representadas na ontologia")):
+        lines.append(f"- {label}: **{stats[key]}**.")
+    lines += ["", "## Datas ausentes ou inválidas", "",
+              f"Datas não vazias convertidas: {len(lessons) - len(without_date) - len(invalid_dates)}.",
+              "Linhas com Dia vazio (incluindo o cabeçalho na numeração): "
+              + (", ".join(str(line) for line in without_date) or "nenhuma") + ".",
+              "Linhas com data não vazia inválida: "
+              + (", ".join(str(line) for line in invalid_dates) or "nenhuma") + ".", ""]
+    for line in without_date[:5]:
+        row = lessons[line - 2]
+        lines.append(f"- `horarios.csv:{line}`: curso `{row.get('Curso', '')}`, "
+                     f"turno `{row.get('Turno', '')}`, fim `{row.get('Fim', '')}`.")
+    lines += ["", "Não se deduzem datas a partir do dia da semana ou de outras aulas; "
+              "as lacunas permanecem ausentes.", "", "## Salas e capacidades", "",
+              "Exemplos de linhas sem sala: "
+              + (", ".join(str(line) for line in without_room[:5]) or "nenhuma") + ".",
+              "O importador conserva essas aulas e omite `ocorreEm` quando a sala está vazia. "
+              "A auditoria trata os dados insuficientes como indeterminados, sem criar violações.", ""]
+    for name in missing_rooms:
+        first = next(line for line, row in enumerate(lessons, 2) if row.get("Sala da aula") == name)
+        lines.append(f"- `{name}` não consta do catálogo: {referenced[name]} aulas; "
+                     f"primeira referência em `horarios.csv:{first}`. As capacidades do catálogo são desconhecidas.")
+    lines += ["", "`Lotação` é conservada como `lotacaoReportada` e não substitui "
+              "a capacidade normal desconhecida do catálogo.", "", "## Identificadores e colisões", "",
+              "Os CSV não fornecem um identificador imutável da ocorrência. Os códigos de turno "
+              "não identificam isoladamente uma aula. Os IDs das aulas usam todas as colunas e "
+              "um sufixo para preservar linhas duplicadas; mudar o conteúdo altera o ID.",
+              "Colisões de slug entre designações distintas observadas: "
+              + "; ".join(f"{name}: {count}" for name, count in collisions.items()) + ".", "",
+              "## Resultados da auditoria operacional", ""]
+    for status in ("Conforme", "Violação", "Indeterminado"):
+        lines.append(f"- {status}: **{stats['resultados'].get(status, 0)}** aulas.")
+    lines += ["", "A comparação é `inscritosTurno > capacidadeNormal`; os dados de origem "
+              "não são corrigidos ou completados. O detalhe está em "
+              "[resultados de capacidade](generated/violacoes_capacidade.csv).", ""]
+    destination = Path(destination)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text("\n".join(lines), encoding="utf-8")
+    return stats
+
+
+def generate_ontology(horarios, salas, amostra=100):
     if amostra < 0:
         raise ValueError("O tamanho da amostra não pode ser negativo.")
 
-    outputs = []
-    configurations = (
-        ("ads_teste.owl", amostra, True, "capacidade_teste.csv"),
-        ("ads_completo.owl", None, False, "violacoes_capacidade.csv"),
-    )
-    for filename, limit, controlled, report in configurations:
-        graph, count, results = build_ontology(horarios, salas, limit, controlled)
-        path = ROOT / "ontology" / filename
-        path.parent.mkdir(parents=True, exist_ok=True)
-        graph.serialize(destination=path, format="xml")
-        write_report(results, ROOT / "reports" / report)
+    graph, count, results = build_ontology(horarios, salas)
+    populated_path = ROOT / "ontology/horarios.owl"
+    populated_path.parent.mkdir(parents=True, exist_ok=True)
+    graph.serialize(destination=populated_path, format="xml")
+    write_report(results, ROOT / "reports/generated/violacoes_capacidade.csv")
+    write_quality_report(horarios, salas, results, ROOT / "reports/qualidade_dados.md")
+    counts = {"Conforme": 0, "Violação": 0, "Indeterminado": 0}
+    for row in results:
+        counts[row["resultado"]] += 1
+    print(f"horarios.owl: {count} aulas reais; {len(graph)} triplos; resultados: {counts}")
 
-        counts = {"Conforme": 0, "Violação": 0, "Indeterminado": 0}
-        for row in results:
-            counts[row["resultado"]] += 1
-        scenario_count = len(results) - count
-        print(
-            f"{filename}: {count} aulas reais; {scenario_count} cenários; "
-            f"{len(graph)} triplos; resultados: {counts}"
-        )
-        outputs.append(path)
-    return outputs
+    # A amostra é usada só para o relatório, sem escrever um terceiro OWL.
+    sample, sample_count, sample_results = build_sample_ontology(
+        horarios, salas, limite=amostra,
+    )
+    write_report(sample_results, ROOT / "reports/generated/capacidade_teste.csv")
+    print(f"Relatório de teste: {sample_count} aulas reais e seis cenários em memória.")
+    return populated_path
 
 
 def main():
@@ -370,25 +474,22 @@ def main():
     parser.add_argument("--salas", type=Path, default=ROOT / "data/sample/salas.csv")
     parser.add_argument(
         "--amostra", type=int, default=100,
-        help="Primeiras N aulas do CSV para ads_teste.owl (predefinição: 100)",
+        help="Primeiras N aulas do CSV para o relatório de teste (predefinição: 100)",
     )
     parser.add_argument(
         "--so-cenarios", action="store_true",
-        help="Gera só ads_teste.owl com os três exemplos iniciais, sem ler CSV",
+        help="Lê modelo.owl e avalia três exemplos em memória, sem ler CSV nem gravar OWL",
     )
     args = parser.parse_args()
     if args.amostra < 0:
         parser.error("--amostra deve ser maior ou igual a zero")
     if args.so_cenarios:
         graph, results = build_controlled_ontology()
-        destination = ROOT / "ontology/ads_teste.owl"
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        graph.serialize(destination=destination, format="xml")
-        write_report(results, ROOT / "reports/capacidade_teste.csv")
-        print(f"Três exemplos sem CSV: {destination}")
+        write_report(results, ROOT / "reports/generated/capacidade_teste.csv")
+        print("Três exemplos avaliados só em memória; modelo.owl não foi alterado.")
         print("Regra/consulta declaradas; inferência SWRL/SQWRL não executada.")
     else:
-        generate_ontologies(args.horarios, args.salas, args.amostra)
+        generate_ontology(args.horarios, args.salas, args.amostra)
 
 
 if __name__ == "__main__":

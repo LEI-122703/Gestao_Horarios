@@ -1,117 +1,96 @@
-# ADS - arquitetura orientada por ontologias
+# ADS — gestão de horários orientada pela ontologia
 
-Projeto 1 de Arquitetura e Desenho de Software: conhecimento sobre horários,
-qualidade e pedidos de mudança de sala, independente da transformação dos CSV
-do ISCTE. Python e RDFLib carregam esse conhecimento e importam indivíduos.
-As classes, axiomas e regras são fontes declarativas editáveis em `knowledge/`.
+`ontology/modelo.owl` é a única fonte de verdade da ontologia conceptual.
+É mantido e editado diretamente no Protégé. Python lê o ficheiro, acrescenta
+indivíduos dos CSV numa cópia em memória e guarda `ontology/horarios.owl`.
+A importação nunca escreve o modelo conceptual.
 
-## Arquitetura e fonte de verdade
+Em versões anteriores, Python compunha o modelo a partir de fontes Turtle.
+Esse modelo foi depois corrigido e validado no Protégé, conforme confirmado
+pelo utilizador. Esta refatoração adota esse OWL como fonte de verdade,
+preservando a história de desenvolvimento do projeto.
+
+## Estrutura e responsabilidades
 
 ```text
-knowledge/
-  modelo.ttl                  Classes, propriedades e axiomas OWL
-  regras_consultas.ttl         Regra SWRL e consulta SQWRL, em RDF
-  consultas/capacidade.rq      Consulta SPARQL da auditoria operacional
-scripts/
-  modelo_ontologia.py          Carregamento do conhecimento e utilitários RDF/IDs
-  gerar_ontologia.py           Importador existente, exemplos e composição das saídas
-  validar_capacidade.py        Execução da auditoria, evidência e relatórios CSV
-tests/
-  test_ontologia.py            Testes do conhecimento, importação e auditoria
-data/sample/
-  horarios.csv                26 019 registos reais
-  salas.csv                   Catálogo de 131 salas
 ontology/
-  ads_teste.owl               Conhecimento completo + exemplos + amostra
-  ads_completo.owl            Mesmo conhecimento + dados reais completos
-reports/                      Resultados CSV e qualidade_dados.md
+  modelo.owl                  Modelo conceptual mantido no Protégé
+  horarios.owl                Modelo e indivíduos reais; saída gerada
+scripts/
+  modelo_ontologia.py          Leitura do modelo e utilitários RDF/identificadores
+  gerar_ontologia.py           Importação dos CSV e escrita de horarios.owl
+  validar_capacidade.py        Auditoria SPARQL, evidências e relatórios
+  docentes_iscte.py            Recolha independente de atividades letivas
+  analisar_docentes.py         Qualidade e correspondência dos CSV locais
+knowledge/consultas/
+  capacidade.rq               Consulta da auditoria operacional de capacidade
+data/sample/
+  horarios.csv                26 019 registos reais de aulas
+  salas.csv                   Catálogo de 131 salas
+data/scraped/
+  docentes_uc_parcial.csv      Recolha fornecida, preservada sem alterações
+tests/
+  test_ontologia.py            Regressões do modelo, importação e auditoria
+  test_docentes.py             Regressões da recolha e análise local
+reports/
+  qualidade_dados.md           Qualidade dos horários e salas
+  docentes_qualidade_correspondencias.md  Qualidade e correspondência de UCs
+  generated/                  CSV de resultados regeneráveis, ignorados pelo Git
 ```
 
-Os `.ttl` e `.rq` são fontes, não uma terceira exportação OWL. Há exatamente
-dois ficheiros `.owl` finais. Ambos são autónomos, contêm classes, axiomas,
-regra SWRL e consulta SQWRL e não têm `owl:imports`. Partilham o IRI
-`https://example.org/ads/iscte` e o vocabulário `https://example.org/ads/iscte#`;
-abrir as exportações separadamente no Protégé, pois são versões do mesmo modelo.
+Existem exatamente dois OWL finais. São autónomos, sem `owl:imports`, com o IRI
+`https://example.org/ads/iscte` e o vocabulário `https://example.org/ads/iscte#`.
+Abrir as versões separadamente no Protégé, pois partilham a identidade da ontologia.
 
-`load_knowledge()` lê as fontes locais antes de qualquer CSV. O importador
-usa as classes e relações já declaradas; `make()` rejeita classes desconhecidas.
-As listas de classes e axiomas deixaram de existir em Python. `declare()`
-é apenas uma entrada de compatibilidade para copiar as fontes para um grafo.
+`load_model()` lê o RDF/XML existente. Se faltar, termina com erro, sem criar
+um modelo alternativo. O importador não declara classes, propriedades, axiomas
+ou regras. `make()` rejeita classes não declaradas no modelo carregado.
+RDFLib é a única dependência obrigatória. `requirements.txt` identifica também
+`lxml` como opcional, usado apenas para novas recolhas de docentes.
 
-A camada de execução local é `validar_capacidade.py`: executa SPARQL e
-apresenta relatórios. A execução OWL/SWRL/SQWRL é responsabilidade de motores
-compatíveis externos, por exemplo no Protégé. Não foi criado um motor SWRL
-improvisado nem um serviço vazio; não há dependências de aplicações web.
+Foram removidas as funções de geração/composição conceptual e as fontes
+redundantes `knowledge/modelo.ttl` e `knowledge/regras_consultas.ttl`.
+A consulta `.rq` foi mantida: audita dados e não define ou reconstrói o modelo.
+Os CSV de origem em `data/` são entradas; os relatórios são resultados derivados.
+Os Markdown de análise mantêm-se em `reports/` e os CSV de resultados ficam
+em `reports/generated/`. Não se editam estes CSV para alterar os dados ou o modelo.
 
-## Diagnóstico e decisões de modelação
+Antes da remoção, foram comparados classes, propriedades, hierarquias, inversas,
+restrições, regras, rótulos e comentários. A comparação considerou a renomeação
+da UC já validada, os nós anónimos das regras, a orientação equivalente de
+inversas/disjunções e os literais de texto guardados pelo Protégé. O OWL inclui
+ainda declarações de datatype `xsd:date` e `xsd:time` acrescentadas na gravação.
 
-Antes da implementação foram identificados estes problemas: conhecimento
-definido por listas Python, ausência de inversas, comparação de capacidade
-no validador e testes que proibiam SWRL. Foram registadas e aplicadas as
-seguintes decisões:
+Havia uma diferença documental anterior: o backlink
+`regra-aula-sobrelotada rdfs:seeAlso regra-capacidade-normal` estava guardado
+num nó anónimo separado, em vez de ligado ao nó da regra. A indicação original
+fica registada aqui. O OWL validado, incluindo esse metadado anónimo, foi
+mantido exatamente como estava e é copiado integralmente para a saída.
 
-- Conservar os IRIs, o importador funcional e os identificadores das aulas.
-  O código de leitura, conversões e resolução dos IDs continua reutilizado.
-- Manter `UnidadeExecucao`. Os CSV não permitem distinguir com segurança
-  uma unidade curricular abstrata da sua execução ou identificar a sua edição.
-  `Curso`, `UnidadeExecucao`, `Turno` e `Turma` são conceitos distintos.
-  Valores de curso/turma com várias designações continuam preservados como
-  estão na origem; não se inventam entidades por separação de texto.
-- `Professor` e `ResponsavelHorario` são subclasses de `Pessoa`. Uma pessoa
-  pode desempenhar ambos os papéis, pelo que não são disjuntos. Não se criam
-  docentes ou responsáveis fictícios, pois os CSV não os identificam.
-- `Horario` representa a organização das aulas e `VersaoHorario` um estado
-  dessa organização. São classes disjuntas. O importador liga as aulas à
-  versão importada através de `pertenceAVersao`, sem atribuir um novo ID à aula.
-- `PedidoAlteracao` referencia aulas, uma versão e, quando indicada, uma
-  `salaPretendida`. `solicitaAlteracao` tem Domain `Pessoa`, para admitir
-  diferentes papéis como solicitantes. Um pedido não altera automaticamente
-  as asserções do horário.
-- `CriterioQualidade` pode avaliar versões por `avaliaVersao`. Não se inventam
-  pesos, pontuações ou um algoritmo de comparação ainda não especificado.
-- `ViolacaoCapacidade` é subclasse de `Violacao` e tem indivíduos próprios.
-  `AulaSobrelotada` é subclasse de `Aula` e será concluída pela regra SWRL.
-  Uma evidência operacional e uma classificação inferida são conceitos diferentes.
-- Acrescentar inversas úteis; não atribuir transitividade, simetria,
-  funcionalidade global ou inversa funcional. O máximo de uma sala é uma
-  restrição da classe `Aula`. Não se criam hierarquias artificiais de
-  propriedades apenas para agrupar nomes.
+## Modelo conceptual
 
-O modelo contém ainda `Sala`, `Edificio`, `Regra` e `CaracteristicaSala`.
-As classes do domínio são conceitos de conhecimento, não classes Python
-com atributos e métodos. Os seus indivíduos são recursos RDF.
+O modelo atual contém 20 classes, 25 pares de propriedades inversas e nove
+restrições. `UnidadeCurricular`, `Turno` e `Aula` distinguem UC, grupo de ensino
+e ocorrência datada e são classes disjuntas. `Turma` é um conceito distinto.
 
-Os PDFs `Ontology 1 - T.pdf` e `AA - Ontology 1 - TP.pdf` não estavam presentes
-no workspace desta refatoração. A metodologia aplicada inclui os elementos
-indicados no enunciado: classes, subclasses, disjunções, Domain/Range,
-inversas, restrições, indivíduos e asserções. As referências técnicas estão
-na [introdução OWL 2 do W3C](https://www.w3.org/TR/owl2-primer/), na
-[especificação SWRL](https://www.w3.org/submissions/SWRL/) e na
-[documentação SQWRL](https://github.com/protegeproject/swrlapi/wiki/SQWRL).
+`Professor` e `ResponsavelHorario` são subclasses de `Pessoa` e podem coincidir.
+Os docentes têm `nomePessoa` e `identificadorPessoa`. As relações distinguem
+associação à UC (`associadoAUnidade`), coordenação (`coordenaUnidade`), lecionação
+de turnos (`lecionaTurno`) e de aulas concretas (`leciona`). Coordenação implica
+associação, sem implicar lecionar todas as aulas.
 
-## Relações e restrições OWL
+A propriedade `temUnidadeExecucao` continua declarada no modelo validado, com
+Range `UnidadeCurricular` e inversa `integraCurso`. O importador respeita esse
+IRI. `pertenceACurso` e `eDeUnidade` ligam turnos a cursos e UCs, com inversas.
+As salas conservam capacidades normal/exame, características e localização.
 
-Cada propriedade de objeto e de dados tem Domain e Range explícitos.
-Exemplos: `temTurno(Aula, Turno)`, `ocorreEm(Aula, Sala)`,
-`leciona(Professor, Aula)`, `afetaAula(PedidoAlteracao, Aula)` e
-`capacidadeNormal(Sala, xsd:integer)`.
+`Horario` e `VersaoHorario` são distintos. `pertenceAVersao` associa aulas a
+versões e `derivaDeVersao` relaciona versões. `AvaliacaoQualidade` associa
+versão, critério e valor decimal. `PedidoAlteracao` representa aula/versão,
+sala pretendida, solicitante, motivo, estado, decisão, justificação, datas,
+decisor e versão resultante. Estas declarações não executam um fluxo de aprovação.
 
-As inversas incluem:
-
-- `temTurno inverseOf temAula`: as aulas associadas a um turno.
-- `ocorreEm inverseOf recebeAula`: a sala recebe as aulas que nela ocorrem.
-- `localizadaEm inverseOf contemSala`: edifício e suas salas.
-- `pertenceAHorario inverseOf incluiAula` e `temVersao inverseOf versaoDe`.
-- `pertenceAVersao inverseOf incluiAulaNaVersao`.
-- `leciona inverseOf lecionadaPor` e `gereHorario inverseOf geridoPor`.
-- `solicitaAlteracao inverseOf solicitadaPor` e `afetaAula inverseOf afetadaPorPedido`.
-- `avaliaVersao inverseOf avaliadaPor`.
-
-O importador escreve as relações da origem numa direção. As relações
-inversas são consequências esperadas de OWL; RDFLib não as materializa
-automaticamente ao ler ou serializar o grafo.
-
-As cinco restrições conservadas são:
+As restrições incluem:
 
 ```text
 Aula SubClassOf temTurno some Turno
@@ -119,234 +98,263 @@ Aula SubClassOf pertenceAHorario some Horario
 Aula SubClassOf ocorreEm only Sala
 Aula SubClassOf ocorreEm max 1 Sala
 Sala SubClassOf localizadaEm some Edificio
+Turno SubClassOf eDeUnidade some UnidadeCurricular
 ```
 
-`some` exige um preenchimento, `only` restringe os preenchimentos existentes
-e admite zero, e `max 1 Sala` é uma cardinalidade qualificada. Os Domain/Range
-permitem deduzir tipos; não funcionam como campos obrigatórios de uma tabela.
-As disjunções impedem que o mesmo indivíduo seja, por exemplo, `Aula` e
-`Sala`, `Sala` e `Edificio`, ou `Violacao` e `Aula`.
+Cada avaliação tem exatamente uma versão, um critério e um valor. Não se exige
+sala para todas as aulas. Sob a Open World Assumption, uma relação ausente não
+prova automaticamente inconsistência. Domain/Range permitem inferir tipos;
+não são campos obrigatórios. RDFLib não materializa as inversas automaticamente.
 
-Não se impõe `ocorreEm some Sala`: há 2 254 aulas sem sala. Todas as aulas
-importadas têm turno e horário. As salas físicas situam-se num edifício;
-as 131 do catálogo identificam-no, mas `0S08` não consta do catálogo.
-Sob a Open World Assumption, a falta do nome do edifício não contradiz
-`localizadaEm some Edificio`. Não se inventa o preenchimento desconhecido.
-Também não se exige que todos os professores tenham aulas ou que todas
-as aulas tenham um professor identificado nos dados.
+O modelo não contém aulas, salas ou cenários importados. Conserva o indivíduo
+fixo `regra-capacidade-normal`, que descreve conhecimento, os recursos SWRL e
+os nós anónimos. Não se inventam docentes, pedidos ou avaliações a partir dos CSV.
 
-OWL não pressupõe nomes únicos: dois IRIs podem designar o mesmo indivíduo.
-Uma cardinalidade máxima não equivale, por si só, à contagem de nomes
-distintos nos dados. A auditoria trata múltiplas salas explícitas como ambiguidade.
+## Importar e testar
 
-## Regra SWRL, consulta SQWRL e auditoria
-
-Em `regras_consultas.ttl` a regra está representada por `swrl:Imp`, com
-listas RDF de átomos, variáveis e o built-in `swrlb:greaterThan`:
-
-```text
-ads:Aula(?a) ^ ads:ocorreEm(?a, ?s) ^ ads:inscritosTurno(?a, ?n) ^
-ads:capacidadeNormal(?s, ?c) ^ swrlb:greaterThan(?n, ?c)
--> ads:AulaSobrelotada(?a)
-```
-
-A consulta SQWRL usa a classificação, sem voltar a comparar os valores:
-
-```text
-ads:AulaSobrelotada(?a) -> sqwrl:select(?a)
-```
-
-A ausência de uma conclusão SWRL não prova que a aula está conforme. Sem
-capacidade, não se satisfaz o antecedente, mas também não se conclui uma
-negação de `AulaSobrelotada`. Um reasoner OWL tradicional não garante a
-execução de built-ins SWRL nem de consultas SQWRL.
-
-A auditoria operacional executa `knowledge/consultas/capacidade.rq` por
-RDFLib. A comparação e o cálculo do excesso saíram do Python. O código
-Python verifica se os dados são conhecidos, unívocos e inteiros não negativos,
-consome os resultados e produz:
-
-- **Conforme**: inscritos menores ou iguais à capacidade conhecida.
-- **Violação**: inscritos superiores à capacidade conhecida.
-- **Indeterminado**: sala, inscritos ou capacidade ausentes, ambíguos ou inválidos.
-
-**Justificação das duas formas declarativas:** SWRL expressa uma conclusão
-positiva e monotónica sobre a classe de uma aula. A consulta SPARQL serve
-para uma auditoria dos dados disponíveis, incluindo um estado operacional
-de conformidade e evidência numérica, que a ausência de inferência SWRL não
-fornece. As duas fontes representam a mesma comparação nos casos válidos
-conhecidos; os testes cobrem os exemplos, a igualdade, zero e dados insuficientes.
-Ao mudar a política, rever a regra e a consulta em conjunto. A consulta SQWRL
-apenas seleciona a classe inferida. Não há um `if inscritos > capacidade`
-duplicado em Python.
-
-`materialize_violations()` cria indivíduos `ViolacaoCapacidade` apenas para
-violações confirmadas pela auditoria. As propriedades `violacaoDaAula`,
-`violacaoNaSala` e `violaRegra` ligam a evidência à aula, sala e descrição da
-regra. `inscritosObservados`, `capacidadeObservada`, `excesso` e
-`descricaoViolacao` guardam os valores usados. Os Domain dessas propriedades
-evitam deduzir que uma violação é uma aula ou uma sala. O recálculo é idempotente
-e retira evidência antiga desta regra quando deixa de se aplicar.
-
-A descrição `regra-capacidade-normal` conserva o IRI anterior e referencia
-a regra formal `regra-aula-sobrelotada`. É conhecimento fixo, não um cenário
-fictício. O Python não escreve tipos `AulaSobrelotada`. A auditoria SPARQL,
-uma inferência SWRL e a consistência lógica OWL são verificações diferentes.
-
-## Executar incrementalmente
-
-Na raiz, em PowerShell, instalar a única dependência se necessário:
+Na raiz, preparar o ambiente em PowerShell se necessário:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Primeiro validar apenas o conhecimento e criar os três exemplos, sem abrir CSV:
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -k ConhecimentoTests -v
-.\.venv\Scripts\python.exe scripts\gerar_ontologia.py --so-cenarios
-```
-
-Esse modo escreve apenas `ads_teste.owl` e o seu relatório: aula válida
-20/30, aula sobrelotada 45/30 e aula com 40 inscritos sem capacidade conhecida.
-A auditoria produz conforme, violação com excesso 15 e indeterminado.
-Nenhum dos exemplos é previamente marcado como `AulaSobrelotada`.
-
-Depois gerar as duas exportações e executar a bateria completa:
+Com `modelo.owl` já existente e guardado no Protégé:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\gerar_ontologia.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Na geração completa, `ads_teste.owl` contém as primeiras 100 aulas do CSV,
-o catálogo e seis cenários: os três iniciais, igualdade 30/30, ausência de
-inscritos e ausência de sala. Mantêm-se estes casos adicionais para regressão.
-`ads_completo.owl` contém as 26 019 aulas reais, sem cenários fictícios.
-O pequeno catálogo é importado integralmente em ambas. A versão final
-disponibilizada no projeto corresponde a esta geração completa.
+O comando importa as 26 019 aulas e as salas, materializa evidências da auditoria
+e escreve apenas `horarios.owl` e os relatórios seguintes:
 
-É possível escolher entradas e tamanho da amostra:
+- `reports/qualidade_dados.md`: qualidade dos CSV, lacunas e resumo da auditoria.
+- `reports/generated/violacoes_capacidade.csv`: todas as aulas e o seu resultado,
+  incluindo conformes e indeterminadas, apesar do nome histórico do ficheiro.
+- `reports/generated/capacidade_teste.csv`: amostra e cenários controlados.
+
+O modelo conceptual é uma entrada, nunca uma saída Python.
+A ordem dos triplos e os nomes dos nós
+anónimos da saída podem variar; o conhecimento e os identificadores mantêm-se.
+
+Para escolher entradas e a amostra usada apenas no relatório de teste:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\gerar_ontologia.py `
   --horarios data\sample\horarios.csv --salas data\sample\salas.csv --amostra 100
 ```
 
-`data/sample/` já contém os dados reais completos fornecidos neste projeto.
-O modo `--so-cenarios` é uma etapa inicial; executar a geração normal antes
-dos testes completos, que esperam 100 aulas reais e seis cenários no teste.
+`--amostra` não limita os dados de `horarios.owl`. A amostra e os seis cenários
+de regressão ficam só em memória, sendo usados em
+`reports/generated/capacidade_teste.csv`.
+Para executar apenas os três exemplos iniciais:
 
-Para recalcular só o relatório, sem alterar o OWL:
+```powershell
+.\.venv\Scripts\python.exe scripts\gerar_ontologia.py --so-cenarios
+```
+
+Este modo lê o modelo existente, não lê CSV e não escreve OWL. Verifica 20/30
+(conforme), 45/30 (violação, excesso 15) e 40 inscritos sem capacidade
+(indeterminado). Outros testes cobrem igualdade, ausência de inscritos e de sala.
+Substitui apenas o CSV de teste pelos três exemplos; a importação normal volta
+a gerar a amostra e os seis cenários.
+
+Os testes validam RDF/XML, vocabulário, inversas/disjunções em qualquer orientação
+equivalente, restrições, listas e argumentos SWRL/SQWRL, modelo sem dados,
+ausência de reconstrução automática, preservação byte a byte do modelo e
+igualdade integral do conhecimento na saída. Também verificam edições numa
+cópia temporária, as 26 019 aulas, IDs, atributos, duplicados, lacunas,
+relatórios e evidências. Não dependem de Turtle ou geração conceptual e
+não executam um reasoner OWL/SWRL. As cópias de teste não alteram o modelo real.
+
+Na refatoração anterior da leitura do modelo, os 43 testes passaram. O SHA-256 do modelo permaneceu igual
+ao valor registado antes da importação completa; os CSV e os relatórios
+existentes conservaram o seu conteúdo.
+
+## Manter e consultar no Protégé
+
+1. Abrir `modelo.owl`, editar classes, propriedades, axiomas e regras e guardar
+   em RDF/XML. A próxima importação lê diretamente essa versão.
+2. Em **Entities > Classes**, consultar **SubClass Of** e **Disjoint With** de
+   `Aula`, `Sala` e `Turno`, e as hierarquias de pessoas, violações e versões.
+3. Em **Object properties**, consultar Domain, Range e **Inverse Of**, por
+   exemplo `ocorreEm`/`recebeAula`. Em **Data properties**, consultar capacidades,
+   inscritos, datas e horas com os respetivos tipos XSD.
+4. Nos **SWRLTab** e **SQWRLTab** já instalados, inspecionar e executar
+   `ClassificarAulaSobrelotada` e `ConsultarAulasSobrelotadas` com um motor
+   compatível. As variáveis são `urn:swrl:var#a`, `#s`, `#n`, `#c`.
+   O nome é dado por `rdfs:label`; os nós `swrl:Imp` podem ser anónimos.
+5. Abrir `horarios.owl` separadamente e consultar `Aula`, `Sala` e
+   `ViolacaoCapacidade` em **Individuals by class**. Edições conceptuais feitas
+   só nessa saída serão substituídas na próxima importação; manter o modelo
+   em `modelo.owl`.
+
+Regra e consulta preservadas:
+
+```text
+Aula(?a) ^ ocorreEm(?a, ?s) ^ inscritosTurno(?a, ?n) ^
+capacidadeNormal(?s, ?c) ^ swrlb:greaterThan(?n, ?c)
+-> AulaSobrelotada(?a)
+
+AulaSobrelotada(?a) -> sqwrl:select(?a)
+```
+
+Sem aulas no modelo, uma consulta vazia é esperada. Ausência de classificação
+não prova conformidade. HermiT rejeita estes built-ins; esse erro não demonstra
+inconsistência do modelo. SWRLTab/SQWRLTab usam um motor compatível distinto.
+Não são instalados plugins automaticamente.
+
+A validação no Protégé foi confirmada pelo utilizador antes desta refatoração.
+O modelo validado foi preservado. As verificações automáticas desta fase
+não voltam a executar a interface ou os motores do Protégé.
+
+## Auditoria e dados preservados
+
+A auditoria RDFLib executa `knowledge/consultas/capacidade.rq` e produz
+**Conforme**, **Violação** ou **Indeterminado**. A consulta compara inscritos
+com capacidade normal; Python identifica ausências, ambiguidades e valores
+inválidos e apresenta os resultados. Não escreve tipos `AulaSobrelotada`.
+É uma auditoria dos dados disponíveis, distinta da inferência SWRL positiva.
+Ao mudar a política no Protégé, rever também a consulta operacional e os testes.
+
+As violações são indivíduos `ViolacaoCapacidade`, separados das aulas/salas,
+com aula, sala, regra, inscritos, capacidade, excesso e descrição. O recálculo
+é idempotente e dados insuficientes não geram violações. Para recalcular só
+o relatório:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\validar_capacidade.py
-.\.venv\Scripts\python.exe scripts\validar_capacidade.py `
-  --ontologia ontology\ads_teste.owl --saida reports\capacidade_teste.csv
 ```
 
-## Editar conhecimento e abrir no Protégé
-
-1. Editar classes, relações e axiomas em `knowledge/modelo.ttl`. Este ficheiro
-   pode ser aberto diretamente no Protégé para inspecionar o modelo sem dados.
-   Guardar em Turtle se for editado aí. O ficheiro de regras é composto na geração.
-2. Editar regras/consulta SQWRL em `knowledge/regras_consultas.ttl`; editar a
-   auditoria em `knowledge/consultas/capacidade.rq`. Não é necessário alterar
-   o leitor CSV para mudar um axioma ou uma regra sobre o vocabulário existente.
-   Um novo conceito sem coluna correspondente não ganha indivíduos automaticamente;
-   novos mapeamentos de dados podem exigir adaptação do importador.
-3. Regenerar. O mesmo carregamento alimenta as duas exportações. Os testes
-   verificam igualdade do conhecimento por isomorfismo, incluindo listas RDF
-   de regras e consultas. A ordem dos triplos e os nomes dos nós anónimos
-   podem variar; os axiomas e IDs mantêm-se reproduzíveis.
-4. Abrir `ads_teste.owl` em **File > Open**. Em **Entities > Classes**, selecionar
-   `Aula` e consultar **Description > SubClass Of** para `some`, `only` e
-   `max 1 Sala`; em `Sala`, verificar `localizadaEm some Edificio`.
-5. Em **Disjoint With**, verificar `Aula`/`Sala`. Consultar as hierarquias
-   `Pessoa > Professor`, `Pessoa > ResponsavelHorario`, `Aula > AulaSobrelotada`
-   e `Violacao > ViolacaoCapacidade`.
-6. Em **Object properties**, selecionar `ocorreEm`: Domain `Aula`, Range `Sala`
-   e **Inverse Of** `recebeAula`. Verificar as restantes inversas. Em **Data
-   properties**, consultar `inscritosTurno` e `capacidadeNormal` com Range
-   `xsd:integer`, e datas/horas com `xsd:date`/`xsd:time`.
-7. Em **Individuals by class** ou **Instances**, consultar `Aula`, `Sala` e
-   `ViolacaoCapacidade`. A evidência da aula 45/30 contém excesso 15. A classe
-   `AulaSobrelotada` deve estar sem instâncias assertadas antes da inferência.
-
-Os painéis OWL normais não requerem plugins adicionais. Para editar ou executar
-SWRL/SQWRL graficamente é necessária uma ferramenta compatível, quando disponível.
-Não se instala nenhum plugin automaticamente. Alterações manuais aos OWL gerados
-serão substituídas: transferir as mudanças pretendidas para as fontes de conhecimento.
-
-## Executar inferência quando existir um motor compatível
-
-No [SWRLTab](https://github.com/protegeproject/swrltab/wiki), se estiver instalado
-com um motor compatível, abrir os separadores SWRL e SQWRL em **Window > Tabs**.
-A regra `ClassificarAulaSobrelotada` e a consulta `ConsultarAulasSobrelotadas`
-estão declaradas no OWL. Verificar se a versão instalada as reconhece e comparar
-com as expressões acima. A execução/importação de regras pode variar com a versão.
-
-No separador do motor, importar os axiomas/regras, executar a inferência e,
-se necessário para as vistas de indivíduos, exportar os axiomas inferidos de
-volta para a ontologia em memória. A aula `aula-demo-sobrelotada` deverá ser
-classificada como `AulaSobrelotada`; não se deve concluir conformidade dos outros
-casos apenas pela ausência dessa classificação. **Este resultado é esperado,
-não foi executado neste ambiente.**
-
-No [SQWRL Query Tab](https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab),
-selecionar e executar `ConsultarAulasSobrelotadas` para consultar a classe.
-SQWRL pode usar resultados das regras; a tabela de resultados não é, por si só,
-uma atualização dos indivíduos. Uma consulta vazia antes da classificação não
-constitui uma prova de validade do horário.
-
-Um reasoner OWL com suporte às inversas poderá concluir, por exemplo,
-`sala-demo-valida recebeAula aula-demo-valida`. Não se atribui essa execução a
-RDFLib ou aos testes estruturais. HermiT ou outro reasoner OWL não deve ser
-assumido como executor de SQWRL ou de todos os built-ins SWRL.
-
-## Testes, resultados e limites
-
-A bateria contém 29 testes: os 22 anteriores foram conservados/adaptados e
-sete cobrem a nova arquitetura. O antigo teste que rejeitava SWRL verifica
-agora a presença das definições formais exigidas.
-
-Foi verificado automaticamente: parsing Turtle/RDF/XML/SPARQL; hierarquias,
-inversas e as cinco restrições; átomos, variáveis, argumentos e conclusão da
-regra SWRL; estrutura SQWRL; três exemplos sem CSV; propagação de alterações
-de axiomas/regras para dois grafos sem mudar o importador; consulta operacional
-editável; igualdade do conhecimento das exportações; IDs anteriores, atributos,
-26 019 aulas e lacunas; ausência de cenários na completa; auditoria, evidência,
-igualdade, zero, ambiguidades e dados inválidos. Não se afirma uma prova de
-consistência OWL completa a partir destes testes.
-
-**Inferências efetivamente executadas por um motor OWL/SWRL/SQWRL: nenhuma.**
-Não foi detetado um motor adequado, não foram instalados plugins e a interface
-do Protégé não foi executada. Foi executada a auditoria SPARQL por RDFLib.
-Os testes de átomos não demonstram a execução de `greaterThan` por um motor SWRL.
-
-Na completa: **20 369 conformes**, **3 341 violações operacionais**, **2 309
-indeterminados** (2 254 sem sala e 55 em `0S08`, sem capacidade). Há 132 salas
+São **20 369 conformes**, **3 341 violações** e **2 309 indeterminados**:
+2 254 aulas sem sala e 55 na sala `0S08`, sem capacidade conhecida. Há 132 salas
 distintas e 16 aulas sem data. `lotacaoReportada` conserva o campo `Lotação`,
-sem o usar como substituto de `capacidadeNormal`. Ver
-[qualidade dos dados](reports/qualidade_dados.md) e os relatórios CSV.
+sem substituir a capacidade desconhecida. Ver [qualidade dos dados](reports/qualidade_dados.md).
 
-As UCs e turnos mantêm os hashes do contexto original; as aulas mantêm o hash
-de todas as colunas e um sufixo para preservar duplicados. Uma mudança nos
-atributos altera o ID; um identificador imutável da origem continua indisponível.
-Os testes comparam os conjuntos de IDs com assinaturas registadas antes da
-refatoração. A amostra depende da ordem do CSV; nenhuma lacuna é preenchida por suposição.
+UCs e turnos usam hashes do contexto original. As aulas usam um hash de todas
+as colunas e um sufixo para preservar linhas duplicadas. Os indivíduos UC
+mantêm o prefixo histórico `unidadeexecucao-` para conservar os IRIs, mas têm
+o tipo atual `UnidadeCurricular`. A coluna original e `unidade_execucao` nos
+relatórios também se mantêm; não são referências a uma classe antiga.
+Nenhuma lacuna é preenchida por suposição.
 
-Os pontos 5 e 7 têm os conceitos e relações preparados. Ainda não se implementam
-pontuações entre horários, aprovação/aplicação de pedidos, histórico transacional
-ou cálculo completo do impacto de uma mudança. Estas políticas devem ser
-modeladas e testadas antes de acrescentar serviços. O ficheiro completo pode
-demorar a abrir devido ao volume.
+## Docentes: recolha e análise separadas
 
-`data/raw/` e `ontology/ads_completo.owl` continuam excluídos do Git. Nenhum
-script faz commit, push, instalação de plugins ou publicação automática.
-=======
-# Gestao_Horarios
-Projeto de Arquitetura e Desenho de Software - Gestão de Horários do ISCTE
+O script e o CSV fornecidos foram integrados em `scripts/docentes_iscte.py`
+e `data/scraped/docentes_uc_parcial.csv`. O CSV é uma cópia integral do original.
+Nenhum dos scripts de docentes importa RDFLib ou chama o importador dos horários.
+Os docentes ainda não são acrescentados a `horarios.owl`.
 
+Para analisar apenas os ficheiros locais, sem rede e sem instalar `lxml`:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\analisar_docentes.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_docentes.py -v
+```
+
+O analisador produz:
+
+- `reports/generated/correspondencias_docentes_uc.csv`: uma linha por registo recolhido,
+  com estado, motivo e candidatos; só os confirmados têm um alvo selecionado.
+- `reports/generated/cobertura_docentes_uc.csv`: uma linha por contexto curso/UC dos horários.
+- `reports/docentes_qualidade_correspondencias.md`: qualidade, critérios,
+  proveniência, cobertura e recomendações para uma integração futura.
+
+Na amostra fornecida há 2 421 registos de 467 identificadores de docentes,
+todos referentes a 2022/2023. A análise encontrou **712 correspondências
+confirmadas nos CSV**, **425 ambíguas** e **1 284 não encontradas**.
+São 417 das 759 UCs dos horários com correspondência confirmada.
+
+Confirmada exige código e nome concordantes, um único contexto e ano compatível.
+Os códigos dos horários são derivados apenas de padrões explícitos nos turnos;
+os códigos do Fénix são evidência auxiliar e podem corresponder a outra edição.
+Nome isolado, siglas de curso sem reconciliação e candidatos múltiplos não
+produzem associações automáticas. Códigos alfanuméricos conservam os prefixos;
+só códigos totalmente numéricos perdem zeros à esquerda para comparação.
+
+O ano dos horários é inferido das datas, assumindo setembro–agosto, e não de
+um calendário oficial. O semestre da oferta não é identificado no CSV dos
+horários. Confirmar a UC não confirma a afetação do docente a um turno/aula.
+A cobertura global de docentes é indeterminada: o CSV parcial não inclui o
+universo esperado de perfis ou o log da recolha. Os registos não encontrados
+podem referir UCs fora do recorte dos horários, sem serem erros.
+
+Os testes de docentes cobrem normalização, códigos/URLs, duplicados, campos
+ausentes, identificadores, anos, ambiguidades, cobertura, caminhos e resultados
+reproduzíveis. Incluem a verificação de que os CSV de origem e os dois OWL
+permanecem inalterados. Não fazem pedidos HTTP.
+Nesta integração foram executados e aprovados os 19 testes de `test_docentes.py`.
+
+### Recolha futura, não executada nesta fase
+
+O scraper requer a dependência opcional `lxml`. A análise local e os restantes
+scripts do projeto não dependem dela. Quando se pretender autorizar nova recolha:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install lxml
+.\.venv\Scripts\python.exe scripts\docentes_iscte.py --ano 2022/2023
+```
+
+Os caminhos relativos são resolvidos a partir da raiz do projeto, mesmo que
+o comando seja iniciado noutra pasta. Por omissão, a saída é
+`data/scraped/docentes_uc_recolha.csv` e a cache HTML fica em
+`data/scraped/.cache_docentes_iscte/`. `--saida` e `--cache` permitem mudá-los.
+A saída parcial recebe o sufixo `_parcial`; estes nomes não substituem o CSV
+fornecido por omissão. O modo `--docente URL` limita a recolha aos perfis indicados.
+O script mantém a verificação de `robots.txt`, o intervalo entre pedidos e a cache.
+`--help` funciona sem `lxml` e não inicia recolha.
+
+Para analisar futuramente uma nova recolha em separado, indicar o seu ficheiro
+e uma pasta de relatório própria, por exemplo:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\analisar_docentes.py `
+  --docentes data\scraped\docentes_uc_recolha.csv --saida reports\docentes_nova_recolha
+```
+
+`--saida` escolhe a pasta do Markdown; os dois CSV são escritos na sua subpasta
+`generated/`, criada automaticamente. Não altera os dados de origem nem os OWL.
+
+Antes de integrar na ontologia, aprovar uma reconciliação com identificadores
+oficiais, curso/oferta e ano. Usar o identificador/perfil de origem das pessoas,
+nunca apenas o nome, e conservar URL e timestamp. Validar separadamente
+`associadoAUnidade` e `coordenaUnidade`, incluindo a validade temporal.
+Este CSV não permite inferir `lecionaTurno` ou `leciona`. Casos ambíguos,
+ausentes ou não encontrados ficam fora da integração automática.
+
+## Regenerar relatórios e ficheiros locais
+
+Os dois comandos seguintes regeneram todos os relatórios a partir dos dados
+existentes, sem executar scraping. A importação também atualiza `horarios.owl`:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\gerar_ontologia.py
+.\.venv\Scripts\python.exe scripts\analisar_docentes.py
+```
+
+Para recalcular só o CSV completo de capacidade, a partir de `horarios.owl`,
+usar `scripts\validar_capacidade.py`. A saída predefinida é
+`reports/generated/violacoes_capacidade.csv`; `--saida` permite outro destino.
+Os Markdown são regenerados pelos dois comandos acima, sem manter contagens
+manualmente. O scraping, a análise local e a importação continuam independentes.
+
+Os quatro CSV gerados não são versionados. Os relatórios Markdown e os CSV
+de origem são preservados. `.venv/`, `__pycache__/`, caches do scraper e
+ficheiros temporários também são ignorados pelo Git; os ficheiros locais
+existentes não são eliminados. Se o ambiente já existir, pode ser reutilizado.
+
+## Próximas fases
+
+O requisito 2 precisa das restantes regras e operações autorizadas de atualização.
+O requisito 5 precisa de métricas, preferências, pesos e comparação efetiva de
+versões. O requisito 7 precisa de estados/transições, autorizações, análise de
+impacto e aplicação de pedidos com novas versões e histórico. Um identificador
+imutável da origem e a correspondência entre ocorrências alteradas continuam
+por definir.
+
+Os dados de scraping são analisados separadamente e ainda não são importados
+na ontologia. Não há novas interfaces ou bases de dados nesta fase.
+Os CSV foram preservados. `horarios.owl` continua excluído do Git por ser uma
+saída integral gerada; `modelo.owl` é o modelo conceptual a manter e versionar.
+Nenhum script faz commit, push ou alterações ao histórico Git.

@@ -1,1 +1,6 @@
+# Obrigatória: importação OWL e auditoria SPARQL.
 rdflib>=7.0,<9
+
+# Opcional, apenas para nova recolha de docentes: lxml.
+# Instalar separadamente com: python -m pip install lxml
+# A análise dos CSV e os testes locais de docentes usam só a biblioteca padrão.

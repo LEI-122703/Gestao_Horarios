@@ -210,13 +210,13 @@ def main():
     parser.add_argument(
         "--ontologia",
         type=Path,
-        default=ROOT / "ontology" / "ads_completo.owl",
+        default=ROOT / "ontology" / "horarios.owl",
         help="Ficheiro RDF/OWL com os dados importados",
     )
     parser.add_argument(
         "--saida",
         type=Path,
-        default=ROOT / "reports" / "violacoes_capacidade.csv",
+        default=ROOT / "reports/generated/violacoes_capacidade.csv",
         help="CSV de resultado (inclui aulas conformes e indeterminadas)",
     )
     args = parser.parse_args()

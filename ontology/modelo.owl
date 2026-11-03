@@ -1,0 +1,1254 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="https://example.org/ads/iscte#"
+     xml:base="https://example.org/ads/iscte"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:swrl="http://www.w3.org/2003/11/swrl#"
+     xmlns:swrla="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#"
+     xmlns:swrlb="http://www.w3.org/2003/11/swrlb#">
+    <owl:Ontology rdf:about="https://example.org/ads/iscte">
+        <rdfs:comment xml:lang="pt">Modelo conceptual independente dos CSV. Regras e consultas são compostas localmente na geração, sem owl:imports.</rdfs:comment>
+        <rdfs:label xml:lang="pt">Ontologia ADS - ISCTE</rdfs:label>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled -->
+
+    <owl:AnnotationProperty rdf:about="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#time -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#time"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/ads/iscte#afetaAula -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#afetaAula">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#afetadaPorPedido"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoAlteracao"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Aula"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#afetadaPorPedido -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#afetadaPorPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#PedidoAlteracao"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#associadoAUnidade -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#associadoAUnidade">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#temProfessorAssociado"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Professor"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#UnidadeCurricular"/>
+        <rdfs:comment xml:lang="pt">Associação do docente à unidade; não significa necessariamente que coordena a unidade ou leciona um turno.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#avaliaVersao -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#avaliaVersao">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#avaliadaPor"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#CriterioQualidade"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#avaliacaoDaVersao -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#avaliacaoDaVersao">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#temAvaliacao"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AvaliacaoQualidade"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#avaliadaPor -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#avaliadaPor">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#CriterioQualidade"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#caracteristicaDeSala -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#caracteristicaDeSala">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#temCaracteristica"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#CaracteristicaSala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Sala"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#contemSala -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#contemSala">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#localizadaEm"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Edificio"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Sala"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#coordenaUnidade -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#coordenaUnidade">
+        <rdfs:subPropertyOf rdf:resource="https://example.org/ads/iscte#associadoAUnidade"/>
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#coordenadaPor"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Professor"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#UnidadeCurricular"/>
+        <rdfs:comment xml:lang="pt">Coordenação é uma forma de associação à unidade, mas não implica lecionar todos ou algum dos seus turnos.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#coordenadaPor -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#coordenadaPor">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#UnidadeCurricular"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Professor"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#decidePedido -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#decidePedido">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#decididoPor"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Pessoa"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#PedidoAlteracao"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#decididoPor -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#decididoPor">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoAlteracao"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Pessoa"/>
+        <rdfs:comment xml:lang="pt">Pessoa que tomou a decisão registada. Não define nem concede, por si só, autorização para decidir.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#derivaDeVersao -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#derivaDeVersao">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#originaVersao"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:comment xml:lang="pt">Relação direta entre versões de base e resultantes. Permite ramificações; não se declara transitiva nem funcional.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#eDeUnidade -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#eDeUnidade">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#temTurnoDaUnidade"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Turno"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#UnidadeCurricular"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#gereHorario -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#gereHorario">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#geridoPor"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#ResponsavelHorario"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Horario"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#geridoPor -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#geridoPor">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Horario"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#ResponsavelHorario"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#incluiAula -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#incluiAula">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#pertenceAHorario"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Horario"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Aula"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#incluiAulaNaVersao -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#incluiAulaNaVersao">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#pertenceAVersao"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Aula"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#integraCurso -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#integraCurso">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#temUnidadeExecucao"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#UnidadeCurricular"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Curso"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#leciona -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#leciona">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#lecionadaPor"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Professor"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Aula"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#lecionaTurno -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#lecionaTurno">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#turnoLecionadoPor"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Professor"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Turno"/>
+        <rdfs:comment xml:lang="pt">Atribuição de docência a um turno. Distingue-se de leciona, que liga o professor a uma ocorrência de aula, incluindo substituições pontuais.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#lecionadaPor -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#lecionadaPor">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Professor"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#localizadaEm -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#localizadaEm">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Sala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Edificio"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#ocorreEm -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#ocorreEm">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#recebeAula"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Sala"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#originaVersao -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#originaVersao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#pertenceACurso -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#pertenceACurso">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#temTurnoDoCurso"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Turno"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Curso"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#pertenceAHorario -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#pertenceAHorario">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Horario"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#pertenceAVersao -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#pertenceAVersao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#recebeAula -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#recebeAula">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Sala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Aula"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#referenteAVersao -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#referenteAVersao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoAlteracao"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#resultanteDePedido -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#resultanteDePedido">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#versaoResultante"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#PedidoAlteracao"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#salaPretendida -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#salaPretendida">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoAlteracao"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Sala"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#solicitaAlteracao -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#solicitaAlteracao">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#solicitadaPor"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Pessoa"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#PedidoAlteracao"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#solicitadaPor -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#solicitadaPor">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoAlteracao"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Pessoa"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#temAula -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temAula">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#temTurno"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Turno"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Aula"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#temAvaliacao -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temAvaliacao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#AvaliacaoQualidade"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#temCaracteristica -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temCaracteristica">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Sala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#CaracteristicaSala"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#temProfessorAssociado -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temProfessorAssociado">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#UnidadeCurricular"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Professor"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#temTurma -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temTurma">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Turma"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#temTurno -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temTurno">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Turno"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#temTurnoDaUnidade -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temTurnoDaUnidade">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#UnidadeCurricular"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Turno"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#temTurnoDoCurso -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temTurnoDoCurso">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Curso"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Turno"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#temUnidadeExecucao -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temUnidadeExecucao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Curso"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#UnidadeCurricular"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#temVersao -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temVersao">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#versaoDe"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Horario"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#temViolacao -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temViolacao">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#violacaoDaAula"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Violacao"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#temViolacaoDaRegra -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temViolacaoDaRegra">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#violaRegra"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Regra"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Violacao"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#turnoLecionadoPor -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#turnoLecionadoPor">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Turno"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Professor"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#usaCriterio -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#usaCriterio">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#utilizadoNaAvaliacao"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AvaliacaoQualidade"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#CriterioQualidade"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#utilizadoNaAvaliacao -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#utilizadoNaAvaliacao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#CriterioQualidade"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#AvaliacaoQualidade"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#versaoDe -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#versaoDe">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Horario"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#versaoResultante -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#versaoResultante">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoAlteracao"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:comment xml:lang="pt">Versão produzida pela aplicação do pedido, distinta da versão de referência. Um pedido pendente ou rejeitado não obriga à existência deste preenchimento.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#violaRegra -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#violaRegra">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Violacao"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Regra"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#violacaoDaAula -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#violacaoDaAula">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Violacao"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Aula"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#violacaoNaSala -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#violacaoNaSala">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#ViolacaoCapacidade"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Sala"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/ads/iscte#capacidadeExame -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#capacidadeExame">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Sala"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#capacidadeNormal -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#capacidadeNormal">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Sala"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#capacidadeObservada -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#capacidadeObservada">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#ViolacaoCapacidade"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#caracteristicaPedida -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#caracteristicaPedida">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#caracteristicaReal -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#caracteristicaReal">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#codigo -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#codigo">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Turno"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#dataAula -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#dataAula">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#dataCriacaoVersao -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#dataCriacaoVersao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#dataDecisao -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#dataDecisao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoAlteracao"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#dataPedido -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#dataPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoAlteracao"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#decisaoPedido -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#decisaoPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoAlteracao"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#descricaoViolacao -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#descricaoViolacao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Violacao"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#diaSemana -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#diaSemana">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#estadoPedido -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#estadoPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoAlteracao"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="pt">Estado corrente do tratamento. Os valores permitidos e transições devem ser fixados na política de gestão; não se inventa um workflow no modelo.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#excesso -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#excesso">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#ViolacaoCapacidade"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#horaFim -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#horaFim">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#time"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#horaInicio -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#horaInicio">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#time"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#identificadorPessoa -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#identificadorPessoa">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Pessoa"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="pt">Identificação textual proveniente de uma fonte conhecida. Não se impõe unicidade global nem se inventam identificadores pessoais.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#identificadorVersao -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#identificadorVersao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#inscritosObservados -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#inscritosObservados">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#ViolacaoCapacidade"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#inscritosTurno -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#inscritosTurno">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#justificacaoDecisao -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#justificacaoDecisao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoAlteracao"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#lotacaoReportada -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#lotacaoReportada">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#motivoPedido -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#motivoPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoAlteracao"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#nome -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#nome">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#UnidadeCurricular"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="pt">Nome da unidade. Mantém-se o Domain original; usar nomePessoa para docentes evita classificá-los indevidamente como unidades.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#nomePessoa -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#nomePessoa">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Pessoa"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#unidadeMedida -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#unidadeMedida">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#CriterioQualidade"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/ads/iscte#valorAvaliacao -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#valorAvaliacao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AvaliacaoQualidade"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/ads/iscte#Aula -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#Aula">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#pertenceAHorario"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/ads/iscte#Horario"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#temTurno"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/ads/iscte#Turno"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#ocorreEm"/>
+                <owl:allValuesFrom rdf:resource="https://example.org/ads/iscte#Sala"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#ocorreEm"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/ads/iscte#Sala"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://example.org/ads/iscte#Edificio"/>
+        <owl:disjointWith rdf:resource="https://example.org/ads/iscte#Pessoa"/>
+        <owl:disjointWith rdf:resource="https://example.org/ads/iscte#Sala"/>
+        <owl:disjointWith rdf:resource="https://example.org/ads/iscte#Turno"/>
+        <owl:disjointWith rdf:resource="https://example.org/ads/iscte#UnidadeCurricular"/>
+        <owl:disjointWith rdf:resource="https://example.org/ads/iscte#Violacao"/>
+        <rdfs:comment xml:lang="pt">Ocorrência de ensino, com data e horas quando conhecidas. Os inscritos guardados nesta ocorrência preservam o valor reportado pelo CSV para o turno, sem alterar a regra SWRL existente.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/ads/iscte#AulaSobrelotada -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#AulaSobrelotada">
+        <rdfs:subClassOf rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:comment xml:lang="pt">Classificação concluída pela regra SWRL quando há inscritos e capacidade conhecidos. Não é escrita pela auditoria operacional.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/ads/iscte#AvaliacaoQualidade -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#AvaliacaoQualidade">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#avaliacaoDaVersao"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#usaCriterio"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/ads/iscte#CriterioQualidade"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#valorAvaliacao"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://example.org/ads/iscte#CriterioQualidade"/>
+        <owl:disjointWith rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:comment xml:lang="pt">Registo de um valor para uma versão e um critério concretos. Evita associar pontuações de critérios diferentes diretamente à mesma versão, sem indicar a que critério pertencem.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/ads/iscte#CaracteristicaSala -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#CaracteristicaSala"/>
+    
+
+
+    <!-- https://example.org/ads/iscte#CriterioQualidade -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#CriterioQualidade">
+        <rdfs:comment xml:lang="pt">Critério para avaliar versões de horários. Não se atribuem pontuações nem pesos sem uma política de avaliação definida.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/ads/iscte#Curso -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#Curso"/>
+    
+
+
+    <!-- https://example.org/ads/iscte#Edificio -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#Edificio">
+        <owl:disjointWith rdf:resource="https://example.org/ads/iscte#Sala"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/ads/iscte#Horario -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#Horario">
+        <owl:disjointWith rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:comment xml:lang="pt">Organização de aulas; as suas versões permitem identificar estados a comparar.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/ads/iscte#PedidoAlteracao -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#PedidoAlteracao">
+        <rdfs:comment xml:lang="pt">Pedido de alteração de aulas, com versão de referência e sala pretendida quando conhecida. Motivo, estado e decisão corrente são dados distintos. O histórico de decisões e as transições autorizadas dependem de uma política posterior; o pedido não altera automaticamente o horário.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/ads/iscte#Pessoa -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#Pessoa">
+        <owl:disjointWith rdf:resource="https://example.org/ads/iscte#Sala"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/ads/iscte#Professor -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#Professor">
+        <rdfs:subClassOf rdf:resource="https://example.org/ads/iscte#Pessoa"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/ads/iscte#Regra -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#Regra">
+        <owl:disjointWith rdf:resource="https://example.org/ads/iscte#Violacao"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/ads/iscte#ResponsavelHorario -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#ResponsavelHorario">
+        <rdfs:subClassOf rdf:resource="https://example.org/ads/iscte#Pessoa"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/ads/iscte#Sala -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#Sala">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#localizadaEm"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/ads/iscte#Edificio"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://example.org/ads/iscte#Violacao"/>
+        <rdfs:comment xml:lang="pt">Uma sala física situa-se num edifício. A sua identidade pode ser desconhecida; a ausência da asserção não é uma contradição nem autoriza inventar o edifício.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/ads/iscte#Turma -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#Turma"/>
+    
+
+
+    <!-- https://example.org/ads/iscte#Turno -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#Turno">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#eDeUnidade"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/ads/iscte#UnidadeCurricular"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://example.org/ads/iscte#UnidadeCurricular"/>
+        <rdfs:comment xml:lang="pt">Grupo de ensino de uma unidade, identificado no seu contexto. Não é uma ocorrência datada de aula nem uma turma de alunos.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/ads/iscte#UnidadeCurricular -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#UnidadeCurricular">
+        <rdfs:comment xml:lang="pt">Unidade identificada como UC nos CSV atuais. Conserva o IRI e a identidade existentes; não se deduz uma UnidadeCurricular abstrata ou uma edição letiva sem dados que as distingam.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/ads/iscte#VersaoHorario -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#VersaoHorario"/>
+    
+
+
+    <!-- https://example.org/ads/iscte#Violacao -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#Violacao"/>
+    
+
+
+    <!-- https://example.org/ads/iscte#ViolacaoCapacidade -->
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#ViolacaoCapacidade">
+        <rdfs:subClassOf rdf:resource="https://example.org/ads/iscte#Violacao"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/ads/iscte#regra-capacidade-normal -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/ads/iscte#regra-capacidade-normal">
+        <rdf:type rdf:resource="https://example.org/ads/iscte#Regra"/>
+        <rdfs:comment xml:lang="pt">Inscritos superiores à capacidade normal. Classificação formal por SWRL; auditoria operacional separada pela consulta capacidade.rq.</rdfs:comment>
+        <rdfs:label xml:lang="pt">Regra de capacidade normal</rdfs:label>
+        <rdfs:seeAlso rdf:resource="https://example.org/ads/iscte#regra-aula-sobrelotada"/>
+    </owl:NamedIndividual>
+    <rdf:Description>
+        <rdfs:seeAlso rdf:resource="https://example.org/ads/iscte#regra-capacidade-normal"/>
+    </rdf:Description>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Rules
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description rdf:about="urn:swrl:var#a">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="urn:swrl:var#s">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="urn:swrl:var#n">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="urn:swrl:var#c">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
+        <rdfs:comment xml:lang="pt">Regra positiva: a falta de uma conclusão não prova conformidade. Requer motor com suporte a swrlb:greaterThan.</rdfs:comment>
+        <rdfs:label>ClassificarAulaSobrelotada</rdfs:label>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="https://example.org/ads/iscte#Aula"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#a"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                <swrl:propertyPredicate rdf:resource="https://example.org/ads/iscte#ocorreEm"/>
+                                <swrl:argument1 rdf:resource="urn:swrl:var#a"/>
+                                <swrl:argument2 rdf:resource="urn:swrl:var#s"/>
+                            </rdf:Description>
+                        </rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                        <swrl:propertyPredicate rdf:resource="https://example.org/ads/iscte#inscritosTurno"/>
+                                        <swrl:argument1 rdf:resource="urn:swrl:var#a"/>
+                                        <swrl:argument2 rdf:resource="urn:swrl:var#n"/>
+                                    </rdf:Description>
+                                </rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                        <rdf:first>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                                <swrl:propertyPredicate rdf:resource="https://example.org/ads/iscte#capacidadeNormal"/>
+                                                <swrl:argument1 rdf:resource="urn:swrl:var#s"/>
+                                                <swrl:argument2 rdf:resource="urn:swrl:var#c"/>
+                                            </rdf:Description>
+                                        </rdf:first>
+                                        <rdf:rest>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                <rdf:first>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#BuiltinAtom"/>
+                                                        <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThan"/>
+                                                        <swrl:arguments rdf:parseType="Collection">
+                                                            <rdf:Description rdf:about="urn:swrl:var#n"/>
+                                                            <rdf:Description rdf:about="urn:swrl:var#c"/>
+                                                        </swrl:arguments>
+                                                    </rdf:Description>
+                                                </rdf:first>
+                                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                            </rdf:Description>
+                                        </rdf:rest>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </rdf:rest>
+            </rdf:Description>
+        </swrl:body>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="https://example.org/ads/iscte#AulaSobrelotada"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#a"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+        </swrl:head>
+    </rdf:Description>
+    <rdf:Description>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
+        <rdfs:comment xml:lang="pt">Consulta SQWRL de indivíduos já classificados. Executar com um motor SQWRL compatível.</rdfs:comment>
+        <rdfs:label>ConsultarAulasSobrelotadas</rdfs:label>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="https://example.org/ads/iscte#AulaSobrelotada"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#a"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+        </swrl:body>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#BuiltinAtom"/>
+                        <swrl:builtin rdf:resource="http://sqwrl.stanford.edu/ontologies/built-ins/3.4/sqwrl.owl#select"/>
+                        <swrl:arguments rdf:parseType="Collection">
+                            <rdf:Description rdf:about="urn:swrl:var#a"/>
+                        </swrl:arguments>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+        </swrl:head>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

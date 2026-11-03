@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 .venv/
 __pycache__/
 *.pyc
@@ -10,9 +9,16 @@ __pycache__/
 # Dados completos (não publicar automaticamente; manter apenas amostras)
 data/raw/
 # Exportação integral gerada a partir de dados de origem
-ontology/ads_completo.owl
+ontology/horarios.owl
+# CSV de resultados reproduzíveis; os Markdown mantêm-se em reports/.
+reports/**/generated/*.csv
+# Caches e ficheiros de trabalho, incluindo versões antigas do scraper.
+.cache_docentes_iscte/
+*.part
+*.tmp
+*.temp
+*~
 tmp/
-=======
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -233,4 +239,3 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
->>>>>>> 99a031e34df5d4f4cbb1abdff63af22f3c52ff47
