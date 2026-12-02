@@ -1,0 +1,29 @@
+Fase 1D — importação, docentes, validação de integridade e testes
+
+horarios.owl: 26019 aulas reais; 591227 triplos; resultados: {'Conforme': 20369, 'Violação': 3341, 'Indeterminado': 2309}
+Relatório de teste: 100 aulas reais e seis cenários em memória.
+Registos: 2421; docentes distintos: 467
+Correspondencias: {'Não encontrada': 1284, 'Confirmada': 712, 'Ambígua': 425}
+UCs dos horarios confirmadas: 417/759
+Violações de integridade: 0
+Violações de integridade das avaliações: 0
+
+Cenários válidos:
+Violações de integridade das avaliações: 0
+
+Testes específicos e resumo da execução integral:
+test_cenarios_validos_e_validador_sem_efeitos_laterais (test_regras_e_qualidade.CenariosRegrasQualidadeTests.test_cenarios_validos_e_validador_sem_efeitos_laterais) ... ok
+test_cobertura_denominador_e_metrica_indisponivel (test_regras_e_qualidade.CenariosRegrasQualidadeTests.test_cobertura_denominador_e_metrica_indisponivel) ... ok
+test_comparabilidade_exige_ambito_revisoes_politica_e_cobertura_comuns (test_regras_e_qualidade.CenariosRegrasQualidadeTests.test_comparabilidade_exige_ambito_revisoes_politica_e_cobertura_comuns) ... ok
+test_detecta_aula_de_outra_versao_e_aceita_apenas_a_inversa_da_execucao (test_regras_e_qualidade.CenariosRegrasQualidadeTests.test_detecta_aula_de_outra_versao_e_aceita_apenas_a_inversa_da_execucao) ... ok
+test_estados_explicitos_e_violacao_com_varias_aulas (test_regras_e_qualidade.CenariosRegrasQualidadeTests.test_estados_explicitos_e_violacao_com_varias_aulas) ... ok
+test_pesos_sao_da_configuracao_e_criterios_sao_comuns (test_regras_e_qualidade.CenariosRegrasQualidadeTests.test_pesos_sao_da_configuracao_e_criterios_sao_comuns) ... ok
+test_reavaliacao_preserva_limite_original_e_idempotencia_da_auditoria (test_regras_e_qualidade.CenariosRegrasQualidadeTests.test_reavaliacao_preserva_limite_original_e_idempotencia_da_auditoria) ... ok
+test_rejeita_configuracoes_resultados_e_metricas_invalidos (test_regras_e_qualidade.CenariosRegrasQualidadeTests.test_rejeita_configuracoes_resultados_e_metricas_invalidos) ... ok
+test_revisoes_preservam_parametros_e_resultado_historico (test_regras_e_qualidade.CenariosRegrasQualidadeTests.test_revisoes_preservam_parametros_e_resultado_historico) ... ok
+test_cardinalidades_nao_impedem_violacoes_multiaula_ou_metricas_sem_dados (test_regras_e_qualidade.ModeloRegrasQualidadeTests.test_cardinalidades_nao_impedem_violacoes_multiaula_ou_metricas_sem_dados) ... ok
+test_catalogo_preserva_capacidade_e_distingue_estatutos (test_regras_e_qualidade.ModeloRegrasQualidadeTests.test_catalogo_preserva_capacidade_e_distingue_estatutos) ... ok
+test_copia_logica_de_avaliacoes_e_isolada_do_modelo (test_regras_e_qualidade.ModeloRegrasQualidadeTests.test_copia_logica_de_avaliacoes_e_isolada_do_modelo) ... ok
+test_dominios_contradominios_e_inversas (test_regras_e_qualidade.ModeloRegrasQualidadeTests.test_dominios_contradominios_e_inversas) ... ok
+Ran 110 tests in 193.773s
+OK

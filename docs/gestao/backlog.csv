@@ -3,7 +3,7 @@ F0-01,Registar âmbito e referência de partida,RT,,Commit e requisitos identifi
 F0-02,Configurar quadro de gestão e responsabilidades,RT,F0-01,"Quadro real, processo, responsáveis e prazos confirmados",Por fazer,Por atribuir
 F1-01,Auditar ontologia e axiomas atuais,R2,F0-01,Inventário e problemas documentados; validação no Protégé,Concluído e publicado,Por atribuir
 F1-02,Modelar semestre e identidade imutável da aula,R2/R5/R7,F1-01,Identidade independente de sala e hora; semestre explícito ou desconhecido; portabilidade LF/CRLF,Concluído e publicado,Por atribuir
-F1-03,"Modelar versões, regras, avaliações e pedidos",R2/R5/R7,F1-02,"Modelo conceptual revisto, consistente e documentado",Em curso — modelo de versões validado localmente; restantes modelos na Fase 1D,Por atribuir
+F1-03,"Modelar versões, regras, avaliações e pedidos",R2/R5/R7,F1-02,"Modelo conceptual revisto, consistente e documentado",Em curso — versões publicadas; regras e qualidade validadas localmente na Fase 1D; modelo dos pedidos pendente na Fase 1E,Por atribuir
 F2-01,Adaptar importação e preservar proveniência,R2,F1-03,Registos originais preservados; resultados reproduzidos e semestres validados,Por fazer,Por atribuir
 F2-02,Integrar associações docentes–UC confirmadas,R2,F2-01,Associações com proveniência; sem atribuição inventada a turnos,Por fazer,Por atribuir
 F3-01,Configurar armazenamento RDF persistente,R2,F2-01,"Consulta, atualização, reinício e recuperação testados",Por fazer,Por atribuir

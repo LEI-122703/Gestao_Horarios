@@ -159,11 +159,13 @@ def validate_graph(graph, query_path=None):
 def materialize_violations(graph):
     """Recalcula os resultados e materializa apenas violações confirmadas.
 
-    É idempotente; remove resultados antigos desta regra quando os dados mudam.
+    É idempotente; substitui a auditoria corrente e preserva evidências de execuções.
     Não modifica as aulas nem as suas relações e não executa um reasoner.
     """
+    historical = (set(graph.subjects(ADS.violacaoDoResultado, None))
+                  | set(graph.objects(None, ADS.registaViolacao)))
     for violation in list(graph.subjects(ADS.violaRegra, RULE)):
-        if (violation, RDF.type, ADS.ViolacaoCapacidade) in graph:
+        if (violation, RDF.type, ADS.ViolacaoCapacidade) in graph and violation not in historical:
             graph.remove((violation, None, None))
     if (RULE, RDF.type, ADS.Regra) not in graph:
         raise ValueError("A descrição declarativa da regra não foi carregada.")
@@ -174,6 +176,8 @@ def materialize_violations(graph):
         aula = URIRef(row["id_aula"])
         sala = URIRef(row["id_sala"])
         violation = ADS["violacaocapacidade-" + stable_id(aula, RULE)]
+        if violation in historical:
+            continue
         graph.add((violation, RDF.type, OWL.NamedIndividual))
         graph.add((violation, RDF.type, ADS.ViolacaoCapacidade))
         graph.add((violation, RDFS.label, Literal(

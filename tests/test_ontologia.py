@@ -738,15 +738,34 @@ class ExportacoesTests(unittest.TestCase):
                               ADS["estado-em-vigor"], ADS["estado-arquivada"]},
             ADS.TipoVersao: {ADS["tipo-original-importada"], ADS["tipo-variante-proposta"],
                             ADS["tipo-alteracao-aprovada"]},
-            ADS.Regra: {RULE},
+            ADS.Regra: {RULE, *(ADS[f"regra-{name}"] for name in (
+                "duracao-consecutiva", "conflito-sala", "conflito-turma", "adequacao-sala", "conflito-turno",
+                "validade-intervalo", "conflito-professor", "mancha-horaria"))},
+            ADS.CriterioQualidade: {ADS[f"criterio-aulas-{name}"] for name in (
+                "sobrelotadas", "excesso-duracao", "conflito-sala", "conflito-turma", "salas-inadequadas",
+                "conflito-turno", "sem-sala", "fora-mancha")},
+            ADS.NaturezaRestricao: {ADS["natureza-obrigatoria"], ADS["natureza-preferencial"]},
+            ADS.EstadoValidacao: {ADS[f"validacao-{name}"] for name in (
+                "conforme", "violacao", "indeterminado", "nao-aplicavel")},
+            ADS.DirecaoOtimizacao: {ADS["direcao-minimizar"], ADS["direcao-maximizar"]},
+            ADS.EstadoMetrica: {ADS["metrica-calculada"], ADS["metrica-sem-dados"]},
         }
         expected = set().union(*controlled.values())
         self.assertEqual(set(self.modelo.subjects(RDF.type, OWL.NamedIndividual)), expected)
         for cls in self.modelo.subjects(RDF.type, OWL.Class):
             self.assertEqual(set(self.modelo.subjects(RDF.type, cls)), controlled.get(cls, set()))
+        catalogue_fields = {
+            cls: {ADS[name] for name in names.split()} for cls, names in (
+                (ADS.Regra, "codigoRegra finalidadeRegra categoriaRegra fonteRegra estatutoRegra mecanismoRegra"),
+                (ADS.CriterioQualidade, "codigoCriterio unidadeMedidaCriterio metodoCalculoCriterio "
+                                      "normalizacaoCriterio direcaoOtimizacao regraRelacionadaCriterio"),
+            )
+        }
         for type_ in (OWL.ObjectProperty, OWL.DatatypeProperty):
             for prop in self.modelo.subjects(RDF.type, type_):
-                self.assertFalse(list(self.modelo.triples((None, prop, None))))
+                allowed = {subject for cls, fields in catalogue_fields.items() if prop in fields
+                           for subject in controlled[cls]}
+                self.assertLessEqual(set(self.modelo.subjects(prop, None)), allowed)
         self.assertFalse(any("demo-" in str(term) for triple in self.modelo for term in triple))
 
     def test_todos_os_tipos_e_predicados_do_dominio_estao_no_modelo(self):

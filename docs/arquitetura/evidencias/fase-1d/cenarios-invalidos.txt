@@ -1,0 +1,24 @@
+coberturaAvaliacao | https://example.org/ads/iscte#avaliacaoqualidade-demo-1d-cobertura | esperava-se um único valor explícito válido
+configuracaoDaRegra | https://example.org/ads/iscte#configuracaoregra-demo-1d-duracao-180 | esperava-se um único valor explícito válido
+contagens-de-conformidade | https://example.org/ads/iscte#avaliacaoqualidade-demo-1d-cobertura | avaliadas devem coincidir com conformes mais aulas em violação
+criterio-repetido | https://example.org/ads/iscte#pesocriterio-demo-1d-prioridade-atribuicao-1 | chave repetida ('https://example.org/ads/iscte#configuracaoavaliacao-demo-1d-prioridade-atribuicao', 'https://example.org/ads/iscte#criterio-aulas-sem-sala')
+criterio-repetido | https://example.org/ads/iscte#pesocriterio-demo-1d-repetido | chave repetida ('https://example.org/ads/iscte#configuracaoavaliacao-demo-1d-prioridade-atribuicao', 'https://example.org/ads/iscte#criterio-aulas-sem-sala')
+criterioDoPeso | https://example.org/ads/iscte#pesocriterio-demo-1d-sem-criterio | esperava-se um único valor explícito válido
+duracaoMaximaMinutos | https://example.org/ads/iscte#configuracaoregra-demo-1d-duracao-180 | parâmetro reservado à regra de duração consecutiva
+duracaoMaximaMinutos | https://example.org/ads/iscte#configuracaoregra-demo-1d-duracao-240 | esperava-se um único valor explícito válido
+indeterminadosAvaliacao | https://example.org/ads/iscte#avaliacaoqualidade-demo-1d-sem-dados | esperava-se um único valor explícito válido
+metrica-sem-dados | https://example.org/ads/iscte#avaliacaoqualidade-demo-1d-sem-dados | sem dados avaliáveis, o estado deve ser explícito e os valores ficam ausentes
+pontuacaoNormalizada | https://example.org/ads/iscte#avaliacaoqualidade-demo-1d-cobertura | esperava-se um único valor explícito válido
+regra-do-resultado | https://example.org/ads/iscte#resultadovalidacao-demo-1d-duracao-240 | esta revisão não foi utilizada na execução
+resultado-repetido | https://example.org/ads/iscte#resultadovalidacao-demo-1d-capacidade-valida | chave repetida ('https://example.org/ads/iscte#execucaoavaliacao-demo-1d-inicial', 'https://example.org/ads/iscte#configuracaoregra-demo-1d-capacidade', 'capacidade-valida')
+resultado-repetido | https://example.org/ads/iscte#resultadovalidacao-demo-1d-duplicado | chave repetida ('https://example.org/ads/iscte#execucaoavaliacao-demo-1d-inicial', 'https://example.org/ads/iscte#configuracaoregra-demo-1d-capacidade', 'capacidade-valida')
+resultadoDaExecucao | https://example.org/ads/iscte#resultadovalidacao-demo-1d-conflito-nao-aplicavel | esperava-se um único valor explícito válido
+revisao-regra-anterior | https://example.org/ads/iscte#configuracaoregra-demo-1d-duracao-240 | a origem deve ser revisão anterior da mesma regra
+revisao-regra-repetida | https://example.org/ads/iscte#configuracaoregra-demo-1d-duracao-240 | chave repetida ('https://example.org/ads/iscte#regra-duracao-consecutiva', 2)
+revisao-regra-repetida | https://example.org/ads/iscte#configuracaoregra-demo-1d-repetida | chave repetida ('https://example.org/ads/iscte#regra-duracao-consecutiva', 2)
+revisaoRegra | https://example.org/ads/iscte#configuracaoregra-demo-1d-duracao-180 | esperava-se um único valor explícito válido
+sem-pesos-positivos | https://example.org/ads/iscte#configuracaoavaliacao-demo-1d-prioridade-atribuicao | a soma dos pesos da configuração deve ser positiva
+valorPeso | https://example.org/ads/iscte#pesocriterio-demo-1d-prioridade-atribuicao-0 | esperava-se um único valor explícito válido
+valorPeso | https://example.org/ads/iscte#pesocriterio-demo-1d-prioridade-atribuicao-1 | esperava-se um único valor explícito válido
+versao-da-metrica | https://example.org/ads/iscte#avaliacaoqualidade-demo-1d-cobertura | a versão diverge da execução
+Violações de integridade das avaliações: 23

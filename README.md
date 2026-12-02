@@ -22,6 +22,8 @@ scripts/
   calendario_letivo.py         Classificação temporal dos horários de origem conhecida
   versoes_horarios.py          Identidade e âmbitos das versões
   validar_integridade_versoes.py  Validação operacional de versões
+  validar_integridade_avaliacoes.py  Validação de revisões, resultados e métricas
+  cenarios_avaliacao.py        Cenários isolados de regras e qualidade
   validar_capacidade.py        Auditoria SPARQL, evidências e relatórios
   docentes_iscte.py            Recolha independente de atividades letivas
   analisar_docentes.py         Qualidade e correspondência dos CSV locais
@@ -38,6 +40,7 @@ tests/
   test_docentes.py             Regressões da recolha e análise local
   test_identidade_temporalidade.py  Identidade, versões e fronteiras do calendário
   test_versoes_horarios.py      Integridade, derivação e reconciliação de versões
+  test_regras_e_qualidade.py    Regras, avaliações, histórico e comparabilidade
 reports/
   qualidade_dados.md           Qualidade dos horários e salas
   docentes_qualidade_correspondencias.md  Qualidade e correspondência de UCs
@@ -75,7 +78,7 @@ mantido exatamente como estava e é copiado integralmente para a saída.
 
 ## Modelo conceptual
 
-O modelo contém 26 classes, 30 pares de propriedades inversas e 31
+O modelo contém 36 classes, 36 pares de propriedades inversas e 80
 restrições. `UnidadeCurricular`, `Turno` e `Aula` distinguem UC, grupo de ensino
 e representação de uma ocorrência letiva e são classes disjuntas.
 `Turma` representa um grupo de alunos.
@@ -135,9 +138,15 @@ sala para todas as aulas. Sob a Open World Assumption, uma relação ausente nã
 prova automaticamente inconsistência. Domain/Range permitem inferir tipos;
 não são campos obrigatórios. RDFLib não materializa as inversas automaticamente.
 
-O modelo conceptual contém o indivíduo `regra-capacidade-normal` e
-os indivíduos controlados de estado e tipo de versão. As aulas, salas
-e cenários pertencem às exportações de dados ou de validação.
+O modelo conceptual contém o catálogo de nove regras e oito critérios,
+incluindo `regra-capacidade-normal`, e vocabulários controlados. As
+aulas e salas são dados importados ou de validação. As configurações,
+pesos e execuções fictícias aparecem apenas nas cópias de validação.
+
+A Fase 1D separa a identidade das regras das suas revisões, as execuções
+dos resultados e os critérios permanentes dos pesos por política.
+Consultar o [modelo de regras e qualidade](docs/arquitetura/modelo_regras_e_qualidade.md)
+para o catálogo, a cobertura, a comparabilidade e o histórico.
 
 ## Importar e testar
 
@@ -153,6 +162,7 @@ Com `modelo.owl` já existente e guardado no Protégé:
 ```powershell
 .\.venv\Scripts\python.exe scripts\gerar_ontologia.py
 .\.venv\Scripts\python.exe scripts\validar_integridade_versoes.py
+.\.venv\Scripts\python.exe scripts\validar_integridade_avaliacoes.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
@@ -237,6 +247,11 @@ para o HermiT com uma versão original e duas propostas fictícias.
 `scripts/validar_integridade_versoes.py --cenarios` verifica as
 asserções dessas versões. O validador devolve um código de saída
 diferente de zero quando encontra violações e deixa o grafo intacto.
+
+Para a Fase 1D, `--cenarios-avaliacoes` prepara a cópia lógica de
+revisões e avaliações para HermiT. O validador de avaliações aceita
+`--cenarios` e `--cenarios-invalidos`. O segundo modo deve devolver
+código de saída 1 e mostrar os diagnósticos.
 
 A regra `ClassificarAulaSobrelotada` infere sobrelotação quando os
 inscritos excedem a capacidade normal. O HermiT rejeita os átomos

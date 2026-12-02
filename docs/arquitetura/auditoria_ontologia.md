@@ -1,5 +1,14 @@
 # Fase 1A — Auditoria conceptual da ontologia
 
+## Seguimento na Fase 1D
+
+A regra de capacidade conserva a identidade, o SWRL, a SQWRL e a
+auditoria SPARQL. A Fase 1D acrescenta revisões de regras, execuções,
+estados de validação e evidências históricas. Critérios, pesos e
+cobertura passam a ter contratos explícitos de comparabilidade.
+Consultar o [modelo de regras e qualidade](modelo_regras_e_qualidade.md)
+e as [evidências da Fase 1D](evidencias/fase-1d/).
+
 ## Seguimento na Fase 1C
 
 A revisão das observações A01 a A03 separou a importação em dois

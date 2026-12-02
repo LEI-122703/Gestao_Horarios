@@ -6,10 +6,12 @@ from tempfile import mkdtemp
 from rdflib import BNode, Namespace, RDF
 
 if __package__:
+    from .cenarios_avaliacao import add_assessment_scenarios
     from .gerar_ontologia import add_controlled_scenarios
     from .modelo_ontologia import ROOT, load_model
     from .versoes_horarios import add_version_scenarios
 else:
+    from cenarios_avaliacao import add_assessment_scenarios
     from gerar_ontologia import add_controlled_scenarios
     from modelo_ontologia import ROOT, load_model
     from versoes_horarios import add_version_scenarios
@@ -57,7 +59,7 @@ def remove_rules(graph):
         graph.remove((node, None, None))
 
 
-def generate_copy(*, swrl_scenarios=False, version_scenarios=False) -> Path:
+def generate_copy(*, swrl_scenarios=False, version_scenarios=False, assessment_scenarios=False) -> Path:
     graph = load_model()
     if swrl_scenarios:
         add_controlled_scenarios(graph)
@@ -68,6 +70,9 @@ def generate_copy(*, swrl_scenarios=False, version_scenarios=False) -> Path:
         if version_scenarios:
             add_version_scenarios(graph)
             name = "validacao-hermit-versoes.owl"
+        elif assessment_scenarios:
+            add_assessment_scenarios(graph)
+            name = "validacao-hermit-avaliacoes.owl"
 
     OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
     destination = Path(mkdtemp(prefix="ads-", dir=OUTPUT_ROOT)) / name
@@ -85,8 +90,11 @@ def main():
     )
     options.add_argument("--cenarios-versoes", action="store_true",
                          help="acrescenta versões fictícias à cópia lógica para o HermiT")
+    options.add_argument("--cenarios-avaliacoes", action="store_true",
+                         help="acrescenta avaliações fictícias à cópia lógica para o HermiT")
     args = parser.parse_args()
-    print(generate_copy(swrl_scenarios=args.cenarios_swrl, version_scenarios=args.cenarios_versoes))
+    print(generate_copy(swrl_scenarios=args.cenarios_swrl, version_scenarios=args.cenarios_versoes,
+                        assessment_scenarios=args.cenarios_avaliacoes))
 
 
 if __name__ == "__main__":
