@@ -16,10 +16,12 @@ if __package__:
     from .calendario_letivo import add_calendar, classify_date, load_calendar
     from .modelo_ontologia import BASE, ROOT, load_model, make, slug, stable_id
     from .validar_capacidade import materialize_violations, write_report
+    from .versoes_horarios import ARQUIVADA, ORIGINAL, import_partition, register_version
 else:
     from calendario_letivo import add_calendar, classify_date, load_calendar
     from modelo_ontologia import BASE, ROOT, load_model, make, slug, stable_id
     from validar_capacidade import materialize_violations, write_report
+    from versoes_horarios import ARQUIVADA, ORIGINAL, import_partition, register_version
 
 
 def text(value):
@@ -242,15 +244,18 @@ def load_classes(graph, filename, limite=None):
         raise ValueError("O limite não pode ser negativo.")
 
     count = 0
-    horario = make(graph, "Horario", "csv-iscte", "Horário importado dos CSV ISCTE")
-    version = make(graph, "VersaoHorario", "importacao-csv", "Importação dos CSV ISCTE")
-    graph.add((horario, BASE.temVersao, version))
     if limite == 0:
         return count
 
     digest, calendar = source_calendar(filename)
-    graph.add((version, BASE.sha256Fonte, Literal(digest, datatype=XSD.string)))
-    semesters = add_calendar(graph, horario, calendar) if calendar else {}
+    if calendar:
+        year, semesters = add_calendar(graph, calendar)
+        source_key = "csv-iscte-" + slug(calendar["ano_letivo"])
+    else:
+        year, semesters = None, {}
+        _, canonical = source_fingerprints(filename)
+        source_key = f"csv-{canonical}"
+    partitions = {}
     for line_number, (row, aula_key, occurrence_key) in enumerate(source_records(filename, limite), start=2):
         course = row.get("Curso", "")
         unit = row.get("Unidade de execução", "")
@@ -288,6 +293,13 @@ def load_classes(graph, filename, limite=None):
         aula = make(graph, "Aula", aula_key, aula_label)
         link_occurrence(graph, aula, occurrence_key)
 
+        class_date = as_date(row.get("Dia"))
+        semester, _ = classify_date(row.get("Dia"), class_date, calendar)
+        if semester not in partitions:
+            partitions[semester] = import_partition(
+                graph, source_key, digest, year, semester, semesters.get(semester),
+            )
+        horario, version = partitions[semester]
         graph.add((aula, BASE.temTurno, turno))
         graph.add((aula, BASE.pertenceAHorario, horario))
         graph.add((aula, BASE.pertenceAVersao, version))
@@ -307,10 +319,8 @@ def load_classes(graph, filename, limite=None):
             if number is not None:
                 graph.add((aula, property_, Literal(number, datatype=XSD.integer)))
 
-        class_date = as_date(row.get("Dia"))
         if class_date:
             graph.add((aula, BASE.dataAula, Literal(class_date, datatype=XSD.date)))
-        semester, _ = classify_date(row.get("Dia"), class_date, calendar)
         if semester is not None:
             graph.add((aula, BASE.emSemestre, semesters[semester]))
         start_time = as_time(row.get("Início"))
@@ -347,8 +357,8 @@ SCENARIOS = (
 def add_controlled_scenarios(graph, extended=True):
     """Cria os três exemplos iniciais; extended inclui os casos de regressão."""
     horario = make(graph, "Horario", "demo-capacidade", "Horário de cenários controlados")
-    version = make(graph, "VersaoHorario", "demo-capacidade", "Versão dos cenários controlados")
-    graph.add((horario, BASE.temVersao, version))
+    version = register_version(graph, "demo-capacidade", "Versão dos cenários controlados",
+                               horario, ORIGINAL, ARQUIVADA)
     edificio = make(graph, "Edificio", "demo-capacidade", "Edifício de demonstração")
     for key, title, enrolled, capacity, has_room in SCENARIOS:
         if not extended and key not in ("valida", "sobrelotada", "sem-capacidade"):

@@ -7,6 +7,9 @@
 - [Fase 1B.1](fase-1b.1/comparacao-lf-crlf.txt) — duas importações completas
   em cópias temporárias e comparação semântica dos grafos.
 
+- [Fase 1C](fase-1c/) — consistência do modelo e das versões em HermiT,
+  validação de capacidade em Drools e SQWRL, testes e reconciliação LF/CRLF.
+
 As capturas de execução são as das sessões originais. Foi omitida a
 barra de título, onde o Protégé mostra o caminho local do ficheiro.
 Os [logs históricos do projeto](../../gestao/evidencias/) mantêm-se

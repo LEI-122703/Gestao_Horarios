@@ -116,6 +116,27 @@
         <rdfs:range rdf:resource="https://example.org/ads/iscte#Semestre"/>
     </owl:ObjectProperty>
 
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#criadaPor">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#criouVersao"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Pessoa"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#criouVersao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Pessoa"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#estadoVersao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#EstadoVersao"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#tipoVersao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#TipoVersao"/>
+    </owl:ObjectProperty>
+
     <!-- https://example.org/ads/iscte#afetaAula -->
 
     <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#afetaAula">
@@ -239,10 +260,11 @@
     <!-- https://example.org/ads/iscte#derivaDeVersao -->
 
     <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#derivaDeVersao">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
         <owl:inverseOf rdf:resource="https://example.org/ads/iscte#originaVersao"/>
         <rdfs:domain rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
         <rdfs:range rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
-        <rdfs:comment xml:lang="pt">Relação direta entre versões de base e resultantes. Permite ramificações; não se declara transitiva nem funcional.</rdfs:comment>
+        <rdfs:comment xml:lang="pt">Origem direta de uma versão do mesmo horário. Permite ramificações.</rdfs:comment>
     </owl:ObjectProperty>
     
 
@@ -675,6 +697,16 @@
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
     </owl:DatatypeProperty>
 
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#dataImportacaoVersao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#dataPublicacaoVersao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+
     <!-- https://example.org/ads/iscte#capacidadeExame -->
 
     <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#capacidadeExame">
@@ -992,6 +1024,45 @@
         <rdfs:comment xml:lang="pt">Semestre de um ano letivo com limites do calendário quando conhecidos.</rdfs:comment>
     </owl:Class>
 
+    <owl:Class rdf:about="https://example.org/ads/iscte#EstadoVersao">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="https://example.org/ads/iscte#estado-rascunho"/>
+                <rdf:Description rdf:about="https://example.org/ads/iscte#estado-proposta"/>
+                <rdf:Description rdf:about="https://example.org/ads/iscte#estado-em-vigor"/>
+                <rdf:Description rdf:about="https://example.org/ads/iscte#estado-arquivada"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="pt">Estado no ciclo de vida da aplicação.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#TipoVersao">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="https://example.org/ads/iscte#tipo-original-importada"/>
+                <rdf:Description rdf:about="https://example.org/ads/iscte#tipo-variante-proposta"/>
+                <rdf:Description rdf:about="https://example.org/ads/iscte#tipo-alteracao-aprovada"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="pt">Origem da versão, independente do seu estado.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#HorarioImportacaoIndeterminada">
+        <rdfs:subClassOf rdf:resource="https://example.org/ads/iscte#Horario"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#referenteASemestre"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/ads/iscte#Semestre"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="pt">Âmbito de importação de aulas cujo semestre é indeterminado, fora das comparações semestrais.</rdfs:comment>
+    </owl:Class>
+
     <!-- https://example.org/ads/iscte#Aula -->
 
     <owl:Class rdf:about="https://example.org/ads/iscte#Aula">
@@ -1012,7 +1083,15 @@
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://example.org/ads/iscte#pertenceAHorario"/>
-                <owl:someValuesFrom rdf:resource="https://example.org/ads/iscte#Horario"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/ads/iscte#Horario"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#pertenceAVersao"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
@@ -1221,7 +1300,74 @@
 
     <!-- https://example.org/ads/iscte#VersaoHorario -->
 
-    <owl:Class rdf:about="https://example.org/ads/iscte#VersaoHorario"/>
+    <owl:Class rdf:about="https://example.org/ads/iscte#VersaoHorario">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#versaoDe"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/ads/iscte#Horario"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#identificadorVersao"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#estadoVersao"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/ads/iscte#EstadoVersao"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#tipoVersao"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/ads/iscte#TipoVersao"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#criadaPor"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/ads/iscte#Pessoa"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#derivaDeVersao"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#dataCriacaoVersao"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#dataPublicacaoVersao"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#dataImportacaoVersao"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#sha256Fonte"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="pt">Versão concreta de um horário, com identidade, origem e estado próprios.</rdfs:comment>
+    </owl:Class>
     
 
 
@@ -1249,6 +1395,58 @@
 
     
 
+
+    <owl:NamedIndividual rdf:about="https://example.org/ads/iscte#estado-rascunho">
+        <rdf:type rdf:resource="https://example.org/ads/iscte#EstadoVersao"/>
+        <rdfs:label xml:lang="pt">Rascunho</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/ads/iscte#estado-proposta">
+        <rdf:type rdf:resource="https://example.org/ads/iscte#EstadoVersao"/>
+        <rdfs:label xml:lang="pt">Proposta</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/ads/iscte#estado-em-vigor">
+        <rdf:type rdf:resource="https://example.org/ads/iscte#EstadoVersao"/>
+        <rdfs:label xml:lang="pt">Em vigor</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/ads/iscte#estado-arquivada">
+        <rdf:type rdf:resource="https://example.org/ads/iscte#EstadoVersao"/>
+        <rdfs:label xml:lang="pt">Arquivada</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:AllDifferent>
+        <owl:distinctMembers rdf:parseType="Collection">
+                <rdf:Description rdf:about="https://example.org/ads/iscte#estado-rascunho"/>
+                <rdf:Description rdf:about="https://example.org/ads/iscte#estado-proposta"/>
+                <rdf:Description rdf:about="https://example.org/ads/iscte#estado-em-vigor"/>
+                <rdf:Description rdf:about="https://example.org/ads/iscte#estado-arquivada"/>
+        </owl:distinctMembers>
+    </owl:AllDifferent>
+
+    <owl:NamedIndividual rdf:about="https://example.org/ads/iscte#tipo-original-importada">
+        <rdf:type rdf:resource="https://example.org/ads/iscte#TipoVersao"/>
+        <rdfs:label xml:lang="pt">Original importada</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/ads/iscte#tipo-variante-proposta">
+        <rdf:type rdf:resource="https://example.org/ads/iscte#TipoVersao"/>
+        <rdfs:label xml:lang="pt">Variante proposta por utilizador</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/ads/iscte#tipo-alteracao-aprovada">
+        <rdf:type rdf:resource="https://example.org/ads/iscte#TipoVersao"/>
+        <rdfs:label xml:lang="pt">Versão resultante de alteração aprovada</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:AllDifferent>
+        <owl:distinctMembers rdf:parseType="Collection">
+                <rdf:Description rdf:about="https://example.org/ads/iscte#tipo-original-importada"/>
+                <rdf:Description rdf:about="https://example.org/ads/iscte#tipo-variante-proposta"/>
+                <rdf:Description rdf:about="https://example.org/ads/iscte#tipo-alteracao-aprovada"/>
+        </owl:distinctMembers>
+    </owl:AllDifferent>
 
     <!-- https://example.org/ads/iscte#regra-capacidade-normal -->
 

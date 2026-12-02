@@ -668,6 +668,8 @@ class ModeloOWLTests(unittest.TestCase):
                     ADS.ocorreEm: ADS.Sala,
                     ADS.emSemestre: ADS.Semestre,
                     ADS.representaOcorrencia: ADS.OcorrenciaAula,
+                    ADS.pertenceAHorario: ADS.Horario,
+                    ADS.pertenceAVersao: ADS.VersaoHorario,
                 }.get(prop)
                 if (graph.value(restriction, OWL.maxQualifiedCardinality) is not None or
                         graph.value(restriction, OWL.qualifiedCardinality) is not None):
@@ -675,7 +677,10 @@ class ModeloOWLTests(unittest.TestCase):
                     self.assertEqual(graph.value(restriction, OWL.onClass), expected_class)
         self.assertEqual(observed, {
             (ADS.Aula, ADS.temTurno, OWL.someValuesFrom, ADS.Turno),
-            (ADS.Aula, ADS.pertenceAHorario, OWL.someValuesFrom, ADS.Horario),
+            (ADS.Aula, ADS.pertenceAHorario, OWL.qualifiedCardinality,
+             Literal(1, datatype=XSD.nonNegativeInteger)),
+            (ADS.Aula, ADS.pertenceAVersao, OWL.qualifiedCardinality,
+             Literal(1, datatype=XSD.nonNegativeInteger)),
             (ADS.Aula, ADS.ocorreEm, OWL.allValuesFrom, ADS.Sala),
             (ADS.Aula, ADS.ocorreEm, OWL.maxQualifiedCardinality,
              Literal(1, datatype=XSD.nonNegativeInteger)),
@@ -728,10 +733,17 @@ class ExportacoesTests(unittest.TestCase):
             self.assertEqual(len(list(graph.subjects(RDF.type, OWL.Ontology))), 1)
 
     def test_modelo_nao_contem_individuos_csv_ou_cenarios(self):
-        self.assertEqual(set(self.modelo.subjects(RDF.type, OWL.NamedIndividual)), {RULE})
+        controlled = {
+            ADS.EstadoVersao: {ADS["estado-rascunho"], ADS["estado-proposta"],
+                              ADS["estado-em-vigor"], ADS["estado-arquivada"]},
+            ADS.TipoVersao: {ADS["tipo-original-importada"], ADS["tipo-variante-proposta"],
+                            ADS["tipo-alteracao-aprovada"]},
+            ADS.Regra: {RULE},
+        }
+        expected = set().union(*controlled.values())
+        self.assertEqual(set(self.modelo.subjects(RDF.type, OWL.NamedIndividual)), expected)
         for cls in self.modelo.subjects(RDF.type, OWL.Class):
-            if cls != ADS.Regra:
-                self.assertFalse(list(self.modelo.subjects(RDF.type, cls)))
+            self.assertEqual(set(self.modelo.subjects(RDF.type, cls)), controlled.get(cls, set()))
         for type_ in (OWL.ObjectProperty, OWL.DatatypeProperty):
             for prop in self.modelo.subjects(RDF.type, type_):
                 self.assertFalse(list(self.modelo.triples((None, prop, None))))

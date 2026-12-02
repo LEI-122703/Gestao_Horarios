@@ -8,9 +8,11 @@ from rdflib import BNode, Namespace, RDF
 if __package__:
     from .gerar_ontologia import add_controlled_scenarios
     from .modelo_ontologia import ROOT, load_model
+    from .versoes_horarios import add_version_scenarios
 else:
     from gerar_ontologia import add_controlled_scenarios
     from modelo_ontologia import ROOT, load_model
+    from versoes_horarios import add_version_scenarios
 
 
 SWRL = Namespace("http://www.w3.org/2003/11/swrl#")
@@ -55,7 +57,7 @@ def remove_rules(graph):
         graph.remove((node, None, None))
 
 
-def generate_copy(*, swrl_scenarios=False) -> Path:
+def generate_copy(*, swrl_scenarios=False, version_scenarios=False) -> Path:
     graph = load_model()
     if swrl_scenarios:
         add_controlled_scenarios(graph)
@@ -63,6 +65,9 @@ def generate_copy(*, swrl_scenarios=False) -> Path:
     else:
         remove_rules(graph)
         name = "validacao-hermit.owl"
+        if version_scenarios:
+            add_version_scenarios(graph)
+            name = "validacao-hermit-versoes.owl"
 
     OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
     destination = Path(mkdtemp(prefix="ads-", dir=OUTPUT_ROOT)) / name
@@ -73,12 +78,15 @@ def generate_copy(*, swrl_scenarios=False) -> Path:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument(
         "--cenarios-swrl", action="store_true",
         help="preserva SWRL/SQWRL e acrescenta exemplos sintéticos sem inferências",
     )
+    options.add_argument("--cenarios-versoes", action="store_true",
+                         help="acrescenta versões fictícias à cópia lógica para o HermiT")
     args = parser.parse_args()
-    print(generate_copy(swrl_scenarios=args.cenarios_swrl))
+    print(generate_copy(swrl_scenarios=args.cenarios_swrl, version_scenarios=args.cenarios_versoes))
 
 
 if __name__ == "__main__":

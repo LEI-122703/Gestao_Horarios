@@ -40,11 +40,10 @@ def classify_date(raw_date, iso_date, calendar):
     return None, "fora dos períodos de aulas"
 
 
-def add_calendar(graph, schedule, calendar):
+def add_calendar(graph, calendar):
     year_code = calendar["ano_letivo"]
     year = make(graph, "AnoLetivo", year_code, year_code)
     graph.add((year, BASE.codigoAnoLetivo, Literal(year_code, datatype=XSD.string)))
-    graph.add((schedule, BASE.referenteAAnoLetivo, year))
     semesters = {}
     for term in calendar["semestres"]:
         number = term["numero"]
@@ -55,4 +54,4 @@ def add_calendar(graph, schedule, calendar):
         graph.add((semester, BASE.dataInicioSemestre, Literal(start, datatype=XSD.date)))
         graph.add((semester, BASE.dataFimSemestre, Literal(end, datatype=XSD.date)))
         semesters[number] = semester
-    return semesters
+    return year, semesters

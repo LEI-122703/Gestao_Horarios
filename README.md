@@ -20,6 +20,8 @@ scripts/
   modelo_ontologia.py          Leitura do modelo e utilitários RDF/identificadores
   gerar_ontologia.py           Importação dos CSV e escrita de horarios.owl
   calendario_letivo.py         Classificação temporal dos horários de origem conhecida
+  versoes_horarios.py          Identidade e âmbitos das versões
+  validar_integridade_versoes.py  Validação operacional de versões
   validar_capacidade.py        Auditoria SPARQL, evidências e relatórios
   docentes_iscte.py            Recolha independente de atividades letivas
   analisar_docentes.py         Qualidade e correspondência dos CSV locais
@@ -35,6 +37,7 @@ tests/
   test_ontologia.py            Regressões do modelo, importação e auditoria
   test_docentes.py             Regressões da recolha e análise local
   test_identidade_temporalidade.py  Identidade, versões e fronteiras do calendário
+  test_versoes_horarios.py      Integridade, derivação e reconciliação de versões
 reports/
   qualidade_dados.md           Qualidade dos horários e salas
   docentes_qualidade_correspondencias.md  Qualidade e correspondência de UCs
@@ -72,7 +75,7 @@ mantido exatamente como estava e é copiado integralmente para a saída.
 
 ## Modelo conceptual
 
-O modelo contém 23 classes, 29 pares de propriedades inversas e 19
+O modelo contém 26 classes, 30 pares de propriedades inversas e 31
 restrições. `UnidadeCurricular`, `Turno` e `Aula` distinguem UC, grupo de ensino
 e representação de uma ocorrência letiva e são classes disjuntas.
 `Turma` representa um grupo de alunos.
@@ -92,11 +95,13 @@ As salas conservam capacidades normal/exame, características e localização.
 versões e `derivaDeVersao` relaciona versões. Cada `Aula` liga-se a uma
 `OcorrenciaAula` permanente através de `representaOcorrencia`. Uma nova
 representação pode alterar sala, data e horas conservando essa ligação.
-O horário agregado refere-se ao `AnoLetivo` 2022/2023. Cada aula recebe
-`emSemestre` quando a data de início é compatível com um período de aulas
-do calendário oficial associado à origem. Os restantes casos ficam
-indeterminados. Os detalhes estão em
-[Identidade e temporalidade](docs/arquitetura/identidade_e_temporalidade.md).
+O ano letivo de 2022/2023 tem dois horários semestrais e um âmbito
+de importação indeterminado, cada um com a sua versão original
+arquivada. As aulas classificadas pela data ligam-se ao horário do
+semestre correspondente. A proveniência de cada versão identifica o CSV
+e referencia o IRI agregado anterior. A estratégia temporal consta de
+[Identidade e temporalidade](docs/arquitetura/identidade_e_temporalidade.md)
+e a migração de [Modelo de versões](docs/arquitetura/modelo_versoes_horarios.md).
 
 Na importação, `sha256Fonte` regista o SHA-256 dos bytes efetivamente
 lidos. O calendário histórico usa um SHA-256 canónico calculado após
@@ -115,7 +120,8 @@ As restrições incluem:
 
 ```text
 Aula SubClassOf temTurno some Turno
-Aula SubClassOf pertenceAHorario some Horario
+Aula SubClassOf pertenceAHorario exactly 1 Horario
+Aula SubClassOf pertenceAVersao exactly 1 VersaoHorario
 Aula SubClassOf ocorreEm only Sala
 Aula SubClassOf ocorreEm max 1 Sala
 Aula SubClassOf representaOcorrencia exactly 1 OcorrenciaAula
@@ -129,9 +135,9 @@ sala para todas as aulas. Sob a Open World Assumption, uma relação ausente nã
 prova automaticamente inconsistência. Domain/Range permitem inferir tipos;
 não são campos obrigatórios. RDFLib não materializa as inversas automaticamente.
 
-O modelo não contém aulas, salas ou cenários importados. Conserva o indivíduo
-fixo `regra-capacidade-normal`, que descreve conhecimento, os recursos SWRL e
-os nós anónimos. Não se inventam docentes, pedidos ou avaliações a partir dos CSV.
+O modelo conceptual contém o indivíduo `regra-capacidade-normal` e
+os indivíduos controlados de estado e tipo de versão. As aulas, salas
+e cenários pertencem às exportações de dados ou de validação.
 
 ## Importar e testar
 
@@ -146,6 +152,7 @@ Com `modelo.owl` já existente e guardado no Protégé:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\gerar_ontologia.py
+.\.venv\Scripts\python.exe scripts\validar_integridade_versoes.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
@@ -224,6 +231,12 @@ O segundo devolve `cenarios-swrl.owl`, com as regras e seis aulas
 sintéticas. Usar **SWRLTab > OWL+SWRL->Drools > Run Drools** e,
 em **SQWRLTab**, executar `ConsultarAulasSobrelotadas`.
 As cópias ficam em `tmp/validacao-ontologia/`, ignorada pelo Git.
+
+Com `--cenarios-versoes`, o mesmo script prepara uma cópia lógica
+para o HermiT com uma versão original e duas propostas fictícias.
+`scripts/validar_integridade_versoes.py --cenarios` verifica as
+asserções dessas versões. O validador devolve um código de saída
+diferente de zero quando encontra violações e deixa o grafo intacto.
 
 A regra `ClassificarAulaSobrelotada` infere sobrelotação quando os
 inscritos excedem a capacidade normal. O HermiT rejeita os átomos

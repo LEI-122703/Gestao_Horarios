@@ -1,0 +1,18 @@
+Modelo conceptual
+HermiT: HermiT
+Original: 480 axiom(s), 2 SWRL rule(s)
+Original: java.lang.IllegalArgumentException: A SWRL rule uses a built-in atom, but built-in atoms are not supported yet.
+Copy: 478 axiom(s), 0 SWRL rule(s)
+Consistent: true
+Unsatisfiable named classes excluding owl:Nothing: []
+Cenário de versões completo
+HermiT: HermiT
+Original: 480 axiom(s), 2 SWRL rule(s)
+Original: java.lang.IllegalArgumentException: A SWRL rule uses a built-in atom, but built-in atoms are not supported yet.
+Copy: 570 axiom(s), 0 SWRL rule(s)
+Consistent: true
+Unsatisfiable named classes excluding owl:Nothing: []
+
+Protégé 5.6.9 — classificação das cópias do modelo e das versões
+2026-12-02 21:19:07.709 [Classification Thread] INFO  OWLReasonerManager    Ontologies processed in 72 ms by HermiT
+2026-12-02 21:19:54.021 [Classification Thread] INFO  OWLReasonerManager    Ontologies processed in 151 ms by HermiT

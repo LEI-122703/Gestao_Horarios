@@ -151,8 +151,15 @@ class IdentidadeTemporalidadeTests(unittest.TestCase):
         aulas = list(self.graph.subjects(RDF.type, ADS.Aula))
         self.assertEqual(sum(self.graph.value(aula, ADS.dataAula) is None for aula in aulas), 2)
         self.assertEqual(len(list(self.graph.subject_objects(ADS.representaOcorrencia))), 6)
-        self.assertFalse(list(self.graph.objects(None, ADS.referenteASemestre)))
-        self.assertEqual(list(self.graph.objects(None, ADS.sha256Fonte)), [Literal("fonte-teste", datatype=XSD.string)])
+        self.assertEqual(Counter(int(self.graph.value(term, ADS.numeroSemestre))
+                                 for term in self.graph.objects(None, ADS.referenteASemestre)), {1: 1, 2: 1})
+        pending = set(self.graph.subjects(RDF.type, ADS.HorarioImportacaoIndeterminada))
+        self.assertEqual(len(pending), 1)
+        pending_schedule = next(iter(pending))
+        self.assertFalse(list(self.graph.objects(pending_schedule, ADS.referenteASemestre)))
+        self.assertEqual(len(list(self.graph.subjects(ADS.pertenceAHorario, pending_schedule))), 4)
+        self.assertEqual(list(self.graph.objects(None, ADS.sha256Fonte)),
+                         [Literal("fonte-teste", datatype=XSD.string)] * 3)
 
     def test_csv_externo_com_data_compativel_fica_sem_semestre(self):
         self.write_rows([self.row()])

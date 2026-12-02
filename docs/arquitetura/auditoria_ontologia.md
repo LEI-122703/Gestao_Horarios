@@ -1,5 +1,13 @@
 # Fase 1A — Auditoria conceptual da ontologia
 
+## Seguimento na Fase 1C
+
+A revisão das observações A01 a A03 separou a importação em dois
+horários semestrais e num âmbito indeterminado, com autoria, estado,
+proveniência e regras de integridade explícitas para as versões.
+As contagens e evidências atualizadas estão no
+[modelo de versões de horários](modelo_versoes_horarios.md).
+
 ## Seguimento na Fase 1B
 
 As observações A01 e A02 deram origem a `OcorrenciaAula`, `AnoLetivo` e
