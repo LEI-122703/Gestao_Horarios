@@ -1,0 +1,318 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definicoes_ADS" targetNamespace="https://example.org/ads/bpmn" name="Gestão de mudanças de sala">
+  <bpmn:process id="Processo_Mudanca_Sala" name="Gestão de mudanças de sala" isExecutable="false">
+    <bpmn:documentation>Processo conceptual do ponto 7. A análise pode ser repetida. A aplicação futura revalida a base e a sala e guarda o efeito numa transação.</bpmn:documentation>
+    <bpmn:laneSet id="Responsabilidades">
+      <bpmn:lane id="Solicitante" name="Solicitante">
+        <bpmn:flowNodeRef>Inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Submeter</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>CancelarPendente</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Responsavel" name="Responsável pelo horário">
+        <bpmn:flowNodeRef>RegistarCancelamento</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Cancelado</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Analisar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Decidir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Rejeitar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Rejeitado</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Aprovar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Aguardar</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Aplicacao" name="Aplicação futura">
+        <bpmn:flowNodeRef>Revalidar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Pronto</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Aplicar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Conflito</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Aplicado</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Inicio" name="Início">
+      <bpmn:outgoing>Fluxo_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Submeter" name="Submeter pedido de mudança">
+      <bpmn:incoming>Fluxo_1</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="CancelarPendente" name="Cancelamento pendente?" gatewayDirection="Diverging">
+      <bpmn:incoming>Fluxo_2</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_3</bpmn:outgoing>
+      <bpmn:outgoing>Fluxo_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="RegistarCancelamento" name="Registar cancelamento">
+      <bpmn:incoming>Fluxo_3</bpmn:incoming>
+      <bpmn:incoming>Fluxo_6</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Cancelado" name="Cancelado">
+      <bpmn:incoming>Fluxo_7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="Analisar" name="Analisar salas, regras e impacto">
+      <bpmn:incoming>Fluxo_4</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Decidir" name="Resultado da análise?" gatewayDirection="Diverging">
+      <bpmn:incoming>Fluxo_5</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_6</bpmn:outgoing>
+      <bpmn:outgoing>Fluxo_8</bpmn:outgoing>
+      <bpmn:outgoing>Fluxo_10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Rejeitar" name="Justificar rejeição">
+      <bpmn:incoming>Fluxo_8</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Rejeitado" name="Rejeitado">
+      <bpmn:incoming>Fluxo_9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="Aprovar" name="Aprovar sala e fundamentar">
+      <bpmn:incoming>Fluxo_10</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:task id="Revalidar" name="Revalidar base em vigor e sala">
+      <bpmn:incoming>Fluxo_11</bpmn:incoming>
+      <bpmn:incoming>Fluxo_14</bpmn:incoming>
+      <bpmn:incoming>Fluxo_18</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Pronto" name="Base e sala confirmadas?" gatewayDirection="Diverging">
+      <bpmn:incoming>Fluxo_12</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_13</bpmn:outgoing>
+      <bpmn:outgoing>Fluxo_15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Aguardar" name="Aguardar nova análise ou evidência">
+      <bpmn:incoming>Fluxo_13</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Aplicar" name="Aplicar em transação e criar versão">
+      <bpmn:incoming>Fluxo_15</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Conflito" name="Escrita confirmada?" gatewayDirection="Diverging">
+      <bpmn:incoming>Fluxo_16</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_17</bpmn:outgoing>
+      <bpmn:outgoing>Fluxo_18</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Aplicado" name="Aplicado">
+      <bpmn:incoming>Fluxo_17</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Fluxo_1" sourceRef="Inicio" targetRef="Submeter" />
+    <bpmn:sequenceFlow id="Fluxo_2" sourceRef="Submeter" targetRef="CancelarPendente" />
+    <bpmn:sequenceFlow id="Fluxo_3" sourceRef="CancelarPendente" targetRef="RegistarCancelamento" name="Sim" />
+    <bpmn:sequenceFlow id="Fluxo_4" sourceRef="CancelarPendente" targetRef="Analisar" name="Não" />
+    <bpmn:sequenceFlow id="Fluxo_5" sourceRef="Analisar" targetRef="Decidir" />
+    <bpmn:sequenceFlow id="Fluxo_6" sourceRef="Decidir" targetRef="RegistarCancelamento" name="Cancelar" />
+    <bpmn:sequenceFlow id="Fluxo_7" sourceRef="RegistarCancelamento" targetRef="Cancelado" />
+    <bpmn:sequenceFlow id="Fluxo_8" sourceRef="Decidir" targetRef="Rejeitar" name="Rejeitar" />
+    <bpmn:sequenceFlow id="Fluxo_9" sourceRef="Rejeitar" targetRef="Rejeitado" />
+    <bpmn:sequenceFlow id="Fluxo_10" sourceRef="Decidir" targetRef="Aprovar" name="Aprovar" />
+    <bpmn:sequenceFlow id="Fluxo_11" sourceRef="Aprovar" targetRef="Revalidar" />
+    <bpmn:sequenceFlow id="Fluxo_12" sourceRef="Revalidar" targetRef="Pronto" />
+    <bpmn:sequenceFlow id="Fluxo_13" sourceRef="Pronto" targetRef="Aguardar" name="Não" />
+    <bpmn:sequenceFlow id="Fluxo_14" sourceRef="Aguardar" targetRef="Revalidar" name="Nova evidência" />
+    <bpmn:sequenceFlow id="Fluxo_15" sourceRef="Pronto" targetRef="Aplicar" name="Sim" />
+    <bpmn:sequenceFlow id="Fluxo_16" sourceRef="Aplicar" targetRef="Conflito" />
+    <bpmn:sequenceFlow id="Fluxo_17" sourceRef="Conflito" targetRef="Aplicado" name="Sim" />
+    <bpmn:sequenceFlow id="Fluxo_18" sourceRef="Conflito" targetRef="Revalidar" name="Conflito concorrente" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagrama_1E" name="Processo de mudança de sala">
+    <bpmndi:BPMNPlane id="Plano_1E" bpmnElement="Processo_Mudanca_Sala">
+      <bpmndi:BPMNShape id="Forma_Solicitante" bpmnElement="Solicitante" isHorizontal="true">
+        <dc:Bounds x="34" y="88" width="1892" height="158" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_Responsavel" bpmnElement="Responsavel" isHorizontal="true">
+        <dc:Bounds x="34" y="246" width="1892" height="244" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_Aplicacao" bpmnElement="Aplicacao" isHorizontal="true">
+        <dc:Bounds x="34" y="490" width="1892" height="260" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_Inicio" bpmnElement="Inicio">
+        <dc:Bounds x="96" y="145" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="42" y="184" width="140" height="39" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_Submeter" bpmnElement="Submeter">
+        <dc:Bounds x="155" y="130" width="150" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_CancelarPendente" bpmnElement="CancelarPendente">
+        <dc:Bounds x="352" y="138" width="46" height="46" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="305" y="95" width="140" height="39" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_RegistarCancelamento" bpmnElement="RegistarCancelamento">
+        <dc:Bounds x="975" y="257" width="150" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_Cancelado" bpmnElement="Cancelado">
+        <dc:Bounds x="1214" y="272" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1160" y="311" width="140" height="39" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_Analisar" bpmnElement="Analisar">
+        <dc:Bounds x="435" y="345" width="150" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_Decidir" bpmnElement="Decidir">
+        <dc:Bounds x="667" y="353" width="46" height="46" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="556" y="307" width="140" height="39" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_Rejeitar" bpmnElement="Rejeitar">
+        <dc:Bounds x="770" y="304" width="150" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_Rejeitado" bpmnElement="Rejeitado">
+        <dc:Bounds x="1034" y="321" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="980" y="360" width="140" height="39" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_Aprovar" bpmnElement="Aprovar">
+        <dc:Bounds x="770" y="391" width="150" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_Revalidar" bpmnElement="Revalidar">
+        <dc:Bounds x="970" y="526" width="160" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_Pronto" bpmnElement="Pronto">
+        <dc:Bounds x="1237" y="534" width="46" height="46" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1190" y="595" width="140" height="39" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_Aguardar" bpmnElement="Aguardar">
+        <dc:Bounds x="1370" y="374" width="160" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_Aplicar" bpmnElement="Aplicar">
+        <dc:Bounds x="1395" y="526" width="160" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_Conflito" bpmnElement="Conflito">
+        <dc:Bounds x="1637" y="534" width="46" height="46" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1648" y="589" width="140" height="39" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Forma_Aplicado" bpmnElement="Aplicado">
+        <dc:Bounds x="1829" y="541" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1775" y="580" width="140" height="39" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Trajeto_1" bpmnElement="Fluxo_1">
+        <di:waypoint x="128" y="161" />
+        <di:waypoint x="155" y="161" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Trajeto_2" bpmnElement="Fluxo_2">
+        <di:waypoint x="305" y="161" />
+        <di:waypoint x="352" y="161" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Trajeto_3" bpmnElement="Fluxo_3">
+        <di:waypoint x="398" y="161" />
+        <di:waypoint x="1050" y="161" />
+        <di:waypoint x="1050" y="257" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="345" y="137" width="160" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Trajeto_4" bpmnElement="Fluxo_4">
+        <di:waypoint x="375" y="184" />
+        <di:waypoint x="375" y="376" />
+        <di:waypoint x="435" y="376" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="312" y="239" width="160" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Trajeto_5" bpmnElement="Fluxo_5">
+        <di:waypoint x="585" y="376" />
+        <di:waypoint x="667" y="376" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Trajeto_6" bpmnElement="Fluxo_6">
+        <di:waypoint x="690" y="353" />
+        <di:waypoint x="690" y="288" />
+        <di:waypoint x="975" y="288" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="680" y="263" width="160" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Trajeto_7" bpmnElement="Fluxo_7">
+        <di:waypoint x="1125" y="288" />
+        <di:waypoint x="1214" y="288" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Trajeto_8" bpmnElement="Fluxo_8">
+        <di:waypoint x="713" y="376" />
+        <di:waypoint x="735" y="376" />
+        <di:waypoint x="735" y="335" />
+        <di:waypoint x="770" y="335" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="665" y="310" width="160" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Trajeto_9" bpmnElement="Fluxo_9">
+        <di:waypoint x="920" y="335" />
+        <di:waypoint x="1034" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Trajeto_10" bpmnElement="Fluxo_10">
+        <di:waypoint x="690" y="399" />
+        <di:waypoint x="690" y="422" />
+        <di:waypoint x="770" y="422" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="644" y="399" width="160" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Trajeto_11" bpmnElement="Fluxo_11">
+        <di:waypoint x="920" y="422" />
+        <di:waypoint x="950" y="422" />
+        <di:waypoint x="950" y="557" />
+        <di:waypoint x="970" y="557" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Trajeto_12" bpmnElement="Fluxo_12">
+        <di:waypoint x="1130" y="557" />
+        <di:waypoint x="1237" y="557" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Trajeto_13" bpmnElement="Fluxo_13">
+        <di:waypoint x="1260" y="534" />
+        <di:waypoint x="1260" y="405" />
+        <di:waypoint x="1370" y="405" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1216" y="380" width="160" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Trajeto_14" bpmnElement="Fluxo_14">
+        <di:waypoint x="1450" y="374" />
+        <di:waypoint x="1450" y="356" />
+        <di:waypoint x="1146" y="356" />
+        <di:waypoint x="1146" y="500" />
+        <di:waypoint x="1050" y="500" />
+        <di:waypoint x="1050" y="526" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1220" y="332" width="160" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Trajeto_15" bpmnElement="Fluxo_15">
+        <di:waypoint x="1283" y="557" />
+        <di:waypoint x="1395" y="557" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1253" y="531" width="160" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Trajeto_16" bpmnElement="Fluxo_16">
+        <di:waypoint x="1555" y="557" />
+        <di:waypoint x="1637" y="557" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Trajeto_17" bpmnElement="Fluxo_17">
+        <di:waypoint x="1683" y="557" />
+        <di:waypoint x="1829" y="557" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1665" y="532" width="160" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Trajeto_18" bpmnElement="Fluxo_18">
+        <di:waypoint x="1660" y="580" />
+        <di:waypoint x="1660" y="673" />
+        <di:waypoint x="1050" y="673" />
+        <di:waypoint x="1050" y="588" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1275" y="648" width="160" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

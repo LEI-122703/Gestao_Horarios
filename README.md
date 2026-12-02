@@ -24,6 +24,8 @@ scripts/
   validar_integridade_versoes.py  Validação operacional de versões
   validar_integridade_avaliacoes.py  Validação de revisões, resultados e métricas
   cenarios_avaliacao.py        Cenários isolados de regras e qualidade
+  validar_integridade_pedidos.py  Validação do ciclo e da aplicação de pedidos
+  cenarios_pedidos.py         Cenários isolados de mudanças de sala
   validar_capacidade.py        Auditoria SPARQL, evidências e relatórios
   docentes_iscte.py            Recolha independente de atividades letivas
   analisar_docentes.py         Qualidade e correspondência dos CSV locais
@@ -41,6 +43,7 @@ tests/
   test_identidade_temporalidade.py  Identidade, versões e fronteiras do calendário
   test_versoes_horarios.py      Integridade, derivação e reconciliação de versões
   test_regras_e_qualidade.py    Regras, avaliações, histórico e comparabilidade
+  test_pedidos_alteracao.py     Pedidos, alternativas, decisões e revalidação
 reports/
   qualidade_dados.md           Qualidade dos horários e salas
   docentes_qualidade_correspondencias.md  Qualidade e correspondência de UCs
@@ -78,7 +81,7 @@ mantido exatamente como estava e é copiado integralmente para a saída.
 
 ## Modelo conceptual
 
-O modelo contém 36 classes, 36 pares de propriedades inversas e 80
+O modelo contém 42 classes, 39 pares de propriedades inversas e 123
 restrições. `UnidadeCurricular`, `Turno` e `Aula` distinguem UC, grupo de ensino
 e representação de uma ocorrência letiva e são classes disjuntas.
 `Turma` representa um grupo de alunos.
@@ -148,6 +151,11 @@ dos resultados e os critérios permanentes dos pesos por política.
 Consultar o [modelo de regras e qualidade](docs/arquitetura/modelo_regras_e_qualidade.md)
 para o catálogo, a cobertura, a comparabilidade e o histórico.
 
+A Fase 1E modela a mudança de sala de uma ocorrência, da submissão
+à análise, decisão e eventual aplicação numa nova versão. Consultar o
+[modelo de pedidos, UML e BPMN](docs/arquitetura/modelo_pedidos_alteracao.md)
+para a proveniência, verificação de alternativas e revalidação.
+
 ## Importar e testar
 
 Na raiz, preparar o ambiente em PowerShell se necessário:
@@ -163,6 +171,7 @@ Com `modelo.owl` já existente e guardado no Protégé:
 .\.venv\Scripts\python.exe scripts\gerar_ontologia.py
 .\.venv\Scripts\python.exe scripts\validar_integridade_versoes.py
 .\.venv\Scripts\python.exe scripts\validar_integridade_avaliacoes.py
+.\.venv\Scripts\python.exe scripts\validar_integridade_pedidos.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
@@ -252,6 +261,10 @@ Para a Fase 1D, `--cenarios-avaliacoes` prepara a cópia lógica de
 revisões e avaliações para HermiT. O validador de avaliações aceita
 `--cenarios` e `--cenarios-invalidos`. O segundo modo deve devolver
 código de saída 1 e mostrar os diagnósticos.
+
+Para a Fase 1E, `--cenarios-pedidos` prepara a cópia lógica do ciclo
+do pedido para HermiT. O validador de pedidos aceita `--cenarios` e
+`--cenarios-invalidos`. A importação regular permanece sem pedidos fictícios.
 
 A regra `ClassificarAulaSobrelotada` infere sobrelotação quando os
 inscritos excedem a capacidade normal. O HermiT rejeita os átomos

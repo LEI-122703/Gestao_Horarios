@@ -11,6 +11,8 @@
   validação de capacidade em Drools e SQWRL, testes e reconciliação LF/CRLF.
 - [Fase 1D](fase-1d/) — consistência do modelo e dos cenários de avaliação,
   execução de Drools e SQWRL, testes de integridade e reconciliação LF/CRLF.
+- [Fase 1E](fase-1e/) — ciclo dos pedidos, HermiT, Drools e SQWRL,
+  validação formal do BPMN, testes e reconciliação LF/CRLF.
 
 As capturas de execução são as das sessões originais. Foi omitida a
 barra de título, onde o Protégé mostra o caminho local do ficheiro.

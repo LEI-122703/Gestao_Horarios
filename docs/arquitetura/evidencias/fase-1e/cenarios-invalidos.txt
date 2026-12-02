@@ -1,0 +1,37 @@
+afetaAula | https://example.org/ads/iscte#pedidomudancasala-demo-1e-b | esperava-se um único valor explícito válido
+analise-da-decisao | https://example.org/ads/iscte#pedidomudancasala-demo-1e-d | a decisão requer análise própria, anterior e compatível com a sala aprovada
+aplicacao-do-historico | https://example.org/ads/iscte#eventopedido-demo-1e-c-4 | o instante deve coincidir com a aplicação registada
+aplicacao-incompativel | https://example.org/ads/iscte#pedidomudancasala-demo-1e-d | os dados da aplicação exigem estado Aplicado
+aplicacao-repetida | https://example.org/ads/iscte#pedidomudancasala-demo-1e-h | há mais de um evento de aplicação
+atributo-alterado | https://example.org/ads/iscte#pedidomudancasala-demo-1e-c | a aplicação alterou horaFim
+atributo-alterado | https://example.org/ads/iscte#pedidomudancasala-demo-1e-h | a aplicação alterou horaFim
+cronologia-do-pedido | https://example.org/ads/iscte#pedidomudancasala-demo-1e-c | a ordem deve ser submissão, decisão e aplicação
+cronologia-do-pedido | https://example.org/ads/iscte#pedidomudancasala-demo-1e-d | a ordem deve ser submissão, decisão e aplicação
+decididoPor | https://example.org/ads/iscte#pedidomudancasala-demo-1e-e | esperava-se um único valor explícito válido
+decididoPor | https://example.org/ads/iscte#pedidomudancasala-demo-1e-f | esperava-se um único valor explícito válido
+decisao-do-historico | https://example.org/ads/iscte#eventopedido-demo-1e-d-3 | o autor e o instante devem coincidir com a decisão registada
+decisao-do-historico | https://example.org/ads/iscte#eventopedido-demo-1e-e-2 | o autor e o instante devem coincidir com a decisão registada
+decisao-do-historico | https://example.org/ads/iscte#eventopedido-demo-1e-f-3 | o autor e o instante devem coincidir com a decisão registada
+decisao-incompativel | https://example.org/ads/iscte#pedidomudancasala-demo-1e-c | a decisão deve corresponder ao estado atual
+decisao-incompativel | https://example.org/ads/iscte#pedidomudancasala-demo-1e-e | a decisão deve corresponder ao estado atual
+decisaoMudancaSala | https://example.org/ads/iscte#pedidomudancasala-demo-1e-c | esperava-se um único valor explícito válido
+estado-do-historico | https://example.org/ads/iscte#pedidomudancasala-demo-1e-e | o estado atual diverge do último evento
+estadoMudancaSala | https://example.org/ads/iscte#pedidomudancasala-demo-1e-e | esperava-se um único valor explícito válido
+identificador-pedido-repetido | https://example.org/ads/iscte#pedidomudancasala-demo-1e-a | chave repetida DEMO-1E-A
+identificador-pedido-repetido | https://example.org/ads/iscte#pedidomudancasala-demo-1e-b | chave repetida DEMO-1E-A
+identificadorPedido | https://example.org/ads/iscte#pedidomudancasala-demo-1e-g | esperava-se um único valor explícito válido
+impacto-incompativel | https://example.org/ads/iscte#analisepedido-demo-1e-b | as execuções devem comparar a versão analisada com uma variante derivada, na mesma revisão de dados
+justificacao-sem-decisao | https://example.org/ads/iscte#pedidomudancasala-demo-1e-e | a justificação da decisão requer uma decisão
+justificacaoDecisao | https://example.org/ads/iscte#pedidomudancasala-demo-1e-d | esperava-se um único valor explícito válido
+referenteAVersao | https://example.org/ads/iscte#pedidomudancasala-demo-1e-b | esperava-se um único valor explícito válido
+revalidacao-da-aplicacao | https://example.org/ads/iscte#pedidomudancasala-demo-1e-c | a sala deve ter verificações favoráveis atualizadas na base usada
+revalidacao-da-aplicacao | https://example.org/ads/iscte#pedidomudancasala-demo-1e-h | a sala deve ter verificações favoráveis atualizadas na base usada
+sala-de-submissao | https://example.org/ads/iscte#pedidomudancasala-demo-1e-a | a representação de submissão diverge do valor registado no pedido
+sala-ja-atribuida | https://example.org/ads/iscte#pedidomudancasala-demo-1e-h | a sala aprovada já está atribuída na versão base
+sala-resultante | https://example.org/ads/iscte#pedidomudancasala-demo-1e-c | a representação resultante deve usar a sala aprovada
+salaAprovadaPedido | https://example.org/ads/iscte#pedidomudancasala-demo-1e-f | esperava-se um único valor explícito válido
+solicitadaPor | https://example.org/ads/iscte#pedidomudancasala-demo-1e-a | esperava-se um único valor explícito válido
+submissao-do-historico | https://example.org/ads/iscte#eventopedido-demo-1e-a-1 | o evento inicial deve coincidir com a submissão
+transicao-invalida | https://example.org/ads/iscte#eventopedido-demo-1e-c-4 | a transição não corresponde ao estado anterior ou ao fluxo permitido
+transicao-invalida | https://example.org/ads/iscte#eventopedido-demo-1e-h-duplicado-5 | a transição não corresponde ao estado anterior ou ao fluxo permitido
+Violações de integridade dos pedidos: 36

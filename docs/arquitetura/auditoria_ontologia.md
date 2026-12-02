@@ -1,5 +1,13 @@
 # Fase 1A — Auditoria conceptual da ontologia
 
+## Seguimento na Fase 1E
+
+O pedido de mudança de sala ganhou identidade, histórico, análise
+de alternativas e decisão controlada. A versão de submissão é
+preservada e a aplicação exige revalidação sobre a versão base.
+Consultar o [modelo, UML e BPMN](modelo_pedidos_alteracao.md) e as
+[evidências da Fase 1E](evidencias/fase-1e/).
+
 ## Seguimento na Fase 1D
 
 A regra de capacidade conserva a identidade, o SWRL, a SQWRL e a

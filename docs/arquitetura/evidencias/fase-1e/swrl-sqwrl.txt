@@ -1,0 +1,11 @@
+Fase 1E — SWRLTab e SQWRLTab, Protégé 5.6.9
+As capturas mostram as execuções na interface. Verificação direta do grafo:
+
+Engine: Drools null
+Lessons: 6
+Asserted overloaded lessons before inference: 0
+Total inferred axioms: 3155
+Inferred overloaded lessons: [https://example.org/ads/iscte#aula-demo-sobrelotada]
+SQWRL rows: 1
+SQWRL selection: [https://example.org/ads/iscte#aula-demo-sobrelotada]
+Ontology class assertions unchanged: true

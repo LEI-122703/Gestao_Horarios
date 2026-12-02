@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1960" height="790" viewBox="0 0 1960 790" role="img" aria-labelledby="title desc">
+<title id="title">Processo de mudança de sala</title>
+<desc id="desc">BPMN 2.0 com raias do solicitante, responsável e futura aplicação, da submissão à decisão e aplicação.</desc>
+<defs><marker id="arrow" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L9 4L0 8z" fill="#344455"/></marker></defs>
+<style>text{font-family:Segoe UI,sans-serif;fill:#162636;text-anchor:middle}.title{font-size:27px;font-weight:650;text-anchor:start}.lane{font-size:13px;font-weight:600}.name{font-size:15px;font-weight:600}.caption{font-size:13px;font-weight:500;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.edge{fill:none;stroke:#344455;stroke-width:1.55;marker-end:url(#arrow)}.shape{fill:#fff;stroke:#30465e;stroke-width:1.7}.end{stroke-width:3.3}</style>
+<rect width="1960" height="790" fill="white"/><text class="title" x="35" y="53">Gestão de pedidos de mudança de sala</text>
+<rect x="34" y="88" width="1892" height="158" fill="#f4f8fc" stroke="#a0afbd"/>
+<rect x="34" y="88" width="32" height="158" fill="#e2ecf6" stroke="#a0afbd"/>
+<text class="lane" transform="translate(55 167) rotate(-90)">Solicitante</text>
+<rect x="34" y="246" width="1892" height="244" fill="#f9fbfe" stroke="#a0afbd"/>
+<rect x="34" y="246" width="32" height="244" fill="#e2ecf6" stroke="#a0afbd"/>
+<text class="lane" transform="translate(55 368) rotate(-90)">Responsável pelo horário</text>
+<rect x="34" y="490" width="1892" height="260" fill="#f2f7fa" stroke="#a0afbd"/>
+<rect x="34" y="490" width="32" height="260" fill="#e2ecf6" stroke="#a0afbd"/>
+<text class="lane" transform="translate(55 620) rotate(-90)">Aplicação futura</text>
+<polyline class="edge" points="128,161 155,161"/>
+<polyline class="edge" points="305,161 352,161"/>
+<polyline class="edge" points="398,161 1050,161 1050,257"/>
+<polyline class="edge" points="375,184 375,376 435,376"/>
+<polyline class="edge" points="585,376 667,376"/>
+<polyline class="edge" points="690,353 690,288 975,288"/>
+<polyline class="edge" points="1125,288 1214,288"/>
+<polyline class="edge" points="713,376 735,376 735,335 770,335"/>
+<polyline class="edge" points="920,335 1034,335"/>
+<polyline class="edge" points="690,399 690,422 770,422"/>
+<polyline class="edge" points="920,422 950,422 950,557 970,557"/>
+<polyline class="edge" points="1130,557 1237,557"/>
+<polyline class="edge" points="1260,534 1260,405 1370,405"/>
+<polyline class="edge" points="1450,374 1450,356 1146,356 1146,500 1050,500 1050,526"/>
+<polyline class="edge" points="1283,557 1395,557"/>
+<polyline class="edge" points="1555,557 1637,557"/>
+<polyline class="edge" points="1683,557 1829,557"/>
+<polyline class="edge" points="1660,580 1660,673 1050,673 1050,588"/>
+<circle class="shape " cx="112" cy="161" r="16"/>
+<text class="caption" x="112" y="197"><tspan x="112" dy="0">Início</tspan></text>
+<rect class="shape" x="155" y="130" width="150" height="62" rx="9"/>
+<circle cx="171" cy="138" r="2.6" fill="none" stroke="#344455"/><path d="M166 146q5 -7 10 0" fill="none" stroke="#344455"/>
+<text class="name" x="230" y="158"><tspan x="230" dy="0">Submeter pedido</tspan><tspan x="230" dy="17">de mudança</tspan></text>
+<path class="shape" d="M375 138 L398 161 L375 184 L352 161 Z"/>
+<path d="M367 153L383 169M367 169L383 153" stroke="#344455" stroke-width="2"/>
+<text class="caption" x="375" y="108"><tspan x="375" dy="0">Cancelamento</tspan><tspan x="375" dy="17">pendente?</tspan></text>
+<rect class="shape" x="975" y="257" width="150" height="62" rx="9"/>
+<circle cx="991" cy="265" r="2.6" fill="none" stroke="#344455"/><path d="M986 273q5 -7 10 0" fill="none" stroke="#344455"/>
+<text class="name" x="1050" y="285"><tspan x="1050" dy="0">Registar</tspan><tspan x="1050" dy="17">cancelamento</tspan></text>
+<circle class="shape end" cx="1230" cy="288" r="16"/>
+<text class="caption" x="1230" y="324"><tspan x="1230" dy="0">Cancelado</tspan></text>
+<rect class="shape" x="435" y="345" width="150" height="62" rx="9"/>
+<circle cx="451" cy="353" r="2.6" fill="none" stroke="#344455"/><path d="M446 361q5 -7 10 0" fill="none" stroke="#344455"/>
+<text class="name" x="510" y="373"><tspan x="510" dy="0">Analisar salas,</tspan><tspan x="510" dy="17">regras e impacto</tspan></text>
+<path class="shape" d="M690 353 L713 376 L690 399 L667 376 Z"/>
+<path d="M682 368L698 384M682 384L698 368" stroke="#344455" stroke-width="2"/>
+<text class="caption" x="626" y="320"><tspan x="626" dy="0">Resultado</tspan><tspan x="626" dy="17">da análise?</tspan></text>
+<rect class="shape" x="770" y="304" width="150" height="62" rx="9"/>
+<circle cx="786" cy="312" r="2.6" fill="none" stroke="#344455"/><path d="M781 320q5 -7 10 0" fill="none" stroke="#344455"/>
+<text class="name" x="845" y="332"><tspan x="845" dy="0">Justificar</tspan><tspan x="845" dy="17">rejeição</tspan></text>
+<circle class="shape end" cx="1050" cy="337" r="16"/>
+<text class="caption" x="1050" y="373"><tspan x="1050" dy="0">Rejeitado</tspan></text>
+<rect class="shape" x="770" y="391" width="150" height="62" rx="9"/>
+<circle cx="786" cy="399" r="2.6" fill="none" stroke="#344455"/><path d="M781 407q5 -7 10 0" fill="none" stroke="#344455"/>
+<text class="name" x="845" y="419"><tspan x="845" dy="0">Aprovar sala</tspan><tspan x="845" dy="17">e fundamentar</tspan></text>
+<rect class="shape" x="970" y="526" width="160" height="62" rx="9"/>
+<text class="name" x="1050" y="554"><tspan x="1050" dy="0">Revalidar base</tspan><tspan x="1050" dy="17">em vigor e sala</tspan></text>
+<path class="shape" d="M1260 534 L1283 557 L1260 580 L1237 557 Z"/>
+<path d="M1252 549L1268 565M1252 565L1268 549" stroke="#344455" stroke-width="2"/>
+<text class="caption" x="1260" y="608"><tspan x="1260" dy="0">Base e sala</tspan><tspan x="1260" dy="17">confirmadas?</tspan></text>
+<rect class="shape" x="1370" y="374" width="160" height="62" rx="9"/>
+<text class="name" x="1450" y="402"><tspan x="1450" dy="0">Aguardar nova</tspan><tspan x="1450" dy="17">análise ou evidência</tspan></text>
+<rect class="shape" x="1395" y="526" width="160" height="62" rx="9"/>
+<text class="name" x="1475" y="554"><tspan x="1475" dy="0">Aplicar em transação</tspan><tspan x="1475" dy="17">e criar versão</tspan></text>
+<path class="shape" d="M1660 534 L1683 557 L1660 580 L1637 557 Z"/>
+<path d="M1652 549L1668 565M1652 565L1668 549" stroke="#344455" stroke-width="2"/>
+<text class="caption" x="1718" y="602"><tspan x="1718" dy="0">Escrita</tspan><tspan x="1718" dy="17">confirmada?</tspan></text>
+<circle class="shape end" cx="1845" cy="557" r="16"/>
+<text class="caption" x="1845" y="593"><tspan x="1845" dy="0">Aplicado</tspan></text>
+<text class="caption" x="425" y="150"><tspan x="425" dy="0">Sim</tspan></text>
+<text class="caption" x="392" y="252"><tspan x="392" dy="0">Não</tspan></text>
+<text class="caption" x="760" y="276"><tspan x="760" dy="0">Cancelar</tspan></text>
+<text class="caption" x="745" y="323"><tspan x="745" dy="0">Rejeitar</tspan></text>
+<text class="caption" x="724" y="412"><tspan x="724" dy="0">Aprovar</tspan></text>
+<text class="caption" x="1296" y="393"><tspan x="1296" dy="0">Não</tspan></text>
+<text class="caption" x="1300" y="345"><tspan x="1300" dy="0">Nova evidência</tspan></text>
+<text class="caption" x="1333" y="544"><tspan x="1333" dy="0">Sim</tspan></text>
+<text class="caption" x="1745" y="545"><tspan x="1745" dy="0">Sim</tspan></text>
+<text class="caption" x="1355" y="661"><tspan x="1355" dy="0">Conflito concorrente</tspan></text>
+</svg>

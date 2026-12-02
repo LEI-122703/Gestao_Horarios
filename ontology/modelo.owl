@@ -2602,6 +2602,562 @@
         <ads:normalizacaoCriterio rdf:datatype="http://www.w3.org/2001/XMLSchema#string">100 menos percentagem observada</ads:normalizacaoCriterio>
     </owl:NamedIndividual>
 
+    <!-- Fase 1E — Pedidos de mudança de sala -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#estadoMudancaSala">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoMudancaSala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#EstadoMudancaSala"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#decisaoMudancaSala">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoMudancaSala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#DecisaoMudancaSala"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#ocorrenciaDoPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoMudancaSala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#OcorrenciaAula"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#salaOriginalPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoMudancaSala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Sala"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#salaAprovadaPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoMudancaSala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Sala"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#versaoBaseAplicacao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoMudancaSala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#analiseDaDecisao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoMudancaSala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#AnalisePedido"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#analiseDaAplicacao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoMudancaSala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#AnalisePedido"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#eventoDoPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#EventoPedido"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#PedidoMudancaSala"/>
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#temEventoPedido"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temEventoPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoMudancaSala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#EventoPedido"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#estadoAnteriorEvento">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#EventoPedido"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#EstadoMudancaSala"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#novoEstadoEvento">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#EventoPedido"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#EstadoMudancaSala"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#autorEventoPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#EventoPedido"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Pessoa"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#analiseDoPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AnalisePedido"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#PedidoMudancaSala"/>
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#temAnalisePedido"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temAnalisePedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoMudancaSala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#AnalisePedido"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#responsavelAnalisePedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AnalisePedido"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#ResponsavelHorario"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#versaoAnalisadaPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AnalisePedido"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#revisaoReferenciaAnalise">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AnalisePedido"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#RevisaoDadosReferencia"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#alternativaRecomendada">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AnalisePedido"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#AlternativaSala"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#estadoImpactoPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AnalisePedido"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#EstadoValidacao"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#execucaoImpactoBase">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AnalisePedido"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#ExecucaoAvaliacao"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#execucaoImpactoVariante">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AnalisePedido"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#ExecucaoAvaliacao"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#alternativaDaAnalise">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AlternativaSala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#AnalisePedido"/>
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#temAlternativaSala"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temAlternativaSala">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AnalisePedido"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#AlternativaSala"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#salaAlternativa">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AlternativaSala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Sala"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#disponibilidadeAlternativa">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AlternativaSala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#EstadoValidacao"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#capacidadeAlternativa">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AlternativaSala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#EstadoValidacao"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#adequacaoAlternativa">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AlternativaSala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#EstadoValidacao"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#resultadoDaAlternativa">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AlternativaSala"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#ResultadoValidacao"/>
+    </owl:ObjectProperty>
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#identificadorPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoMudancaSala"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#dataAplicacaoPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#PedidoMudancaSala"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#ordemEventoPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#EventoPedido"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#dataEventoPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#EventoPedido"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#observacaoEventoPedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#EventoPedido"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#dataAnalisePedido">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AnalisePedido"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#PedidoMudancaSala">
+        <rdfs:subClassOf rdf:resource="https://example.org/ads/iscte#PedidoAlteracao"/>
+        <rdfs:comment xml:lang="pt">Pedido referente a uma ocorrência e versão de submissão, com aplicação rastreável.</rdfs:comment>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#decisaoPedido"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#estadoPedido"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#identificadorPedido"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#solicitadaPor"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#afetaAula"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#ocorrenciaDoPedido"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#referenteAVersao"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#salaOriginalPedido"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#motivoPedido"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#dataPedido"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#estadoMudancaSala"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#salaPretendida"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#decididoPor"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#dataDecisao"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#decisaoMudancaSala"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#justificacaoDecisao"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#salaAprovadaPedido"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#versaoBaseAplicacao"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#versaoResultante"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#dataAplicacaoPedido"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#analiseDaDecisao"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#analiseDaAplicacao"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#estadoPedido">
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+        <rdfs:comment xml:lang="pt">Campo textual legado. Para mudança de sala usar o vocabulário OWL controlado.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#decisaoPedido">
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+        <rdfs:comment xml:lang="pt">Campo textual legado. Para mudança de sala usar o vocabulário OWL controlado.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#EventoPedido">
+        <rdfs:comment xml:lang="pt">Histórico ordenado, incluindo a entrada inicial em Pendente.</rdfs:comment>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#eventoDoPedido"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#novoEstadoEvento"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#autorEventoPedido"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#ordemEventoPedido"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#dataEventoPedido"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#estadoAnteriorEvento"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#observacaoEventoPedido"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#AnalisePedido">
+        <rdfs:comment xml:lang="pt">Registo independente de análise com revisão dos dados e impacto facultativo.</rdfs:comment>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#analiseDoPedido"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#responsavelAnalisePedido"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#versaoAnalisadaPedido"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#revisaoReferenciaAnalise"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#dataAnalisePedido"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#alternativaRecomendada"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#estadoImpactoPedido"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#execucaoImpactoBase"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#execucaoImpactoVariante"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#AlternativaSala">
+        <rdfs:comment xml:lang="pt">Sala considerada numa análise e verificações explícitas na revisão aplicável.</rdfs:comment>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#alternativaDaAnalise"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#salaAlternativa"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#disponibilidadeAlternativa"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#capacidadeAlternativa"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#adequacaoAlternativa"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#EstadoMudancaSala">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/ads/iscte#pedido-pendente"/>
+                    <rdf:Description rdf:about="https://example.org/ads/iscte#pedido-em-analise"/>
+                    <rdf:Description rdf:about="https://example.org/ads/iscte#pedido-aprovado"/>
+                    <rdf:Description rdf:about="https://example.org/ads/iscte#pedido-rejeitado"/>
+                    <rdf:Description rdf:about="https://example.org/ads/iscte#pedido-cancelado"/>
+                    <rdf:Description rdf:about="https://example.org/ads/iscte#pedido-aplicado"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <owl:NamedIndividual rdf:about="https://example.org/ads/iscte#pedido-pendente">
+        <rdf:type rdf:resource="https://example.org/ads/iscte#EstadoMudancaSala"/>
+        <rdfs:label xml:lang="pt">Pendente</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/ads/iscte#pedido-em-analise">
+        <rdf:type rdf:resource="https://example.org/ads/iscte#EstadoMudancaSala"/>
+        <rdfs:label xml:lang="pt">Em análise</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/ads/iscte#pedido-aprovado">
+        <rdf:type rdf:resource="https://example.org/ads/iscte#EstadoMudancaSala"/>
+        <rdfs:label xml:lang="pt">Aprovado</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/ads/iscte#pedido-rejeitado">
+        <rdf:type rdf:resource="https://example.org/ads/iscte#EstadoMudancaSala"/>
+        <rdfs:label xml:lang="pt">Rejeitado</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/ads/iscte#pedido-cancelado">
+        <rdf:type rdf:resource="https://example.org/ads/iscte#EstadoMudancaSala"/>
+        <rdfs:label xml:lang="pt">Cancelado</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/ads/iscte#pedido-aplicado">
+        <rdf:type rdf:resource="https://example.org/ads/iscte#EstadoMudancaSala"/>
+        <rdfs:label xml:lang="pt">Aplicado</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:AllDifferent>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://example.org/ads/iscte#pedido-pendente"/>
+            <rdf:Description rdf:about="https://example.org/ads/iscte#pedido-em-analise"/>
+            <rdf:Description rdf:about="https://example.org/ads/iscte#pedido-aprovado"/>
+            <rdf:Description rdf:about="https://example.org/ads/iscte#pedido-rejeitado"/>
+            <rdf:Description rdf:about="https://example.org/ads/iscte#pedido-cancelado"/>
+            <rdf:Description rdf:about="https://example.org/ads/iscte#pedido-aplicado"/>
+        </owl:distinctMembers>
+    </owl:AllDifferent>
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#DecisaoMudancaSala">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/ads/iscte#decisao-pedido-aprovar"/>
+                    <rdf:Description rdf:about="https://example.org/ads/iscte#decisao-pedido-rejeitar"/>
+                    <rdf:Description rdf:about="https://example.org/ads/iscte#decisao-pedido-cancelar"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <owl:NamedIndividual rdf:about="https://example.org/ads/iscte#decisao-pedido-aprovar">
+        <rdf:type rdf:resource="https://example.org/ads/iscte#DecisaoMudancaSala"/>
+        <rdfs:label xml:lang="pt">Aprovação</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/ads/iscte#decisao-pedido-rejeitar">
+        <rdf:type rdf:resource="https://example.org/ads/iscte#DecisaoMudancaSala"/>
+        <rdfs:label xml:lang="pt">Rejeição</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/ads/iscte#decisao-pedido-cancelar">
+        <rdf:type rdf:resource="https://example.org/ads/iscte#DecisaoMudancaSala"/>
+        <rdfs:label xml:lang="pt">Cancelamento</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:AllDifferent>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://example.org/ads/iscte#decisao-pedido-aprovar"/>
+            <rdf:Description rdf:about="https://example.org/ads/iscte#decisao-pedido-rejeitar"/>
+            <rdf:Description rdf:about="https://example.org/ads/iscte#decisao-pedido-cancelar"/>
+        </owl:distinctMembers>
+    </owl:AllDifferent>
+
 </rdf:RDF>
 
 

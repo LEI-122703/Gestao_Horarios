@@ -749,6 +749,9 @@ class ExportacoesTests(unittest.TestCase):
                 "conforme", "violacao", "indeterminado", "nao-aplicavel")},
             ADS.DirecaoOtimizacao: {ADS["direcao-minimizar"], ADS["direcao-maximizar"]},
             ADS.EstadoMetrica: {ADS["metrica-calculada"], ADS["metrica-sem-dados"]},
+            ADS.EstadoMudancaSala: {ADS[f"pedido-{name}"] for name in (
+                "pendente", "em-analise", "aprovado", "rejeitado", "cancelado", "aplicado")},
+            ADS.DecisaoMudancaSala: {ADS[f"decisao-pedido-{name}"] for name in ("aprovar", "rejeitar", "cancelar")},
         }
         expected = set().union(*controlled.values())
         self.assertEqual(set(self.modelo.subjects(RDF.type, OWL.NamedIndividual)), expected)

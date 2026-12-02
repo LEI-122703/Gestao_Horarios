@@ -1,0 +1,2 @@
+BPMN 2.0.2 — conforme ao esquema XML normativo da OMG.
+Raias: 3; fluxos de sequência: 18.
