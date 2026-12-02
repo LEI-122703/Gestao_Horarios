@@ -1,0 +1,156 @@
+test_ano_incompativel_ou_desconhecido_fica_ambiguo (test_docentes.CorrespondenciaDocentesTests.test_ano_incompativel_ou_desconhecido_fica_ambiguo) ... ok
+test_apenas_codigo_nao_ignora_nome_divergente (test_docentes.CorrespondenciaDocentesTests.test_apenas_codigo_nao_ignora_nome_divergente) ... ok
+test_apenas_nome_nao_confirma_correspondencia (test_docentes.CorrespondenciaDocentesTests.test_apenas_nome_nao_confirma_correspondencia) ... ok
+test_ausencia_de_candidatos_e_nao_encontrada (test_docentes.CorrespondenciaDocentesTests.test_ausencia_de_candidatos_e_nao_encontrada) ... ok
+test_cobertura_nao_confunde_pessoas_com_atividades (test_docentes.CorrespondenciaDocentesTests.test_cobertura_nao_confunde_pessoas_com_atividades) ... ok
+test_codigo_campo_url_contraditorio_impede_confirmacao (test_docentes.CorrespondenciaDocentesTests.test_codigo_campo_url_contraditorio_impede_confirmacao) ... ok
+test_codigo_de_turno_requer_sufixo_reconhecido (test_docentes.CorrespondenciaDocentesTests.test_codigo_de_turno_requer_sufixo_reconhecido) ... ok
+test_codigo_nome_e_ano_confirmam_uc (test_docentes.CorrespondenciaDocentesTests.test_codigo_nome_e_ano_confirmam_uc) ... ok
+test_codigo_reutilizado_na_recolha_exige_revisao (test_docentes.CorrespondenciaDocentesTests.test_codigo_reutilizado_na_recolha_exige_revisao) ... ok
+test_codigos_em_urls_preservam_underscore_e_rejeitam_host_alheio (test_docentes.CorrespondenciaDocentesTests.test_codigos_em_urls_preservam_underscore_e_rejeitam_host_alheio) ... ok
+test_csv_preserva_unicode_bom_e_cursos_com_ponto_virgula (test_docentes.CorrespondenciaDocentesTests.test_csv_preserva_unicode_bom_e_cursos_com_ponto_virgula) ... ok
+test_identificadores_perfis_e_coordenacao_sao_verificados (test_docentes.CorrespondenciaDocentesTests.test_identificadores_perfis_e_coordenacao_sao_verificados) ... ok
+test_normalizacao_preserva_prefixos_e_distincao_i_ii (test_docentes.CorrespondenciaDocentesTests.test_normalizacao_preserva_prefixos_e_distincao_i_ii) ... ok
+test_qualidade_distingue_duplicados_timestamp_e_marcadores (test_docentes.CorrespondenciaDocentesTests.test_qualidade_distingue_duplicados_timestamp_e_marcadores) ... ok
+test_varios_contextos_nao_escolhem_primeiro_candidato (test_docentes.CorrespondenciaDocentesTests.test_varios_contextos_nao_escolhem_primeiro_candidato) ... ok
+test_relatorios_reais_reconciliam_e_nao_alteram_fontes_ou_owl (test_docentes.DadosDocentesReaisTests.test_relatorios_reais_reconciliam_e_nao_alteram_fontes_ou_owl) ... ok
+test_ajuda_e_dependencia_ausente_nao_contactam_rede (test_docentes.ScraperPreparadoTests.test_ajuda_e_dependencia_ausente_nao_contactam_rede) ... ok
+test_caminhos_relativos_independem_da_pasta_atual (test_docentes.ScraperPreparadoTests.test_caminhos_relativos_independem_da_pasta_atual) ... ok
+test_descoberta_de_links_respeita_dominio_e_tipo_de_pagina (test_docentes.ScraperPreparadoTests.test_descoberta_de_links_respeita_dominio_e_tipo_de_pagina) ... ok
+test_avaliacoes_identificam_versao_criterio_e_valor (test_ontologia.ConceitosProjetoTests.test_avaliacoes_identificam_versao_criterio_e_valor) ... /opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:173: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  IRIREF.setParseAction(lambda x: rdflib.URIRef(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:129: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+  self.setName(name)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:130: PyparsingDeprecationWarning: 'addParseAction' deprecated - use 'add_parse_action'
+  self.addParseAction(self.postParse2)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:212: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  PNAME_NS = Optional(Param("prefix", PN_PREFIX)) + Suppress(":").leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:245: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  PNAME_LN = PNAME_NS + Param("localname", PN_LOCAL.leaveWhitespace())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:252: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BLANK_NODE_LABEL.setParseAction(lambda x: rdflib.BNode(x[0][2:]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:273: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.integer))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:281: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DECIMAL.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.decimal))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:286: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DOUBLE.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.double))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:290: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  INTEGER_POSITIVE = Suppress("+") + INTEGER.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:291: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER_POSITIVE.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:296: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DECIMAL_POSITIVE = Suppress("+") + DECIMAL.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:299: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DOUBLE_POSITIVE = Suppress("+") + DOUBLE.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:302: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  INTEGER_NEGATIVE = Suppress("-") + INTEGER.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:303: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:306: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DECIMAL_NEGATIVE = Suppress("-") + DECIMAL.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:307: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DECIMAL_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:310: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DOUBLE_NEGATIVE = Suppress("-") + DOUBLE.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:311: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DOUBLE_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:321: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL_LONG1.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:329: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL_LONG2.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:338: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL1.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:347: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL2.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:353: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  NIL.setParseAction(lambda x: rdflib.RDF.nil)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:360: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  ANON.setParseAction(lambda x: rdflib.BNode())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:364: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  A.setParseAction(lambda x: rdflib.RDF.type)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:239: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+  self.setName(name)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:380: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  Var.setParseAction(lambda x: rdflib.term.Variable(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:397: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  Param("lang", LANGTAG.leaveWhitespace())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:398: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  | Literal("^^").leaveWhitespace() + Param("datatype", iri).leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:417: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BooleanLiteral = Keyword("true").setParseAction(lambda: rdflib.Literal(True)) | Keyword(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:419: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  ).setParseAction(lambda: rdflib.Literal(False))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:505: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  Param("part", PathPrimary) + Optional(Param("mod", PathMod.leaveWhitespace())),
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:545: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  Collection.setParseAction(expandCollection)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:549: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  CollectionPath.setParseAction(expandCollection)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:576: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BlankNodePropertyList.setParseAction(expandBNodeTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:582: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BlankNodePropertyListPath.setParseAction(expandBNodeTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:592: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  TriplesSameSubject.setParseAction(expandTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:632: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  TriplesSameSubjectPath.setParseAction(expandTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:657: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+  ExpressionList = NIL | Group(Suppress("(") + delimitedList(Expression) + Suppress(")"))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:1018: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+  + delimitedList(ParamList("expr", Expression))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:1553: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  return Query.parseString(q, parseAll=True)
+/opt/pyvenv/lib/python3.13/site-packages/pyparsing/util.py:466: PyparsingDeprecationWarning: 'parseAll' argument is deprecated, use 'parse_all'
+  return fn(self, *args, **kwargs)
+ok
+test_docente_distingue_associacao_coordenacao_e_lecionacao (test_ontologia.ConceitosProjetoTests.test_docente_distingue_associacao_coordenacao_e_lecionacao) ... ok
+test_pedido_distingue_motivo_estado_e_decisao (test_ontologia.ConceitosProjetoTests.test_pedido_distingue_motivo_estado_e_decisao) ... ok
+test_sala_conserva_capacidades_caracteristicas_e_localizacao (test_ontologia.ConceitosProjetoTests.test_sala_conserva_capacidades_caracteristicas_e_localizacao) ... ok
+test_unidade_turno_e_ocorrencia_sao_distintos (test_ontologia.ConceitosProjetoTests.test_unidade_turno_e_ocorrencia_sao_distintos) ... ok
+test_cenarios_nao_alteram_o_ficheiro_conceptual (test_ontologia.ConhecimentoTests.test_cenarios_nao_alteram_o_ficheiro_conceptual) ... ok
+test_comparacao_operacional_e_editavel_fora_do_python (test_ontologia.ConhecimentoTests.test_comparacao_operacional_e_editavel_fora_do_python) ... ok
+test_editar_copia_do_modelo_propaga_axiomas_e_regra_sem_alterar_importador (test_ontologia.ConhecimentoTests.test_editar_copia_do_modelo_propaga_axiomas_e_regra_sem_alterar_importador) ... ok
+test_geracao_escreve_apenas_populada_e_preserva_modelo_byte_a_byte (test_ontologia.ConhecimentoTests.test_geracao_escreve_apenas_populada_e_preserva_modelo_byte_a_byte) ... ok
+test_importacao_nao_declara_classes_nem_redefine_conhecimento (test_ontologia.ConhecimentoTests.test_importacao_nao_declara_classes_nem_redefine_conhecimento) ... ok
+test_importador_carrega_o_modelo_owl_gravado (test_ontologia.ConhecimentoTests.test_importador_carrega_o_modelo_owl_gravado) ... ok
+test_modelo_ausente_nao_e_reconstruido_nem_abre_csv (test_ontologia.ConhecimentoTests.test_modelo_ausente_nao_e_reconstruido_nem_abre_csv) ... ok
+test_modelo_e_tres_exemplos_nao_dependem_de_csv (test_ontologia.ConhecimentoTests.test_modelo_e_tres_exemplos_nao_dependem_de_csv) ... ok
+test_papeis_inversas_e_caracteristicas_justificadas (test_ontologia.ConhecimentoTests.test_papeis_inversas_e_caracteristicas_justificadas) ... ok
+test_regra_swrl_tem_as_variaveis_e_o_comparador_corretos (test_ontologia.ConhecimentoTests.test_regra_swrl_tem_as_variaveis_e_o_comparador_corretos) ... ok
+test_serializacao_rdfxml_conserva_regras_e_argumentos (test_ontologia.ConhecimentoTests.test_serializacao_rdfxml_conserva_regras_e_argumentos) ... ok
+test_sqwrl_consulta_a_classe_sem_repetir_a_comparacao (test_ontologia.ConhecimentoTests.test_sqwrl_consulta_a_classe_sem_repetir_a_comparacao) ... ok
+test_variaveis_swrl_sao_identificadores_compativeis_com_drools (test_ontologia.ConhecimentoTests.test_variaveis_swrl_sao_identificadores_compativeis_com_drools) ... ok
+test_cenarios_ficam_em_memoria_e_fora_dos_owl_finais (test_ontologia.ExportacoesTests.test_cenarios_ficam_em_memoria_e_fora_dos_owl_finais) ... ok
+test_existem_exatamente_dois_owl_autonomos_com_o_mesmo_modelo (test_ontologia.ExportacoesTests.test_existem_exatamente_dois_owl_autonomos_com_o_mesmo_modelo) ... ok
+test_modelo_nao_contem_individuos_csv_ou_cenarios (test_ontologia.ExportacoesTests.test_modelo_nao_contem_individuos_csv_ou_cenarios) ... ok
+test_preserva_as_26019_aulas_e_as_lacunas_reais (test_ontologia.ExportacoesTests.test_preserva_as_26019_aulas_e_as_lacunas_reais) ... ok
+test_regras_exportadas_conservam_nomes_listas_e_variaveis_portaveis (test_ontologia.ExportacoesTests.test_regras_exportadas_conservam_nomes_listas_e_variaveis_portaveis) ... ok
+test_todos_os_tipos_e_predicados_do_dominio_estao_no_modelo (test_ontologia.ExportacoesTests.test_todos_os_tipos_e_predicados_do_dominio_estao_no_modelo) ... ok
+test_aulas_sao_termos_rdf_e_ligacoes_tem_uri (test_ontologia.GerarOntologiaTests.test_aulas_sao_termos_rdf_e_ligacoes_tem_uri) ... ok
+test_datas_e_horas_usam_datatypes_xsd_corretos (test_ontologia.GerarOntologiaTests.test_datas_e_horas_usam_datatypes_xsd_corretos) ... ok
+test_identificadores_de_unidades_e_turnos_incluem_contexto (test_ontologia.GerarOntologiaTests.test_identificadores_de_unidades_e_turnos_incluem_contexto) ... ok
+test_ids_de_aula_independem_da_ordem_e_preservam_duplicados (test_ontologia.GerarOntologiaTests.test_ids_de_aula_independem_da_ordem_e_preservam_duplicados) ... ok
+test_limite_importa_apenas_as_linhas_pedidas (test_ontologia.GerarOntologiaTests.test_limite_importa_apenas_as_linhas_pedidas) ... ok
+test_numeros_invalidos_nao_sao_truncados (test_ontologia.GerarOntologiaTests.test_numeros_invalidos_nao_sao_truncados) ... ok
+test_registo_sem_turno_aborta_em_vez_de_desaparecer (test_ontologia.GerarOntologiaTests.test_registo_sem_turno_aborta_em_vez_de_desaparecer) ... ok
+test_relatorio_qualidade_regenera_metricas_e_distingue_dados_ausentes (test_ontologia.GerarOntologiaTests.test_relatorio_qualidade_regenera_metricas_e_distingue_dados_ausentes) ... ok
+test_hierarquia_disjoint_domain_range_e_violacao_separada (test_ontologia.ModeloOWLTests.test_hierarquia_disjoint_domain_range_e_violacao_separada) ... ok
+test_regeneracao_da_amostra_e_deterministica (test_ontologia.ModeloOWLTests.test_regeneracao_da_amostra_e_deterministica) ... ok
+test_restricoes_sao_expressoes_owl_anonimas_em_subclassof (test_ontologia.ModeloOWLTests.test_restricoes_sao_expressoes_owl_anonimas_em_subclassof) ... ok
+test_cenarios_conforme_limite_violacao_e_tres_lacunas (test_ontologia.ValidarCapacidadeTests.test_cenarios_conforme_limite_violacao_e_tres_lacunas) ... ok
+test_lotacao_reportada_nao_substitui_capacidade_ausente (test_ontologia.ValidarCapacidadeTests.test_lotacao_reportada_nao_substitui_capacidade_ausente) ... ok
+test_materializacao_separa_individuos_e_guarda_evidencia (test_ontologia.ValidarCapacidadeTests.test_materializacao_separa_individuos_e_guarda_evidencia) ... ok
+test_recalculo_idempotente_remove_violacao_resolvida_ou_indeterminada (test_ontologia.ValidarCapacidadeTests.test_recalculo_idempotente_remove_violacao_resolvida_ou_indeterminada) ... ok
+test_relatorio_inclui_iris_e_todos_os_estados (test_ontologia.ValidarCapacidadeTests.test_relatorio_inclui_iris_e_todos_os_estados) ... ok
+test_salas_multiplas_nao_sao_avaliadas_como_uma_sala_unica (test_ontologia.ValidarCapacidadeTests.test_salas_multiplas_nao_sao_avaliadas_como_uma_sala_unica) ... ok
+test_validador_so_le_sem_modificar_ontologia (test_ontologia.ValidarCapacidadeTests.test_validador_so_le_sem_modificar_ontologia) ... ok
+test_valores_invalidos_e_multiplos_sao_indeterminados (test_ontologia.ValidarCapacidadeTests.test_valores_invalidos_e_multiplos_sao_indeterminados) ... ok
+test_zero_e_conhecido_e_nao_ausente (test_ontologia.ValidarCapacidadeTests.test_zero_e_conhecido_e_nao_ausente) ... ok
+
+----------------------------------------------------------------------
+Ran 63 tests in 75.040s
+
+OK
+horarios.owl: 1 aulas reais; 1813 triplos; resultados: {'Conforme': 1, 'Violação': 0, 'Indeterminado': 0}
+Relatório de teste: 1 aulas reais e seis cenários em memória.
