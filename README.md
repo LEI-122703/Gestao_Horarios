@@ -181,33 +181,34 @@ existentes conservaram o seu conteúdo.
 3. Em **Object properties**, consultar Domain, Range e **Inverse Of**, por
    exemplo `ocorreEm`/`recebeAula`. Em **Data properties**, consultar capacidades,
    inscritos, datas e horas com os respetivos tipos XSD.
-4. Nos **SWRLTab** e **SQWRLTab** já instalados, inspecionar e executar
-   `ClassificarAulaSobrelotada` e `ConsultarAulasSobrelotadas` com um motor
-   compatível. As variáveis são `urn:swrl:var#a`, `#s`, `#n`, `#c`.
-   O nome é dado por `rdfs:label`; os nós `swrl:Imp` podem ser anónimos.
-5. Abrir `horarios.owl` separadamente e consultar `Aula`, `Sala` e
-   `ViolacaoCapacidade` em **Individuals by class**. Edições conceptuais feitas
-   só nessa saída serão substituídas na próxima importação; manter o modelo
-   em `modelo.owl`.
+4. Abrir `horarios.owl` separadamente para consultar `Aula`, `Sala` e
+   `ViolacaoCapacidade` em **Individuals by class**. Manter as edições
+   conceptuais em `modelo.owl`, que alimenta cada importação.
 
-Regra e consulta preservadas:
+Para validar a lógica e reproduzir os cenários sintéticos, gerar as cópias
+a partir da raiz do repositório.
 
-```text
-Aula(?a) ^ ocorreEm(?a, ?s) ^ inscritosTurno(?a, ?n) ^
-capacidadeNormal(?s, ?c) ^ swrlb:greaterThan(?n, ?c)
--> AulaSobrelotada(?a)
-
-AulaSobrelotada(?a) -> sqwrl:select(?a)
+```powershell
+.\.venv\Scripts\python.exe scripts\preparar_validacao_ontologia.py
+.\.venv\Scripts\python.exe scripts\preparar_validacao_ontologia.py --cenarios-swrl
 ```
 
-Sem aulas no modelo, uma consulta vazia é esperada. Ausência de classificação
-não prova conformidade. HermiT rejeita estes built-ins; esse erro não demonstra
-inconsistência do modelo. SWRLTab/SQWRLTab usam um motor compatível distinto.
-Não são instalados plugins automaticamente.
+O primeiro comando devolve `validacao-hermit.owl`, com os axiomas
+OWL e sem regras SWRL/SQWRL. Abrir a cópia e usar **Reasoner >
+HermiT > Start reasoner**, selecionando o HermiT antes de iniciar.
+O segundo devolve `cenarios-swrl.owl`, com as regras e seis aulas
+sintéticas. Usar **SWRLTab > OWL+SWRL->Drools > Run Drools** e,
+em **SQWRLTab**, executar `ConsultarAulasSobrelotadas`.
+As cópias ficam em `tmp/validacao-ontologia/`, ignorada pelo Git.
 
-A validação no Protégé foi confirmada pelo utilizador antes desta refatoração.
-O modelo validado foi preservado. As verificações automáticas desta fase
-não voltam a executar a interface ou os motores do Protégé.
+A regra `ClassificarAulaSobrelotada` infere sobrelotação quando os
+inscritos excedem a capacidade normal. O HermiT rejeita os átomos
+`swrlb:greaterThan` e `sqwrl:select` durante a normalização.
+A consistência dos axiomas OWL e a conformidade operacional são
+verificações distintas. A auditoria SPARQL/Python distingue ainda
+os casos indeterminados. Os passos completos, o inventário e os
+resultados da execução encontram-se na
+[auditoria da Fase 1A](docs/arquitetura/auditoria_ontologia.md).
 
 ## Auditoria e dados preservados
 
