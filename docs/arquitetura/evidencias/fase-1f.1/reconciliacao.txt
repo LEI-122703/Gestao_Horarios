@@ -1,0 +1,12 @@
+Exportações 1F e 1F.1: 591 595 triplos cada, equivalentes em todo o grafo.
+Identidades preservadas: 26 019 aulas, 26 019 ocorrências e 3 341 violações de capacidade.
+Três horários e três versões originais. Distribuição semestral: 25 849 / 33 / 137.
+CRLF e LF: equivalentes em todo o grafo, salvo as três asserções preexistentes de hash binário da fonte.
+Modelo conceptual: 1 739 triplos e os mesmos bytes.
+Relatório igual ao da Fase 1F: reports/qualidade_dados.md.
+Relatório igual ao da Fase 1F: reports/docentes_qualidade_correspondencias.md.
+Capacidade: 20 369 conformes, 3 341 violações, 2 309 indeterminadas.
+7ec3e6a523679a42ca521929b2e402028ddb101d37f51ec9f434c04a1ebfac80  data/sample/horarios.csv
+6d9227691d4dff5491762ef2432bfdc977c06ce72ab62ff559c7bee1430fa921  data/sample/salas.csv
+e1eef16d860d14689a485e61a9cfabf8488dc2d569e467e69831d5f837f438b5  data/scraped/docentes_uc_parcial.csv
+68b2cc96296f3aafc2a82bdf861bc21f215cbc0d883263286c84d135ac91761d  ontology/modelo.owl

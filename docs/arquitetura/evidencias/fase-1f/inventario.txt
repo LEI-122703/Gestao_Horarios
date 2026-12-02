@@ -1,0 +1,459 @@
+Triplos: 1739
+Classes e hierarquia
+AlternativaSala — superclasses: 
+  alternativaDaAnalise owl:cardinality 1 —
+  salaAlternativa owl:cardinality 1 —
+  disponibilidadeAlternativa owl:cardinality 1 —
+  capacidadeAlternativa owl:cardinality 1 —
+  adequacaoAlternativa owl:cardinality 1 —
+AnalisePedido — superclasses: 
+  analiseDoPedido owl:cardinality 1 —
+  responsavelAnalisePedido owl:cardinality 1 —
+  versaoAnalisadaPedido owl:cardinality 1 —
+  revisaoReferenciaAnalise owl:cardinality 1 —
+  dataAnalisePedido owl:cardinality 1 —
+  alternativaRecomendada owl:maxCardinality 1 —
+  estadoImpactoPedido owl:maxCardinality 1 —
+  execucaoImpactoBase owl:maxCardinality 1 —
+  execucaoImpactoVariante owl:maxCardinality 1 —
+AnoLetivo — superclasses: 
+  codigoAnoLetivo owl:cardinality 1 —
+Aula — superclasses: 
+  representaOcorrencia owl:qualifiedCardinality 1 OcorrenciaAula
+  emSemestre owl:maxQualifiedCardinality 1 Semestre
+  pertenceAHorario owl:qualifiedCardinality 1 Horario
+  pertenceAVersao owl:qualifiedCardinality 1 VersaoHorario
+  temTurno owl:someValuesFrom Turno —
+  ocorreEm owl:allValuesFrom Sala —
+  ocorreEm owl:maxQualifiedCardinality 1 Sala
+AulaSobrelotada — superclasses: Aula
+AvaliacaoQualidade — superclasses: 
+  avaliacaoDaVersao owl:qualifiedCardinality 1 VersaoHorario
+  usaCriterio owl:qualifiedCardinality 1 CriterioQualidade
+  valorAvaliacao owl:maxCardinality 1 —
+  avaliacaoDaExecucao owl:cardinality 1 —
+  estadoAvaliacaoQualidade owl:cardinality 1 —
+  unidadeAvaliacao owl:cardinality 1 —
+  elegiveisAvaliacao owl:cardinality 1 —
+  avaliadosAvaliacao owl:cardinality 1 —
+  indeterminadosAvaliacao owl:cardinality 1 —
+  pontuacaoNormalizada owl:maxCardinality 1 —
+  conformesAvaliacao owl:maxCardinality 1 —
+  emViolacaoAvaliacao owl:maxCardinality 1 —
+  coberturaAvaliacao owl:maxCardinality 1 —
+CaracteristicaSala — superclasses: 
+ConfiguracaoAvaliacao — superclasses: 
+  identificadorConfiguracaoAvaliacao owl:cardinality 1 —
+  revisaoConfiguracaoAvaliacao owl:cardinality 1 —
+  normalizacaoAvaliacao owl:cardinality 1 —
+  politicaIndeterminados owl:cardinality 1 —
+  autorConfiguracaoAvaliacao owl:maxCardinality 1 —
+ConfiguracaoRegra — superclasses: 
+  configuracaoDaRegra owl:cardinality 1 —
+  revisaoRegra owl:cardinality 1 —
+  regraAtiva owl:cardinality 1 —
+  naturezaRestricao owl:cardinality 1 —
+  revisaoAnteriorRegra owl:maxCardinality 1 —
+  autorConfiguracaoRegra owl:maxCardinality 1 —
+  criadaEmConfiguracaoRegra owl:maxCardinality 1 —
+  duracaoMaximaMinutos owl:maxCardinality 1 —
+  gravidadeConfiguracaoRegra owl:maxCardinality 1 —
+CriterioQualidade — superclasses: 
+  codigoCriterio owl:cardinality 1 —
+Curso — superclasses: 
+DecisaoMudancaSala — superclasses: 
+DirecaoOtimizacao — superclasses: 
+Edificio — superclasses: 
+EstadoMetrica — superclasses: 
+EstadoMudancaSala — superclasses: 
+EstadoValidacao — superclasses: 
+EstadoVersao — superclasses: 
+EventoPedido — superclasses: 
+  eventoDoPedido owl:cardinality 1 —
+  novoEstadoEvento owl:cardinality 1 —
+  autorEventoPedido owl:cardinality 1 —
+  ordemEventoPedido owl:cardinality 1 —
+  dataEventoPedido owl:cardinality 1 —
+  estadoAnteriorEvento owl:maxCardinality 1 —
+  observacaoEventoPedido owl:maxCardinality 1 —
+ExecucaoAvaliacao — superclasses: 
+  execucaoDaVersao owl:cardinality 1 —
+  identificadorExecucao owl:cardinality 1 —
+  dataExecucao owl:cardinality 1 —
+  usaConfiguracaoAvaliacao owl:cardinality 1 —
+  usaRevisaoReferencia owl:cardinality 1 —
+  ambitoElegivelCompleto owl:cardinality 1 —
+  versaoMecanismoAvaliacao owl:maxCardinality 1 —
+  classificacaoGlobal owl:maxCardinality 1 —
+Horario — superclasses: 
+  referenteAAnoLetivo owl:maxQualifiedCardinality 1 AnoLetivo
+  referenteASemestre owl:maxQualifiedCardinality 1 Semestre
+HorarioImportacaoIndeterminada — superclasses: Horario
+  referenteASemestre owl:maxQualifiedCardinality 0 Semestre
+NaturezaRestricao — superclasses: 
+OcorrenciaAula — superclasses: 
+  identificadorOcorrencia owl:cardinality 1 —
+PedidoAlteracao — superclasses: 
+PedidoMudancaSala — superclasses: PedidoAlteracao
+  decisaoPedido owl:maxCardinality 0 —
+  estadoPedido owl:maxCardinality 0 —
+  identificadorPedido owl:cardinality 1 —
+  solicitadaPor owl:cardinality 1 —
+  afetaAula owl:cardinality 1 —
+  ocorrenciaDoPedido owl:cardinality 1 —
+  referenteAVersao owl:cardinality 1 —
+  salaOriginalPedido owl:cardinality 1 —
+  motivoPedido owl:cardinality 1 —
+  dataPedido owl:cardinality 1 —
+  estadoMudancaSala owl:cardinality 1 —
+  salaPretendida owl:maxCardinality 1 —
+  decididoPor owl:maxCardinality 1 —
+  dataDecisao owl:maxCardinality 1 —
+  decisaoMudancaSala owl:maxCardinality 1 —
+  justificacaoDecisao owl:maxCardinality 1 —
+  salaAprovadaPedido owl:maxCardinality 1 —
+  versaoBaseAplicacao owl:maxCardinality 1 —
+  versaoResultante owl:maxCardinality 1 —
+  dataAplicacaoPedido owl:maxCardinality 1 —
+  analiseDaDecisao owl:maxCardinality 1 —
+  analiseDaAplicacao owl:maxCardinality 1 —
+PesoCriterio — superclasses: 
+  pesoDaConfiguracao owl:cardinality 1 —
+  criterioDoPeso owl:cardinality 1 —
+  valorPeso owl:cardinality 1 —
+Pessoa — superclasses: 
+Professor — superclasses: Pessoa
+Regra — superclasses: 
+  codigoRegra owl:cardinality 1 —
+ResponsavelHorario — superclasses: Pessoa
+ResultadoValidacao — superclasses: 
+  resultadoDaExecucao owl:cardinality 1 —
+  resultadoDaConfiguracaoRegra owl:cardinality 1 —
+  identificadorAmbito owl:cardinality 1 —
+  estadoResultado owl:cardinality 1 —
+  registaViolacao owl:maxCardinality 1 —
+  justificacaoResultado owl:maxCardinality 1 —
+  valorObservadoResultado owl:maxCardinality 1 —
+  limiteEsperadoResultado owl:maxCardinality 1 —
+  unidadeResultado owl:maxCardinality 1 —
+  referenciaEvidencia owl:maxCardinality 1 —
+RevisaoDadosReferencia — superclasses: 
+  identificadorRevisaoReferencia owl:cardinality 1 —
+  referenciaDados owl:cardinality 1 —
+Sala — superclasses: 
+  localizadaEm owl:someValuesFrom Edificio —
+Semestre — superclasses: 
+  pertenceAAnoLetivo owl:qualifiedCardinality 1 AnoLetivo
+  numeroSemestre owl:cardinality 1 —
+  dataInicioSemestre owl:maxCardinality 1 —
+  dataFimSemestre owl:maxCardinality 1 —
+TipoVersao — superclasses: 
+Turma — superclasses: 
+Turno — superclasses: 
+  eDeUnidade owl:someValuesFrom UnidadeCurricular —
+UnidadeCurricular — superclasses: 
+VersaoHorario — superclasses: 
+  versaoDe owl:qualifiedCardinality 1 Horario
+  identificadorVersao owl:cardinality 1 —
+  estadoVersao owl:qualifiedCardinality 1 EstadoVersao
+  tipoVersao owl:qualifiedCardinality 1 TipoVersao
+  criadaPor owl:maxQualifiedCardinality 1 Pessoa
+  derivaDeVersao owl:maxQualifiedCardinality 1 VersaoHorario
+  dataCriacaoVersao owl:maxCardinality 1 —
+  dataPublicacaoVersao owl:maxCardinality 1 —
+  dataImportacaoVersao owl:maxCardinality 1 —
+  sha256Fonte owl:maxCardinality 1 —
+Violacao — superclasses: 
+ViolacaoCapacidade — superclasses: Violacao
+owl:ObjectProperty (124)
+adequacaoAlternativa — domínio: AlternativaSala | contradomínio: EstadoValidacao | inversa: —
+afetaAula — domínio: PedidoAlteracao | contradomínio: Aula | inversa: afetadaPorPedido
+afetadaPorPedido — domínio: Aula | contradomínio: PedidoAlteracao | inversa: afetaAula
+alternativaDaAnalise — domínio: AlternativaSala | contradomínio: AnalisePedido | inversa: temAlternativaSala
+alternativaRecomendada — domínio: AnalisePedido | contradomínio: AlternativaSala | inversa: —
+analiseDaAplicacao — domínio: PedidoMudancaSala | contradomínio: AnalisePedido | inversa: —
+analiseDaDecisao — domínio: PedidoMudancaSala | contradomínio: AnalisePedido | inversa: —
+analiseDoPedido — domínio: AnalisePedido | contradomínio: PedidoMudancaSala | inversa: temAnalisePedido
+associadoAUnidade — domínio: Professor | contradomínio: UnidadeCurricular | inversa: temProfessorAssociado
+autorConfiguracaoAvaliacao — domínio: ConfiguracaoAvaliacao | contradomínio: Pessoa | inversa: —
+autorConfiguracaoRegra — domínio: ConfiguracaoRegra | contradomínio: Pessoa | inversa: —
+autorEventoPedido — domínio: EventoPedido | contradomínio: Pessoa | inversa: —
+avaliaVersao — domínio: CriterioQualidade | contradomínio: VersaoHorario | inversa: avaliadaPor
+avaliacaoDaExecucao — domínio: AvaliacaoQualidade | contradomínio: ExecucaoAvaliacao | inversa: temAvaliacaoDaExecucao
+avaliacaoDaVersao — domínio: AvaliacaoQualidade | contradomínio: VersaoHorario | inversa: temAvaliacao
+avaliadaPor — domínio: VersaoHorario | contradomínio: CriterioQualidade | inversa: avaliaVersao
+capacidadeAlternativa — domínio: AlternativaSala | contradomínio: EstadoValidacao | inversa: —
+caracteristicaDeSala — domínio: CaracteristicaSala | contradomínio: Sala | inversa: temCaracteristica
+configuracaoDaRegra — domínio: ConfiguracaoRegra | contradomínio: Regra | inversa: temConfiguracaoRegra
+configuracaoQualidadeAplicaRegra — domínio: ConfiguracaoAvaliacao | contradomínio: ConfiguracaoRegra | inversa: —
+contemSala — domínio: Edificio | contradomínio: Sala | inversa: localizadaEm
+coordenaUnidade — domínio: Professor | contradomínio: UnidadeCurricular | inversa: coordenadaPor
+coordenadaPor — domínio: UnidadeCurricular | contradomínio: Professor | inversa: coordenaUnidade
+criadaPor — domínio: VersaoHorario | contradomínio: Pessoa | inversa: criouVersao
+criouVersao — domínio: Pessoa | contradomínio: VersaoHorario | inversa: criadaPor
+criterioDoPeso — domínio: PesoCriterio | contradomínio: CriterioQualidade | inversa: —
+decidePedido — domínio: Pessoa | contradomínio: PedidoAlteracao | inversa: decididoPor
+decididoPor — domínio: PedidoAlteracao | contradomínio: Pessoa | inversa: decidePedido
+decisaoMudancaSala — domínio: PedidoMudancaSala | contradomínio: DecisaoMudancaSala | inversa: —
+derivaDeVersao — domínio: VersaoHorario | contradomínio: VersaoHorario | inversa: originaVersao
+direcaoOtimizacao — domínio: CriterioQualidade | contradomínio: DirecaoOtimizacao | inversa: —
+disponibilidadeAlternativa — domínio: AlternativaSala | contradomínio: EstadoValidacao | inversa: —
+eDeUnidade — domínio: Turno | contradomínio: UnidadeCurricular | inversa: temTurnoDaUnidade
+emSemestre — domínio: Aula | contradomínio: Semestre | inversa: —
+entidadeAvaliada — domínio: ResultadoValidacao | contradomínio: — | inversa: —
+estadoAnteriorEvento — domínio: EventoPedido | contradomínio: EstadoMudancaSala | inversa: —
+estadoAvaliacaoQualidade — domínio: AvaliacaoQualidade | contradomínio: EstadoMetrica | inversa: —
+estadoImpactoPedido — domínio: AnalisePedido | contradomínio: EstadoValidacao | inversa: —
+estadoMudancaSala — domínio: PedidoMudancaSala | contradomínio: EstadoMudancaSala | inversa: —
+estadoResultado — domínio: ResultadoValidacao | contradomínio: EstadoValidacao | inversa: —
+estadoVersao — domínio: VersaoHorario | contradomínio: EstadoVersao | inversa: —
+eventoDoPedido — domínio: EventoPedido | contradomínio: PedidoMudancaSala | inversa: temEventoPedido
+execucaoDaVersao — domínio: ExecucaoAvaliacao | contradomínio: VersaoHorario | inversa: temExecucaoAvaliacao
+execucaoImpactoBase — domínio: AnalisePedido | contradomínio: ExecucaoAvaliacao | inversa: —
+execucaoImpactoVariante — domínio: AnalisePedido | contradomínio: ExecucaoAvaliacao | inversa: —
+gereHorario — domínio: ResponsavelHorario | contradomínio: Horario | inversa: geridoPor
+geridoPor — domínio: Horario | contradomínio: ResponsavelHorario | inversa: gereHorario
+incluiAula — domínio: Horario | contradomínio: Aula | inversa: pertenceAHorario
+incluiAulaNaVersao — domínio: VersaoHorario | contradomínio: Aula | inversa: pertenceAVersao
+integraCurso — domínio: UnidadeCurricular | contradomínio: Curso | inversa: temUnidadeExecucao
+leciona — domínio: Professor | contradomínio: Aula | inversa: lecionadaPor
+lecionaTurno — domínio: Professor | contradomínio: Turno | inversa: turnoLecionadoPor
+lecionadaPor — domínio: Aula | contradomínio: Professor | inversa: leciona
+localizadaEm — domínio: Sala | contradomínio: Edificio | inversa: contemSala
+naturezaRestricao — domínio: ConfiguracaoRegra | contradomínio: NaturezaRestricao | inversa: —
+novoEstadoEvento — domínio: EventoPedido | contradomínio: EstadoMudancaSala | inversa: —
+ocorreEm — domínio: Aula | contradomínio: Sala | inversa: recebeAula
+ocorrenciaDoPedido — domínio: PedidoMudancaSala | contradomínio: OcorrenciaAula | inversa: —
+ocorrenciaElegivel — domínio: ExecucaoAvaliacao | contradomínio: OcorrenciaAula | inversa: —
+originaVersao — domínio: VersaoHorario | contradomínio: VersaoHorario | inversa: derivaDeVersao
+pertenceAAnoLetivo — domínio: Semestre | contradomínio: AnoLetivo | inversa: temSemestre
+pertenceACurso — domínio: Turno | contradomínio: Curso | inversa: temTurnoDoCurso
+pertenceAHorario — domínio: Aula | contradomínio: Horario | inversa: incluiAula
+pertenceAVersao — domínio: Aula | contradomínio: VersaoHorario | inversa: incluiAulaNaVersao
+pesoDaConfiguracao — domínio: PesoCriterio | contradomínio: ConfiguracaoAvaliacao | inversa: temPesoCriterio
+recebeAula — domínio: Sala | contradomínio: Aula | inversa: ocorreEm
+referenteAAnoLetivo — domínio: Horario | contradomínio: AnoLetivo | inversa: temHorarioNoAno
+referenteASemestre — domínio: Horario | contradomínio: Semestre | inversa: temHorario
+referenteAVersao — domínio: PedidoAlteracao | contradomínio: VersaoHorario | inversa: —
+registaViolacao — domínio: ResultadoValidacao | contradomínio: Violacao | inversa: violacaoDoResultado
+regraRelacionadaCriterio — domínio: CriterioQualidade | contradomínio: Regra | inversa: —
+representaOcorrencia — domínio: Aula | contradomínio: OcorrenciaAula | inversa: temRepresentacao
+responsavelAnalisePedido — domínio: AnalisePedido | contradomínio: ResponsavelHorario | inversa: —
+resultadoDaAlternativa — domínio: AlternativaSala | contradomínio: ResultadoValidacao | inversa: —
+resultadoDaConfiguracaoRegra — domínio: ResultadoValidacao | contradomínio: ConfiguracaoRegra | inversa: —
+resultadoDaExecucao — domínio: ResultadoValidacao | contradomínio: ExecucaoAvaliacao | inversa: temResultadoValidacao
+resultanteDePedido — domínio: VersaoHorario | contradomínio: PedidoAlteracao | inversa: versaoResultante
+revisaoAnteriorRegra — domínio: ConfiguracaoRegra | contradomínio: ConfiguracaoRegra | inversa: —
+revisaoReferenciaAnalise — domínio: AnalisePedido | contradomínio: RevisaoDadosReferencia | inversa: —
+salaAlternativa — domínio: AlternativaSala | contradomínio: Sala | inversa: —
+salaAprovadaPedido — domínio: PedidoMudancaSala | contradomínio: Sala | inversa: —
+salaOriginalPedido — domínio: PedidoMudancaSala | contradomínio: Sala | inversa: —
+salaPretendida — domínio: PedidoAlteracao | contradomínio: Sala | inversa: —
+solicitaAlteracao — domínio: Pessoa | contradomínio: PedidoAlteracao | inversa: solicitadaPor
+solicitadaPor — domínio: PedidoAlteracao | contradomínio: Pessoa | inversa: solicitaAlteracao
+temAlternativaSala — domínio: AnalisePedido | contradomínio: AlternativaSala | inversa: alternativaDaAnalise
+temAnalisePedido — domínio: PedidoMudancaSala | contradomínio: AnalisePedido | inversa: analiseDoPedido
+temAula — domínio: Turno | contradomínio: Aula | inversa: temTurno
+temAvaliacao — domínio: VersaoHorario | contradomínio: AvaliacaoQualidade | inversa: avaliacaoDaVersao
+temAvaliacaoDaExecucao — domínio: ExecucaoAvaliacao | contradomínio: AvaliacaoQualidade | inversa: avaliacaoDaExecucao
+temCaracteristica — domínio: Sala | contradomínio: CaracteristicaSala | inversa: caracteristicaDeSala
+temConfiguracaoRegra — domínio: Regra | contradomínio: ConfiguracaoRegra | inversa: configuracaoDaRegra
+temEventoPedido — domínio: PedidoMudancaSala | contradomínio: EventoPedido | inversa: eventoDoPedido
+temExecucaoAvaliacao — domínio: VersaoHorario | contradomínio: ExecucaoAvaliacao | inversa: execucaoDaVersao
+temHorario — domínio: Semestre | contradomínio: Horario | inversa: referenteASemestre
+temHorarioNoAno — domínio: AnoLetivo | contradomínio: Horario | inversa: referenteAAnoLetivo
+temPesoCriterio — domínio: ConfiguracaoAvaliacao | contradomínio: PesoCriterio | inversa: pesoDaConfiguracao
+temProfessorAssociado — domínio: UnidadeCurricular | contradomínio: Professor | inversa: associadoAUnidade
+temRepresentacao — domínio: OcorrenciaAula | contradomínio: Aula | inversa: representaOcorrencia
+temResultadoValidacao — domínio: ExecucaoAvaliacao | contradomínio: ResultadoValidacao | inversa: resultadoDaExecucao
+temSemestre — domínio: AnoLetivo | contradomínio: Semestre | inversa: pertenceAAnoLetivo
+temTurma — domínio: Aula | contradomínio: Turma | inversa: —
+temTurno — domínio: Aula | contradomínio: Turno | inversa: temAula
+temTurnoDaUnidade — domínio: UnidadeCurricular | contradomínio: Turno | inversa: eDeUnidade
+temTurnoDoCurso — domínio: Curso | contradomínio: Turno | inversa: pertenceACurso
+temUnidadeExecucao — domínio: Curso | contradomínio: UnidadeCurricular | inversa: integraCurso
+temVersao — domínio: Horario | contradomínio: VersaoHorario | inversa: versaoDe
+temViolacao — domínio: Aula | contradomínio: Violacao | inversa: violacaoDaAula
+temViolacaoDaRegra — domínio: Regra | contradomínio: Violacao | inversa: violaRegra
+tipoVersao — domínio: VersaoHorario | contradomínio: TipoVersao | inversa: —
+turnoLecionadoPor — domínio: Turno | contradomínio: Professor | inversa: lecionaTurno
+usaConfiguracaoAvaliacao — domínio: ExecucaoAvaliacao | contradomínio: ConfiguracaoAvaliacao | inversa: —
+usaConfiguracaoRegra — domínio: ExecucaoAvaliacao | contradomínio: ConfiguracaoRegra | inversa: —
+usaCriterio — domínio: AvaliacaoQualidade | contradomínio: CriterioQualidade | inversa: utilizadoNaAvaliacao
+usaRevisaoReferencia — domínio: ExecucaoAvaliacao | contradomínio: RevisaoDadosReferencia | inversa: —
+utilizadoNaAvaliacao — domínio: CriterioQualidade | contradomínio: AvaliacaoQualidade | inversa: usaCriterio
+versaoAnalisadaPedido — domínio: AnalisePedido | contradomínio: VersaoHorario | inversa: —
+versaoBaseAplicacao — domínio: PedidoMudancaSala | contradomínio: VersaoHorario | inversa: —
+versaoDe — domínio: VersaoHorario | contradomínio: Horario | inversa: temVersao
+versaoResultante — domínio: PedidoAlteracao | contradomínio: VersaoHorario | inversa: resultanteDePedido
+violaRegra — domínio: Violacao | contradomínio: Regra | inversa: temViolacaoDaRegra
+violacaoDaAula — domínio: Violacao | contradomínio: Aula | inversa: temViolacao
+violacaoDoResultado — domínio: Violacao | contradomínio: ResultadoValidacao | inversa: registaViolacao
+violacaoNaSala — domínio: ViolacaoCapacidade | contradomínio: Sala | inversa: —
+owl:DatatypeProperty (83)
+ambitoElegivelCompleto — domínio: ExecucaoAvaliacao | contradomínio: xsd:boolean | inversa: —
+avaliadosAvaliacao — domínio: AvaliacaoQualidade | contradomínio: xsd:nonNegativeInteger | inversa: —
+capacidadeExame — domínio: Sala | contradomínio: xsd:integer | inversa: —
+capacidadeNormal — domínio: Sala | contradomínio: xsd:integer | inversa: —
+capacidadeObservada — domínio: ViolacaoCapacidade | contradomínio: xsd:integer | inversa: —
+caracteristicaPedida — domínio: Aula | contradomínio: xsd:string | inversa: —
+caracteristicaReal — domínio: Aula | contradomínio: xsd:string | inversa: —
+categoriaRegra — domínio: Regra | contradomínio: xsd:string | inversa: —
+classificacaoGlobal — domínio: ExecucaoAvaliacao | contradomínio: xsd:decimal | inversa: —
+coberturaAvaliacao — domínio: AvaliacaoQualidade | contradomínio: xsd:decimal | inversa: —
+codigo — domínio: Turno | contradomínio: xsd:string | inversa: —
+codigoAnoLetivo — domínio: AnoLetivo | contradomínio: xsd:string | inversa: —
+codigoCriterio — domínio: CriterioQualidade | contradomínio: xsd:string | inversa: —
+codigoRegra — domínio: Regra | contradomínio: xsd:string | inversa: —
+conformesAvaliacao — domínio: AvaliacaoQualidade | contradomínio: xsd:nonNegativeInteger | inversa: —
+criadaEmConfiguracaoRegra — domínio: ConfiguracaoRegra | contradomínio: xsd:dateTime | inversa: —
+dataAnalisePedido — domínio: AnalisePedido | contradomínio: xsd:dateTime | inversa: —
+dataAplicacaoPedido — domínio: PedidoMudancaSala | contradomínio: xsd:dateTime | inversa: —
+dataAula — domínio: Aula | contradomínio: xsd:date | inversa: —
+dataCriacaoVersao — domínio: VersaoHorario | contradomínio: xsd:dateTime | inversa: —
+dataDecisao — domínio: PedidoAlteracao | contradomínio: xsd:dateTime | inversa: —
+dataEventoPedido — domínio: EventoPedido | contradomínio: xsd:dateTime | inversa: —
+dataExecucao — domínio: ExecucaoAvaliacao | contradomínio: xsd:dateTime | inversa: —
+dataFimSemestre — domínio: Semestre | contradomínio: xsd:date | inversa: —
+dataImportacaoVersao — domínio: VersaoHorario | contradomínio: xsd:dateTime | inversa: —
+dataInicioSemestre — domínio: Semestre | contradomínio: xsd:date | inversa: —
+dataPedido — domínio: PedidoAlteracao | contradomínio: xsd:dateTime | inversa: —
+dataPublicacaoVersao — domínio: VersaoHorario | contradomínio: xsd:dateTime | inversa: —
+decisaoPedido — domínio: PedidoAlteracao | contradomínio: xsd:string | inversa: —
+descricaoViolacao — domínio: Violacao | contradomínio: xsd:string | inversa: —
+diaSemana — domínio: Aula | contradomínio: xsd:string | inversa: —
+duracaoMaximaMinutos — domínio: ConfiguracaoRegra | contradomínio: xsd:positiveInteger | inversa: —
+elegiveisAvaliacao — domínio: AvaliacaoQualidade | contradomínio: xsd:nonNegativeInteger | inversa: —
+emViolacaoAvaliacao — domínio: AvaliacaoQualidade | contradomínio: xsd:nonNegativeInteger | inversa: —
+estadoPedido — domínio: PedidoAlteracao | contradomínio: xsd:string | inversa: —
+estatutoRegra — domínio: Regra | contradomínio: xsd:string | inversa: —
+excesso — domínio: ViolacaoCapacidade | contradomínio: xsd:integer | inversa: —
+finalidadeRegra — domínio: Regra | contradomínio: xsd:string | inversa: —
+fonteRegra — domínio: Regra | contradomínio: xsd:string | inversa: —
+gravidadeConfiguracaoRegra — domínio: ConfiguracaoRegra | contradomínio: xsd:string | inversa: —
+horaFim — domínio: Aula | contradomínio: xsd:time | inversa: —
+horaInicio — domínio: Aula | contradomínio: xsd:time | inversa: —
+identificadorAmbito — domínio: ResultadoValidacao | contradomínio: xsd:string | inversa: —
+identificadorConfiguracaoAvaliacao — domínio: ConfiguracaoAvaliacao | contradomínio: xsd:string | inversa: —
+identificadorExecucao — domínio: ExecucaoAvaliacao | contradomínio: xsd:string | inversa: —
+identificadorOcorrencia — domínio: OcorrenciaAula | contradomínio: xsd:string | inversa: —
+identificadorPedido — domínio: PedidoMudancaSala | contradomínio: xsd:string | inversa: —
+identificadorPessoa — domínio: Pessoa | contradomínio: xsd:string | inversa: —
+identificadorRevisaoReferencia — domínio: RevisaoDadosReferencia | contradomínio: xsd:string | inversa: —
+identificadorVersao — domínio: VersaoHorario | contradomínio: xsd:string | inversa: —
+indeterminadosAvaliacao — domínio: AvaliacaoQualidade | contradomínio: xsd:nonNegativeInteger | inversa: —
+inscritosObservados — domínio: ViolacaoCapacidade | contradomínio: xsd:integer | inversa: —
+inscritosTurno — domínio: Aula | contradomínio: xsd:integer | inversa: —
+justificacaoDecisao — domínio: PedidoAlteracao | contradomínio: xsd:string | inversa: —
+justificacaoResultado — domínio: ResultadoValidacao | contradomínio: xsd:string | inversa: —
+limiteEsperadoResultado — domínio: ResultadoValidacao | contradomínio: xsd:decimal | inversa: —
+lotacaoReportada — domínio: Aula | contradomínio: xsd:integer | inversa: —
+mecanismoRegra — domínio: Regra | contradomínio: xsd:string | inversa: —
+metodoCalculoCriterio — domínio: CriterioQualidade | contradomínio: xsd:string | inversa: —
+motivoPedido — domínio: PedidoAlteracao | contradomínio: xsd:string | inversa: —
+nome — domínio: UnidadeCurricular | contradomínio: xsd:string | inversa: —
+nomePessoa — domínio: Pessoa | contradomínio: xsd:string | inversa: —
+normalizacaoAvaliacao — domínio: ConfiguracaoAvaliacao | contradomínio: xsd:string | inversa: —
+normalizacaoCriterio — domínio: CriterioQualidade | contradomínio: xsd:string | inversa: —
+numeroSemestre — domínio: Semestre | contradomínio: xsd:integer | inversa: —
+observacaoEventoPedido — domínio: EventoPedido | contradomínio: xsd:string | inversa: —
+ordemEventoPedido — domínio: EventoPedido | contradomínio: xsd:positiveInteger | inversa: —
+politicaIndeterminados — domínio: ConfiguracaoAvaliacao | contradomínio: xsd:string | inversa: —
+pontuacaoNormalizada — domínio: AvaliacaoQualidade | contradomínio: xsd:decimal | inversa: —
+referenciaDados — domínio: RevisaoDadosReferencia | contradomínio: xsd:string | inversa: —
+referenciaEvidencia — domínio: ResultadoValidacao | contradomínio: xsd:string | inversa: —
+regraAtiva — domínio: ConfiguracaoRegra | contradomínio: xsd:boolean | inversa: —
+revisaoConfiguracaoAvaliacao — domínio: ConfiguracaoAvaliacao | contradomínio: xsd:positiveInteger | inversa: —
+revisaoRegra — domínio: ConfiguracaoRegra | contradomínio: xsd:positiveInteger | inversa: —
+sha256Fonte — domínio: VersaoHorario | contradomínio: xsd:string | inversa: —
+unidadeAvaliacao — domínio: AvaliacaoQualidade | contradomínio: xsd:string | inversa: —
+unidadeMedida — domínio: CriterioQualidade | contradomínio: xsd:string | inversa: —
+unidadeMedidaCriterio — domínio: CriterioQualidade | contradomínio: xsd:string | inversa: —
+unidadeResultado — domínio: ResultadoValidacao | contradomínio: xsd:string | inversa: —
+valorAvaliacao — domínio: AvaliacaoQualidade | contradomínio: xsd:decimal | inversa: —
+valorObservadoResultado — domínio: ResultadoValidacao | contradomínio: xsd:decimal | inversa: —
+valorPeso — domínio: PesoCriterio | contradomínio: xsd:decimal | inversa: —
+versaoMecanismoAvaliacao — domínio: ExecucaoAvaliacao | contradomínio: xsd:string | inversa: —
+owl:AnnotationProperty (0)
+Características das propriedades
+owl:FunctionalProperty: —
+owl:InverseFunctionalProperty: —
+owl:IrreflexiveProperty: derivaDeVersao
+owl:TransitiveProperty: —
+owl:SymmetricProperty: —
+owl:AsymmetricProperty: —
+Restrições: owl:allValuesFrom=1, owl:cardinality=59, owl:maxCardinality=44, owl:maxQualifiedCardinality=7, owl:qualifiedCardinality=9, owl:someValuesFrom=3
+Disjunções explícitas
+AnoLetivo / Semestre
+Aula / Edificio
+Aula / Pessoa
+Aula / Sala
+Aula / Turno
+Aula / UnidadeCurricular
+Aula / Violacao
+AvaliacaoQualidade / CriterioQualidade
+AvaliacaoQualidade / VersaoHorario
+Edificio / Sala
+Horario / VersaoHorario
+OcorrenciaAula / Aula
+Pessoa / Sala
+Regra / Violacao
+Sala / Violacao
+Turno / UnidadeCurricular
+Enumerações
+EstadoVersao: estado-rascunho, estado-proposta, estado-em-vigor, estado-arquivada
+TipoVersao: tipo-original-importada, tipo-variante-proposta, tipo-alteracao-aprovada
+NaturezaRestricao: natureza-obrigatoria, natureza-preferencial
+EstadoValidacao: validacao-conforme, validacao-violacao, validacao-indeterminado, validacao-nao-aplicavel
+DirecaoOtimizacao: direcao-minimizar, direcao-maximizar
+EstadoMetrica: metrica-calculada, metrica-sem-dados
+EstadoMudancaSala: pedido-pendente, pedido-em-analise, pedido-aprovado, pedido-rejeitado, pedido-cancelado, pedido-aplicado
+DecisaoMudancaSala: decisao-pedido-aprovar, decisao-pedido-rejeitar, decisao-pedido-cancelar
+Indivíduos conceptuais
+criterio-aulas-conflito-sala: CriterioQualidade, owl:NamedIndividual
+criterio-aulas-conflito-turma: CriterioQualidade, owl:NamedIndividual
+criterio-aulas-conflito-turno: CriterioQualidade, owl:NamedIndividual
+criterio-aulas-excesso-duracao: CriterioQualidade, owl:NamedIndividual
+criterio-aulas-fora-mancha: CriterioQualidade, owl:NamedIndividual
+criterio-aulas-salas-inadequadas: CriterioQualidade, owl:NamedIndividual
+criterio-aulas-sem-sala: CriterioQualidade, owl:NamedIndividual
+criterio-aulas-sobrelotadas: CriterioQualidade, owl:NamedIndividual
+decisao-pedido-aprovar: DecisaoMudancaSala, owl:NamedIndividual
+decisao-pedido-cancelar: DecisaoMudancaSala, owl:NamedIndividual
+decisao-pedido-rejeitar: DecisaoMudancaSala, owl:NamedIndividual
+direcao-maximizar: DirecaoOtimizacao, owl:NamedIndividual
+direcao-minimizar: DirecaoOtimizacao, owl:NamedIndividual
+estado-arquivada: EstadoVersao, owl:NamedIndividual
+estado-em-vigor: EstadoVersao, owl:NamedIndividual
+estado-proposta: EstadoVersao, owl:NamedIndividual
+estado-rascunho: EstadoVersao, owl:NamedIndividual
+metrica-calculada: EstadoMetrica, owl:NamedIndividual
+metrica-sem-dados: EstadoMetrica, owl:NamedIndividual
+natureza-obrigatoria: NaturezaRestricao, owl:NamedIndividual
+natureza-preferencial: NaturezaRestricao, owl:NamedIndividual
+pedido-aplicado: EstadoMudancaSala, owl:NamedIndividual
+pedido-aprovado: EstadoMudancaSala, owl:NamedIndividual
+pedido-cancelado: EstadoMudancaSala, owl:NamedIndividual
+pedido-em-analise: EstadoMudancaSala, owl:NamedIndividual
+pedido-pendente: EstadoMudancaSala, owl:NamedIndividual
+pedido-rejeitado: EstadoMudancaSala, owl:NamedIndividual
+regra-adequacao-sala: Regra, owl:NamedIndividual
+regra-capacidade-normal: Regra, owl:NamedIndividual
+regra-conflito-professor: Regra, owl:NamedIndividual
+regra-conflito-sala: Regra, owl:NamedIndividual
+regra-conflito-turma: Regra, owl:NamedIndividual
+regra-conflito-turno: Regra, owl:NamedIndividual
+regra-duracao-consecutiva: Regra, owl:NamedIndividual
+regra-mancha-horaria: Regra, owl:NamedIndividual
+regra-validade-intervalo: Regra, owl:NamedIndividual
+tipo-alteracao-aprovada: TipoVersao, owl:NamedIndividual
+tipo-original-importada: TipoVersao, owl:NamedIndividual
+tipo-variante-proposta: TipoVersao, owl:NamedIndividual
+validacao-conforme: EstadoValidacao, owl:NamedIndividual
+validacao-indeterminado: EstadoValidacao, owl:NamedIndividual
+validacao-nao-aplicavel: EstadoValidacao, owl:NamedIndividual
+validacao-violacao: EstadoValidacao, owl:NamedIndividual
+Recursos no espaço do projeto sem declaração de classe, propriedade, indivíduo ou variável:
+regra-aula-sobrelotada: rdfs:seeAlso
+Regras: ClassificarAulaSobrelotada, ConsultarAulasSobrelotadas
+Classes de domínio: 42; restrições: 123; pares inversos: 39

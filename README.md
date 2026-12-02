@@ -26,6 +26,7 @@ scripts/
   cenarios_avaliacao.py        Cenários isolados de regras e qualidade
   validar_integridade_pedidos.py  Validação do ciclo e da aplicação de pedidos
   cenarios_pedidos.py         Cenários isolados de mudanças de sala
+  cenario_integrado.py        Cenário isolado dos pontos 2, 5 e 7
   validar_capacidade.py        Auditoria SPARQL, evidências e relatórios
   docentes_iscte.py            Recolha independente de atividades letivas
   analisar_docentes.py         Qualidade e correspondência dos CSV locais
@@ -44,6 +45,7 @@ tests/
   test_versoes_horarios.py      Integridade, derivação e reconciliação de versões
   test_regras_e_qualidade.py    Regras, avaliações, histórico e comparabilidade
   test_pedidos_alteracao.py     Pedidos, alternativas, decisões e revalidação
+  test_auditoria_integrada.py   Regressões da consolidação e validação transversal
 reports/
   qualidade_dados.md           Qualidade dos horários e salas
   docentes_qualidade_correspondencias.md  Qualidade e correspondência de UCs
@@ -156,7 +158,17 @@ A Fase 1E modela a mudança de sala de uma ocorrência, da submissão
 [modelo de pedidos, UML e BPMN](docs/arquitetura/modelo_pedidos_alteracao.md)
 para a proveniência, verificação de alternativas e revalidação.
 
+A Fase 1F auditou a ontologia e a exportação, reproduziu a instalação
+limpa e testou um cenário transversal dos pontos 2, 5 e 7. A
+[validação final](docs/arquitetura/validacao_final_ontologia.md) regista
+as correções, a limitação de datatypes no perfil OWL 2 DL dos grafos
+populados e o plano da fase seguinte. Consultar também o
+[UML global](docs/arquitetura/uml_dominio.md) e a
+[matriz de rastreabilidade](docs/arquitetura/matriz_rastreabilidade.csv).
+
 ## Importar e testar
+
+Os testes que verificam `.gitignore` requerem o executável Git no `PATH`.
 
 Na raiz, preparar o ambiente em PowerShell se necessário:
 
@@ -265,6 +277,11 @@ código de saída 1 e mostrar os diagnósticos.
 Para a Fase 1E, `--cenarios-pedidos` prepara a cópia lógica do ciclo
 do pedido para HermiT. O validador de pedidos aceita `--cenarios` e
 `--cenarios-invalidos`. A importação regular permanece sem pedidos fictícios.
+
+`--cenario-integrado` produz uma cópia lógica com versões, avaliações
+e um pedido de sala. Usar `python scripts/analisar_docentes.py` para
+reproduzir a análise local a partir dos CSV. Gerar `horarios.owl`
+antes da descoberta integral dos testes numa instalação limpa.
 
 A regra `ClassificarAulaSobrelotada` infere sobrelotação quando os
 inscritos excedem a capacidade normal. O HermiT rejeita os átomos

@@ -24,6 +24,13 @@ DECISIONS = {APROVADO: ADS['decisao-pedido-aprovar'], APLICADO: ADS['decisao-ped
              REJEITADO: ADS['decisao-pedido-rejeitar'], CANCELADO: ADS['decisao-pedido-cancelar']}
 CHECKS = ('disponibilidadeAlternativa', 'capacidadeAlternativa', 'adequacaoAlternativa')
 CONFORME = ADS['validacao-conforme']
+ROOM_LINK = ('ocorreEm', 'recebeAula')
+LESSON_CONTENT = (
+    ('pertenceAHorario', 'incluiAula'), ('temTurno', 'temAula'), ('lecionadaPor', 'leciona'),
+    *((prop, None) for prop in ('emSemestre', 'temTurma', 'dataAula', 'diaSemana', 'horaInicio',
+                                'horaFim', 'inscritosTurno', 'lotacaoReportada',
+                                'caracteristicaPedida', 'caracteristicaReal')),
+)
 
 
 def needs_revalidation(graph, request, operational_version):
@@ -251,26 +258,48 @@ class RequestIntegrity(Integrity):
                 or not any(candidate == room and statuses == (CONFORME,) * len(CHECKS)
                            for candidate, statuses in self.alternatives_by_analysis[recheck].values())):
             self.issue('revalidacao-da-aplicacao', request, 'a sala deve ter verificações favoráveis atualizadas na base usada')
-        representations = []
-        for target in (base, version):
-            candidates = self.values(target, 'incluiAulaNaVersao', 'pertenceAVersao') & self.lessons
-            matches = {lesson for lesson in candidates if self.values(lesson, 'representaOcorrencia', 'temRepresentacao') == {occurrence}}
-            if len(matches) != 1:
-                self.issue('ocorrencia-da-aplicacao', request, f'espera-se uma única representação da ocorrência em {target}')
-                return
-            representations.append(next(iter(matches)))
-        earlier, resulting = representations
+        before = self.application_lessons(request, base)
+        after = self.application_lessons(request, version)
+        for code, difference in (('ocorrencias-acrescentadas', after.keys() - before.keys()),
+                                 ('ocorrencias-removidas', before.keys() - after.keys())):
+            for identity in sorted(difference):
+                self.issue(code, request, f'a aplicação alterou a presença de {identity}')
+        for identity in sorted(before.keys() & after.keys()):
+            properties = LESSON_CONTENT if identity == occurrence else (*LESSON_CONTENT, ROOM_LINK)
+            for prop, inverse in properties:
+                if self.values(before[identity], prop, inverse) != self.values(after[identity], prop, inverse):
+                    self.issue('atributo-alterado', request, f'a aplicação alterou {prop} na ocorrência {identity}')
+        if occurrence not in before or occurrence not in after:
+            self.issue('ocorrencia-da-aplicacao', request, 'a ocorrência do pedido tem de existir na base e no resultado')
+            return
+        earlier, resulting = before[occurrence], after[occurrence]
         if earlier == resulting or self.values(resulting, 'pertenceAVersao', 'incluiAulaNaVersao') != {version}:
             self.issue('representacao-da-aplicacao', request, 'a representação resultante tem de ser distinta e pertencer à nova versão')
-        if self.values(resulting, 'ocorreEm', 'recebeAula') != {room}:
+        if self.values(resulting, *ROOM_LINK) != {room}:
             self.issue('sala-resultante', request, 'a representação resultante deve usar a sala aprovada')
-        if self.values(earlier, 'ocorreEm', 'recebeAula') == {room}:
+        base_room = self.ref(earlier, 'ocorreEm', self.rooms, inverse='recebeAula')
+        if base_room is None:
+            self.issue('sala-da-base', request, 'a representação de base exige uma única sala conhecida')
+        elif base_room == room:
             self.issue('sala-ja-atribuida', request, 'a sala aprovada já está atribuída na versão base')
-        for prop in ('dataAula', 'horaInicio', 'horaFim', 'temTurma', 'inscritosTurno', 'emSemestre'):
-            if self.values(earlier, prop) != self.values(resulting, prop):
-                self.issue('atributo-alterado', request, f'a aplicação alterou {prop}')
-        if self.values(earlier, 'temTurno', 'temAula') != self.values(resulting, 'temTurno', 'temAula'):
-            self.issue('atributo-alterado', request, 'a aplicação alterou o turno ou a UC que este identifica')
+
+    def application_lessons(self, request, version):
+        """Indexa o conteúdo de uma versão pelo IRI permanente da ocorrência."""
+        indexed = {}
+        for lesson in sorted(self.values(version, 'incluiAulaNaVersao', 'pertenceAVersao')):
+            if lesson not in self.lessons or self.values(lesson, 'pertenceAVersao', 'incluiAulaNaVersao') != {version}:
+                self.issue('representacao-da-aplicacao', request, f'{lesson} tem de ser uma aula exclusiva de {version}')
+                continue
+            identities = self.values(lesson, 'representaOcorrencia', 'temRepresentacao')
+            if len(identities) != 1 or not identities <= self.occurrences:
+                self.issue('ocorrencia-da-aplicacao', request, f'{lesson} exige uma ocorrência permanente conhecida')
+                continue
+            identity = next(iter(identities))
+            if identity in indexed:
+                self.issue('ocorrencia-da-aplicacao', request, f'{identity} tem várias representações em {version}')
+                continue
+            indexed[identity] = lesson
+        return indexed
 
 
 def validate_requests(graph):

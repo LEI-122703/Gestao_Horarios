@@ -4,14 +4,15 @@ from collections import Counter
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
+from urllib.parse import urlsplit
 
-from rdflib import Graph, Literal, RDF, URIRef, XSD
+from rdflib import DCTERMS, Graph, Literal, OWL, RDF, RDFS, URIRef, XSD
 
 if __package__:
-    from .modelo_ontologia import BASE as ADS, ROOT, load_model
+    from .modelo_ontologia import BASE as ADS, ROOT, RULE, load_model
     from .validar_integridade_versoes import controlled_values, explicit_members, links
 else:
-    from modelo_ontologia import BASE as ADS, ROOT, load_model
+    from modelo_ontologia import BASE as ADS, ROOT, RULE, load_model
     from validar_integridade_versoes import controlled_values, explicit_members, links
 
 
@@ -23,6 +24,19 @@ CONTAGENS = ('elegiveisAvaliacao', 'avaliadosAvaliacao', 'indeterminadosAvaliaca
 INTEGER_TYPES = {XSD.integer, XSD.nonNegativeInteger, XSD.positiveInteger, XSD.int, XSD.long,
                  XSD.short, XSD.byte, XSD.nonPositiveInteger, XSD.negativeInteger,
                  XSD.unsignedLong, XSD.unsignedInt, XSD.unsignedShort, XSD.unsignedByte}
+
+
+CAPACITY_TARGETS = {ADS.Aula, ADS.OcorrenciaAula, ADS.Sala, ADS.VersaoHorario}
+
+
+def is_web_iri(value):
+    if not isinstance(value, URIRef) or any(char.isspace() for char in value):
+        return False
+    try:
+        parsed = urlsplit(value)
+        return parsed.scheme in {'http', 'https'} and bool(parsed.hostname)
+    except ValueError:
+        return False
 
 
 def text(value):
@@ -188,6 +202,8 @@ class Integrity:
         keys = []
         violation_keys = []
         states = controlled_values(self.graph, ADS.EstadoValidacao)
+        domain_classes = {cls for cls in self.graph.subjects(RDF.type, OWL.Class)
+                          if isinstance(cls, URIRef) and str(cls).startswith(str(ADS))}
         for node in sorted(explicit_members(self.graph, ADS.ResultadoValidacao)):
             run = self.ref(node, 'resultadoDaExecucao', runs, inverse='temResultadoValidacao')
             config = self.ref(node, 'resultadoDaConfiguracaoRegra', owners)
@@ -211,11 +227,12 @@ class Integrity:
                 if scope is not None:
                     keys.append((node, (str(run), str(config), str(scope))))
             targets = self.values(node, 'entidadeAvaliada')
-            if any(not isinstance(value, URIRef) for value in targets):
-                self.issue('entidade-avaliada', node, 'uma entidade avaliada exige um IRI')
+            allowed = CAPACITY_TARGETS if owners.get(config) == RULE else domain_classes
+            version = runs.get(run)
+            for target in sorted(targets):
+                self.check_target(node, target, allowed, version, lessons)
             involved = self.values(violation, 'violacaoDaAula', 'temViolacao') if violation is not None else set()
-            if run is not None and runs[run] is not None:
-                version = runs[run]
+            if version is not None:
                 if (targets & versions) - {version} or any(
                     self.values(lesson, 'pertenceAVersao', 'incluiAulaNaVersao') != {version}
                     for lesson in (targets & lessons) | involved
@@ -223,6 +240,28 @@ class Integrity:
                     self.issue('versao-do-resultado', node, 'pelo menos uma entidade pertence a outra versão')
         self.unique(keys, 'resultado-repetido')
         self.unique(violation_keys, 'violacao-reutilizada')
+
+    def check_target(self, result, target, allowed, version, lessons):
+        if not isinstance(target, URIRef):
+            self.issue('entidade-avaliada', result, 'uma entidade avaliada exige um IRI')
+            return
+        if not any(self.graph.predicate_objects(target)):
+            self.issue('entidade-avaliada-inexistente', result, f'{target} não está descrito no grafo')
+            return
+        types = {parent for cls in self.graph.objects(target, RDF.type) if isinstance(cls, URIRef)
+                 for parent in self.graph.transitive_objects(cls, RDFS.subClassOf)}
+        if not types & allowed:
+            self.issue('tipo-da-entidade-avaliada', result, f'{target} exige um tipo de domínio compatível com a regra')
+        if not str(target).startswith(str(ADS)):
+            sources = self.graph.objects(target, DCTERMS.source)
+            if not is_web_iri(target) or not any(is_web_iri(source) for source in sources):
+                self.issue('proveniencia-da-entidade-avaliada', result,
+                           f'{target} exige um IRI HTTP(S) e uma fonte HTTP(S) explícita em dcterms:source')
+        if version is not None and ADS.OcorrenciaAula in types:
+            representations = self.values(target, 'temRepresentacao', 'representaOcorrencia') & lessons
+            if not any(self.values(lesson, 'pertenceAVersao', 'incluiAulaNaVersao') == {version}
+                       for lesson in representations):
+                self.issue('versao-do-resultado', result, f'{target} não tem representação na versão da execução')
 
     def check_quality(self, runs, run_policies, global_values, criteria, versions, chosen, positive):
         keys = []
@@ -250,7 +289,8 @@ class Integrity:
             eligible, evaluated, unknown, compliant, violated = counts
             coverage = self.numeric(node, 'coberturaAvaliacao', 0, 100, optional=eligible in (0, None))
             score = self.numeric(node, 'pontuacaoNormalizada', 0, 100, optional=True)
-            observed = self.numeric(node, 'valorAvaliacao', optional=not evaluated)
+            bounds = (0, 100) if unit is not None and str(unit) == '%' else (None, None)
+            observed = self.numeric(node, 'valorAvaliacao', *bounds, optional=not evaluated)
             if all(value is not None for value in counts[:3]):
                 if eligible != evaluated + unknown:
                     self.issue('contagens-incoerentes', node, 'elegíveis devem coincidir com avaliadas mais indeterminadas')

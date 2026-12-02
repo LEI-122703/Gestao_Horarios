@@ -6,12 +6,14 @@ from tempfile import mkdtemp
 from rdflib import BNode, Namespace, RDF
 
 if __package__:
+    from .cenario_integrado import add_integrated_scenario
     from .cenarios_pedidos import add_request_scenarios
     from .cenarios_avaliacao import add_assessment_scenarios
     from .gerar_ontologia import add_controlled_scenarios
     from .modelo_ontologia import ROOT, load_model
     from .versoes_horarios import add_version_scenarios
 else:
+    from cenario_integrado import add_integrated_scenario
     from cenarios_pedidos import add_request_scenarios
     from cenarios_avaliacao import add_assessment_scenarios
     from gerar_ontologia import add_controlled_scenarios
@@ -62,7 +64,7 @@ def remove_rules(graph):
 
 
 def generate_copy(*, swrl_scenarios=False, version_scenarios=False, assessment_scenarios=False,
-                  request_scenarios=False) -> Path:
+                  request_scenarios=False, integrated_scenario=False) -> Path:
     graph = load_model()
     if swrl_scenarios:
         add_controlled_scenarios(graph)
@@ -79,6 +81,9 @@ def generate_copy(*, swrl_scenarios=False, version_scenarios=False, assessment_s
         elif request_scenarios:
             add_request_scenarios(graph)
             name = "validacao-hermit-pedidos.owl"
+        elif integrated_scenario:
+            add_integrated_scenario(graph)
+            name = "validacao-hermit-integrado.owl"
 
     OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
     destination = Path(mkdtemp(prefix="ads-", dir=OUTPUT_ROOT)) / name
@@ -100,9 +105,12 @@ def main():
                          help="acrescenta avaliações fictícias à cópia lógica para o HermiT")
     options.add_argument("--cenarios-pedidos", action="store_true",
                          help="acrescenta o ciclo fictício de pedidos à cópia lógica para o HermiT")
+    options.add_argument("--cenario-integrado", action="store_true",
+                         help="acrescenta o cenário transversal de versões, capacidade e pedidos")
     args = parser.parse_args()
     print(generate_copy(swrl_scenarios=args.cenarios_swrl, version_scenarios=args.cenarios_versoes,
-                        assessment_scenarios=args.cenarios_avaliacoes, request_scenarios=args.cenarios_pedidos))
+                        assessment_scenarios=args.cenarios_avaliacoes, request_scenarios=args.cenarios_pedidos,
+                        integrated_scenario=args.cenario_integrado))
 
 
 if __name__ == "__main__":

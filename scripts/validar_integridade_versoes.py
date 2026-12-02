@@ -184,10 +184,10 @@ def validate_versions(graph):
             issue("aula-semestre-incoerente", aula, f"semestre incompatível com o horário {owner}")
         if term in historical_terms:
             dates = set(graph.objects(aula, ADS.dataAula))
-            if dates and any(
-                classify_date(str(value), str(value), calendar)[0] != historical_terms[term]
-                for value in dates
-            ):
+            if len(dates) != 1 or any(not isinstance(value, Literal) or value.datatype != XSD.date
+                                      or value.ill_typed for value in dates):
+                issue("data-semestre-historico", aula, "o semestre histórico exige uma única data de aula válida")
+            elif any(classify_date(str(value), str(value), calendar)[0] != historical_terms[term] for value in dates):
                 issue("data-fora-do-semestre", aula, f"data fora do período de aulas de {term}")
 
     for (version, occurrence), lessons in representations.items():

@@ -130,7 +130,21 @@ conflitos, ou uma avaliação global que use a versão da execução.
 Um mesmo conjunto pode ter âmbitos diferentes quando a regra distingue
 intervalos ou testes independentes. O validador deteta repetição da chave
 execução, revisão e âmbito. `entidadeAvaliada` aceita várias entidades
-sem impor uma única classe a uma aula, sala, pessoa ou recurso agregado.
+com tipagem explícita no grafo. Um IRI local no espaço ADS tem de
+identificar um recurso descrito e tipado com uma classe de domínio
+declarada ou uma sua subclasse nomeada. Para capacidade, admitem-se
+aulas, ocorrências, salas e versões. Uma aula tem de pertencer à versão
+da execução e uma ocorrência tem de ter representação nessa versão.
+Quando a entidade avaliada é uma versão, tem de coincidir com a da
+execução. Outras regras podem avaliar pessoas ou outros recursos tipados,
+conforme o seu âmbito. Uma sala candidata pode ser avaliada mesmo
+quando ainda não está atribuída.
+
+Uma referência fora do espaço ADS usa um IRI HTTP(S) absoluto e tem
+no próprio grafo a tipagem compatível e, em `dcterms:source`, pelo menos
+um IRI HTTP(S) absoluto que identifica a fonte. Usar uma fonte
+versionada quando disponível. O validador verifica estas asserções
+localmente e a interpretação da fonte cabe ao produtor da avaliação.
 
 `EstadoValidacao` enumera **Conforme**, **Violação**, **Indeterminado**
 e **Não aplicável**. Indeterminado significa que a entidade é elegível

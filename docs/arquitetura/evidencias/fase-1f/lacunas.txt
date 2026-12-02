@@ -1,0 +1,11 @@
+Fase 1F — três regressões reproduzidas antes e depois
+Base:
+
+V1 | Aulas de semestre histórico sem data: []
+V2 | Percentagem observada de 101: []
+V3 | Sala ausente na base de aplicação: []
+
+Após as correções:
+V1 | Aulas de semestre histórico sem data: [('data-semestre-historico', 'https://example.org/ads/iscte#aula-representacao-2ab9abbda36219ec49f04caeec6e1886f5650bb6f142ebc5caacd1b858ab4d01', 'o semestre histórico exige uma única data de aula válida'), ('data-semestre-historico', 'https://example.org/ads/iscte#aula-representacao-50ca1363fb117d5bec0edce69a08c1cd438861856332f99457d8b95e79a35c64', 'o semestre histórico exige uma única data de aula válida'), ('data-semestre-historico', 'https://example.org/ads/iscte#aula-representacao-ace48a17401effb944730d133e992d8d06145197da7035b06edc9aac85694d10', 'o semestre histórico exige uma única data de aula válida')]
+V2 | Percentagem observada de 101: [('valorAvaliacao', 'https://example.org/ads/iscte#avaliacaoqualidade-demo-1d-cobertura', 'esperava-se um único valor explícito válido')]
+V3 | Sala ausente na base de aplicação: [('sala-da-base', 'https://example.org/ads/iscte#pedidomudancasala-demo-1e-h', 'a representação de base exige uma única sala conhecida')]

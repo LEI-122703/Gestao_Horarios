@@ -1,0 +1,202 @@
+--- a/scripts/validar_integridade_pedidos.py
++++ b/scripts/validar_integridade_pedidos.py
+@@ -24,6 +24,13 @@
+              REJEITADO: ADS['decisao-pedido-rejeitar'], CANCELADO: ADS['decisao-pedido-cancelar']}
+ CHECKS = ('disponibilidadeAlternativa', 'capacidadeAlternativa', 'adequacaoAlternativa')
+ CONFORME = ADS['validacao-conforme']
++ROOM_LINK = ('ocorreEm', 'recebeAula')
++LESSON_CONTENT = (
++    ('pertenceAHorario', 'incluiAula'), ('temTurno', 'temAula'), ('lecionadaPor', 'leciona'),
++    *((prop, None) for prop in ('emSemestre', 'temTurma', 'dataAula', 'diaSemana', 'horaInicio',
++                                'horaFim', 'inscritosTurno', 'lotacaoReportada',
++                                'caracteristicaPedida', 'caracteristicaReal')),
++)
+ 
+ 
+ def needs_revalidation(graph, request, operational_version):
+@@ -251,29 +258,48 @@
+                 or not any(candidate == room and statuses == (CONFORME,) * len(CHECKS)
+                            for candidate, statuses in self.alternatives_by_analysis[recheck].values())):
+             self.issue('revalidacao-da-aplicacao', request, 'a sala deve ter verificações favoráveis atualizadas na base usada')
+-        representations = []
+-        for target in (base, version):
+-            candidates = self.values(target, 'incluiAulaNaVersao', 'pertenceAVersao') & self.lessons
+-            matches = {lesson for lesson in candidates if self.values(lesson, 'representaOcorrencia', 'temRepresentacao') == {occurrence}}
+-            if len(matches) != 1:
+-                self.issue('ocorrencia-da-aplicacao', request, f'espera-se uma única representação da ocorrência em {target}')
+-                return
+-            representations.append(next(iter(matches)))
+-        earlier, resulting = representations
++        before = self.application_lessons(request, base)
++        after = self.application_lessons(request, version)
++        for code, difference in (('ocorrencias-acrescentadas', after.keys() - before.keys()),
++                                 ('ocorrencias-removidas', before.keys() - after.keys())):
++            for identity in sorted(difference):
++                self.issue(code, request, f'a aplicação alterou a presença de {identity}')
++        for identity in sorted(before.keys() & after.keys()):
++            properties = LESSON_CONTENT if identity == occurrence else (*LESSON_CONTENT, ROOM_LINK)
++            for prop, inverse in properties:
++                if self.values(before[identity], prop, inverse) != self.values(after[identity], prop, inverse):
++                    self.issue('atributo-alterado', request, f'a aplicação alterou {prop} na ocorrência {identity}')
++        if occurrence not in before or occurrence not in after:
++            self.issue('ocorrencia-da-aplicacao', request, 'a ocorrência do pedido tem de existir na base e no resultado')
++            return
++        earlier, resulting = before[occurrence], after[occurrence]
+         if earlier == resulting or self.values(resulting, 'pertenceAVersao', 'incluiAulaNaVersao') != {version}:
+             self.issue('representacao-da-aplicacao', request, 'a representação resultante tem de ser distinta e pertencer à nova versão')
+-        if self.values(resulting, 'ocorreEm', 'recebeAula') != {room}:
++        if self.values(resulting, *ROOM_LINK) != {room}:
+             self.issue('sala-resultante', request, 'a representação resultante deve usar a sala aprovada')
+         base_room = self.ref(earlier, 'ocorreEm', self.rooms, inverse='recebeAula')
+         if base_room is None:
+             self.issue('sala-da-base', request, 'a representação de base exige uma única sala conhecida')
+         elif base_room == room:
+             self.issue('sala-ja-atribuida', request, 'a sala aprovada já está atribuída na versão base')
+-        for prop in ('dataAula', 'horaInicio', 'horaFim', 'temTurma', 'inscritosTurno', 'emSemestre'):
+-            if self.values(earlier, prop) != self.values(resulting, prop):
+-                self.issue('atributo-alterado', request, f'a aplicação alterou {prop}')
+-        if self.values(earlier, 'temTurno', 'temAula') != self.values(resulting, 'temTurno', 'temAula'):
+-            self.issue('atributo-alterado', request, 'a aplicação alterou o turno ou a UC que este identifica')
++
++    def application_lessons(self, request, version):
++        """Indexa o conteúdo de uma versão pelo IRI permanente da ocorrência."""
++        indexed = {}
++        for lesson in sorted(self.values(version, 'incluiAulaNaVersao', 'pertenceAVersao')):
++            if lesson not in self.lessons or self.values(lesson, 'pertenceAVersao', 'incluiAulaNaVersao') != {version}:
++                self.issue('representacao-da-aplicacao', request, f'{lesson} tem de ser uma aula exclusiva de {version}')
++                continue
++            identities = self.values(lesson, 'representaOcorrencia', 'temRepresentacao')
++            if len(identities) != 1 or not identities <= self.occurrences:
++                self.issue('ocorrencia-da-aplicacao', request, f'{lesson} exige uma ocorrência permanente conhecida')
++                continue
++            identity = next(iter(identities))
++            if identity in indexed:
++                self.issue('ocorrencia-da-aplicacao', request, f'{identity} tem várias representações em {version}')
++                continue
++            indexed[identity] = lesson
++        return indexed
+ 
+ 
+ def validate_requests(graph):
+--- a/scripts/validar_integridade_avaliacoes.py
++++ b/scripts/validar_integridade_avaliacoes.py
+@@ -4,14 +4,15 @@
+ from datetime import datetime
+ from decimal import Decimal
+ from pathlib import Path
+-
+-from rdflib import Graph, Literal, RDF, URIRef, XSD
++from urllib.parse import urlsplit
++
++from rdflib import DCTERMS, Graph, Literal, OWL, RDF, RDFS, URIRef, XSD
+ 
+ if __package__:
+-    from .modelo_ontologia import BASE as ADS, ROOT, load_model
++    from .modelo_ontologia import BASE as ADS, ROOT, RULE, load_model
+     from .validar_integridade_versoes import controlled_values, explicit_members, links
+ else:
+-    from modelo_ontologia import BASE as ADS, ROOT, load_model
++    from modelo_ontologia import BASE as ADS, ROOT, RULE, load_model
+     from validar_integridade_versoes import controlled_values, explicit_members, links
+ 
+ 
+@@ -23,6 +24,19 @@
+ INTEGER_TYPES = {XSD.integer, XSD.nonNegativeInteger, XSD.positiveInteger, XSD.int, XSD.long,
+                  XSD.short, XSD.byte, XSD.nonPositiveInteger, XSD.negativeInteger,
+                  XSD.unsignedLong, XSD.unsignedInt, XSD.unsignedShort, XSD.unsignedByte}
++
++
++CAPACITY_TARGETS = {ADS.Aula, ADS.OcorrenciaAula, ADS.Sala, ADS.VersaoHorario}
++
++
++def is_web_iri(value):
++    if not isinstance(value, URIRef) or any(char.isspace() for char in value):
++        return False
++    try:
++        parsed = urlsplit(value)
++        return parsed.scheme in {'http', 'https'} and bool(parsed.hostname)
++    except ValueError:
++        return False
+ 
+ 
+ def text(value):
+@@ -188,6 +202,8 @@
+         keys = []
+         violation_keys = []
+         states = controlled_values(self.graph, ADS.EstadoValidacao)
++        domain_classes = {cls for cls in self.graph.subjects(RDF.type, OWL.Class)
++                          if isinstance(cls, URIRef) and str(cls).startswith(str(ADS))}
+         for node in sorted(explicit_members(self.graph, ADS.ResultadoValidacao)):
+             run = self.ref(node, 'resultadoDaExecucao', runs, inverse='temResultadoValidacao')
+             config = self.ref(node, 'resultadoDaConfiguracaoRegra', owners)
+@@ -211,11 +227,12 @@
+                 if scope is not None:
+                     keys.append((node, (str(run), str(config), str(scope))))
+             targets = self.values(node, 'entidadeAvaliada')
+-            if any(not isinstance(value, URIRef) for value in targets):
+-                self.issue('entidade-avaliada', node, 'uma entidade avaliada exige um IRI')
++            allowed = CAPACITY_TARGETS if owners.get(config) == RULE else domain_classes
++            version = runs.get(run)
++            for target in sorted(targets):
++                self.check_target(node, target, allowed, version, lessons)
+             involved = self.values(violation, 'violacaoDaAula', 'temViolacao') if violation is not None else set()
+-            if run is not None and runs[run] is not None:
+-                version = runs[run]
++            if version is not None:
+                 if (targets & versions) - {version} or any(
+                     self.values(lesson, 'pertenceAVersao', 'incluiAulaNaVersao') != {version}
+                     for lesson in (targets & lessons) | involved
+@@ -223,6 +240,28 @@
+                     self.issue('versao-do-resultado', node, 'pelo menos uma entidade pertence a outra versão')
+         self.unique(keys, 'resultado-repetido')
+         self.unique(violation_keys, 'violacao-reutilizada')
++
++    def check_target(self, result, target, allowed, version, lessons):
++        if not isinstance(target, URIRef):
++            self.issue('entidade-avaliada', result, 'uma entidade avaliada exige um IRI')
++            return
++        if not any(self.graph.predicate_objects(target)):
++            self.issue('entidade-avaliada-inexistente', result, f'{target} não está descrito no grafo')
++            return
++        types = {parent for cls in self.graph.objects(target, RDF.type) if isinstance(cls, URIRef)
++                 for parent in self.graph.transitive_objects(cls, RDFS.subClassOf)}
++        if not types & allowed:
++            self.issue('tipo-da-entidade-avaliada', result, f'{target} exige um tipo de domínio compatível com a regra')
++        if not str(target).startswith(str(ADS)):
++            sources = self.graph.objects(target, DCTERMS.source)
++            if not is_web_iri(target) or not any(is_web_iri(source) for source in sources):
++                self.issue('proveniencia-da-entidade-avaliada', result,
++                           f'{target} exige um IRI HTTP(S) e uma fonte HTTP(S) explícita em dcterms:source')
++        if version is not None and ADS.OcorrenciaAula in types:
++            representations = self.values(target, 'temRepresentacao', 'representaOcorrencia') & lessons
++            if not any(self.values(lesson, 'pertenceAVersao', 'incluiAulaNaVersao') == {version}
++                       for lesson in representations):
++                self.issue('versao-do-resultado', result, f'{target} não tem representação na versão da execução')
+ 
+     def check_quality(self, runs, run_policies, global_values, criteria, versions, chosen, positive):
+         keys = []
+--- a/scripts/gerar_ontologia.py
++++ b/scripts/gerar_ontologia.py
+@@ -136,12 +136,16 @@
+             pass
+ 
+     try:
+-        minutes = round(float(value) * 24 * 60) % 1440
+-        hours = minutes // 60
+-        remaining_minutes = minutes % 60
+-        return f"{hours:02}:{remaining_minutes:02}:00"
+-    except (TypeError, ValueError):
+-        return None
++        fraction = Decimal(value)
++    except InvalidOperation:
++        return None
++    if not fraction.is_finite() or not 0 <= fraction < 1:
++        return None
++
++    # Arredonda ao minuto mais próximo e conserva a data junto da meia-noite.
++    minutes = min(round(fraction * 1440), 1439)
++    hours, remaining_minutes = divmod(minutes, 60)
++    return f"{hours:02}:{remaining_minutes:02}:00"
+ 
+ 
+ def load_rooms(graph, filename):

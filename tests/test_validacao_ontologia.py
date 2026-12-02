@@ -85,13 +85,16 @@ class CópiasValidaçãoTests(unittest.TestCase):
         self.assertTrue(isomorphic(self.hermit, parse(second)))
 
     def test_destinos_ignorados_no_git_e_fora_de_ontology(self):
-        for name in ("validacao-hermit.owl", "cenarios-swrl.owl"):
-            path = OUTPUT_ROOT / "ads-teste" / name
-            self.assertFalse(path.is_relative_to(ROOT / "ontology"))
-            subprocess.run(
-                ["git", "check-ignore", "--quiet", "--", str(path.relative_to(ROOT))],
-                cwd=ROOT, check=True,
-            )
+        # A mesma prova funciona a partir de uma cópia extraída sem .git.
+        with TemporaryDirectory() as work:
+            checkout = Path(work)
+            (checkout / ".gitignore").write_bytes((ROOT / ".gitignore").read_bytes())
+            subprocess.run(["git", "init", "--quiet", "--template="], cwd=checkout, check=True)
+            command = ["git", "-c", "core.excludesFile=", "check-ignore", "--quiet", "--"]
+            for name in ("validacao-hermit.owl", "cenarios-swrl.owl"):
+                path = OUTPUT_ROOT / "ads-teste" / name
+                self.assertFalse(path.is_relative_to(ROOT / "ontology"))
+                subprocess.run([*command, str(path.relative_to(ROOT))], cwd=checkout, check=True)
 
     def test_cenarios_sem_classificacao_previa_e_resultados_operacionais(self):
         self.assertFalse(list(self.scenarios.subjects(RDF.type, BASE.AulaSobrelotada)))

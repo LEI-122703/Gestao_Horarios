@@ -168,13 +168,17 @@ alteração aprovada, derivada diretamente da base. A comunicação entre
 aplicação e base de dados usará a identidade do pedido para garantir
 que o mesmo efeito não é aplicado duas vezes.
 
-O validador encontra uma representação da mesma ocorrência em cada uma
-das versões base e resultante. Exige IRIs distintos e preserva turno e,
-por o reutilizar, a sua UC. Também compara turma, data, horas, inscritos
-e semestre. A sala passa para a aprovada, que deve diferir da que já
-consta na base. O efeito de uma mudança é verificável mesmo quando a
-base inclui outros pedidos anteriores. A versão de submissão conserva
-a representação e a sala originais. A publicação em vigor é uma
+O validador compara a base efetiva e a versão resultante pela identidade
+permanente de cada ocorrência. As duas versões têm o mesmo conjunto de
+ocorrências e uma representação própria para cada uma. Preservam o
+turno e a UC que este identifica, a turma, a data, o dia da semana, as
+horas, os inscritos, o horário, o semestre, a lecionação, a lotação
+reportada e as características pedidas e registadas. A aplicação
+individual só muda a sala da ocorrência do pedido, para a sala aprovada.
+A versão de submissão conserva a representação e a sala originais e a
+base efetiva pode incluir mudanças legítimas posteriores à submissão.
+Uma eventual aplicação em lote exigirá a associação explícita de cada
+alteração ao respetivo pedido aprovado. A publicação em vigor é uma
 transição própria da versão, fora desta fase.
 
 Se V002 substituir V001 antes da aplicação, a decisão anterior e a

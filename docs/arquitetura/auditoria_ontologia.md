@@ -1,5 +1,13 @@
 # Fase 1A — Auditoria conceptual da ontologia
 
+## Seguimento na Fase 1F
+
+A [validação final](validacao_final_ontologia.md) regista o inventário,
+as três correções de validação, a reprodução limpa e a reconciliação
+integral. A comparação por axiomas confirmou que a cópia lógica
+retira exclusivamente SWRL e SQWRL. A limitação de perfil OWL 2 DL
+dos dados temporais fica identificada na revisão final.
+
 ## Seguimento na Fase 1E
 
 O pedido de mudança de sala ganhou identidade, histórico, análise

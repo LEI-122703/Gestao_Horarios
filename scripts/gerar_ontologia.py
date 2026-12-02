@@ -136,12 +136,16 @@ def as_time(value):
             pass
 
     try:
-        minutes = round(float(value) * 24 * 60) % 1440
-        hours = minutes // 60
-        remaining_minutes = minutes % 60
-        return f"{hours:02}:{remaining_minutes:02}:00"
-    except (TypeError, ValueError):
+        fraction = Decimal(value)
+    except InvalidOperation:
         return None
+    if not fraction.is_finite() or not 0 <= fraction < 1:
+        return None
+
+    # Arredonda ao minuto mais próximo e conserva a data junto da meia-noite.
+    minutes = min(round(fraction * 1440), 1439)
+    hours, remaining_minutes = divmod(minutes, 60)
+    return f"{hours:02}:{remaining_minutes:02}:00"
 
 
 def load_rooms(graph, filename):

@@ -13,6 +13,10 @@
   execução de Drools e SQWRL, testes de integridade e reconciliação LF/CRLF.
 - [Fase 1E](fase-1e/) — ciclo dos pedidos, HermiT, Drools e SQWRL,
   validação formal do BPMN, testes e reconciliação LF/CRLF.
+- [Fase 1F](fase-1f/) — inventário, perfil OWL 2 DL e diferença de axiomas,
+  cenário integrado, instalações, testes e reconciliação LF/CRLF.
+- [Fase 1F.1](fase-1f.1/) — reproduções antes e depois, diffs, testes,
+  reconciliação integral e equivalência dos grafos usados no Protégé.
 
 As capturas de execução são as das sessões originais. Foi omitida a
 barra de título, onde o Protégé mostra o caminho local do ficheiro.

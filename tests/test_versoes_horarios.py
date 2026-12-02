@@ -160,6 +160,8 @@ class CenariosVersoesTests(unittest.TestCase):
         day = Literal("2023-02-01", datatype=XSD.date)
         year = ADS["anoletivo-demo-versoes"]
         self.graph.set((year, ADS.codigoAnoLetivo, Literal("2022/2023", datatype=XSD.string)))
+        for lesson in (self.a1, self.a3):
+            self.graph.add((lesson, ADS.dataAula, Literal("2022-10-10", datatype=XSD.date)))
         self.graph.add((self.a2, ADS.dataAula, day))
         self.check_issues("data-fora-do-semestre")
 
