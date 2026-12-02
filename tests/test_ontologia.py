@@ -659,17 +659,29 @@ class ModeloOWLTests(unittest.TestCase):
                 self.assertIsInstance(restriction, BNode)
                 self.assertIn((restriction, RDF.type, OWL.Restriction), graph)
                 prop = graph.value(restriction, OWL.onProperty)
-                for constructor in (OWL.someValuesFrom, OWL.allValuesFrom, OWL.maxQualifiedCardinality):
+                for constructor in (OWL.someValuesFrom, OWL.allValuesFrom,
+                                    OWL.maxQualifiedCardinality, OWL.qualifiedCardinality):
                     value = graph.value(restriction, constructor)
                     if value is not None:
                         observed.add((cls, prop, constructor, value))
-                if graph.value(restriction, OWL.maxQualifiedCardinality) is not None:
-                    self.assertEqual(graph.value(restriction, OWL.onClass), ADS.Sala)
+                expected_class = {
+                    ADS.ocorreEm: ADS.Sala,
+                    ADS.emSemestre: ADS.Semestre,
+                    ADS.representaOcorrencia: ADS.OcorrenciaAula,
+                }.get(prop)
+                if (graph.value(restriction, OWL.maxQualifiedCardinality) is not None or
+                        graph.value(restriction, OWL.qualifiedCardinality) is not None):
+                    self.assertIsNotNone(expected_class)
+                    self.assertEqual(graph.value(restriction, OWL.onClass), expected_class)
         self.assertEqual(observed, {
             (ADS.Aula, ADS.temTurno, OWL.someValuesFrom, ADS.Turno),
             (ADS.Aula, ADS.pertenceAHorario, OWL.someValuesFrom, ADS.Horario),
             (ADS.Aula, ADS.ocorreEm, OWL.allValuesFrom, ADS.Sala),
             (ADS.Aula, ADS.ocorreEm, OWL.maxQualifiedCardinality,
+             Literal(1, datatype=XSD.nonNegativeInteger)),
+            (ADS.Aula, ADS.emSemestre, OWL.maxQualifiedCardinality,
+             Literal(1, datatype=XSD.nonNegativeInteger)),
+            (ADS.Aula, ADS.representaOcorrencia, OWL.qualifiedCardinality,
              Literal(1, datatype=XSD.nonNegativeInteger)),
             (ADS.Sala, ADS.localizadaEm, OWL.someValuesFrom, ADS.Edificio),
         })

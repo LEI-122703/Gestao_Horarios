@@ -1,0 +1,13 @@
+Protégé 5.6.9 | HermiT 1.4.3.456
+Extrato do log do Protégé
+2026-12-02 14:12:03.022 [Classification Thread] INFO  OWLReasonerManager    ------------------------------- Running Reasoner -------------------------------
+2026-12-02 14:12:03.281 [Classification Thread] INFO  OWLReasonerManager    Pre-computing inferences:
+2026-12-02 14:12:03.498 [Classification Thread] INFO  OWLReasonerManager    Ontologies processed in 468 ms by HermiT
+
+Verificação complementar via OWL API
+HermiT: HermiT
+Original: 348 axiom(s), 2 SWRL rule(s)
+Original: java.lang.IllegalArgumentException: A SWRL rule uses a built-in atom, but built-in atoms are not supported yet.
+Copy: 346 axiom(s), 0 SWRL rule(s)
+Consistent: true
+Unsatisfiable named classes excluding owl:Nothing: []

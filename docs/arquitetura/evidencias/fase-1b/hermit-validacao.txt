@@ -1,0 +1,11 @@
+Fase 1B | Protégé 5.6.9 | HermiT 1.4.3.456
+Verificação complementar via OWL API
+HermiT: HermiT
+Original: 415 axiom(s), 2 SWRL rule(s)
+Original: java.lang.IllegalArgumentException: A SWRL rule uses a built-in atom, but built-in atoms are not supported yet.
+Copy: 413 axiom(s), 0 SWRL rule(s)
+Consistent: true
+Unsatisfiable named classes excluding owl:Nothing: []
+
+Registo da classificação no Protégé
+2026-12-02 19:27:39.710 [Classification Thread] INFO  OWLReasonerManager    Ontologies processed in 127 ms by HermiT

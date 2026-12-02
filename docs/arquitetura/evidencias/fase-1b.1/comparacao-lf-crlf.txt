@@ -1,0 +1,40 @@
+Fase 1B.1 — comparação integral de duas importações em diretórios temporários
+
+CRLF
+SHA-256 binário: 7ec3e6a523679a42ca521929b2e402028ddb101d37f51ec9f434c04a1ebfac80
+SHA-256 canónico: b734574dcac8ea5a88c14b883bd4bf71459c5ff22ef6fcb0e655b75b7b83a72a
+Aulas: 26019
+Ocorrências únicas: 26019
+1.º semestre: 25849
+2.º semestre: 33
+Semestre indeterminado: 137
+Sem data: 16
+Conformes: 20369
+Violações: 3341
+Capacidade indeterminada: 2309
+Triplos RDF: 590374
+
+LF
+SHA-256 binário: b734574dcac8ea5a88c14b883bd4bf71459c5ff22ef6fcb0e655b75b7b83a72a
+SHA-256 canónico: b734574dcac8ea5a88c14b883bd4bf71459c5ff22ef6fcb0e655b75b7b83a72a
+Aulas: 26019
+Ocorrências únicas: 26019
+1.º semestre: 25849
+2.º semestre: 33
+Semestre indeterminado: 137
+Sem data: 16
+Conformes: 20369
+Violações: 3341
+Capacidade indeterminada: 2309
+Triplos RDF: 590374
+
+Equivalência RDF após retirar sha256Fonte: confirmada. Comparação de todos os
+triplos sem nós anónimos e isomorfismo dos 154 triplos com nós anónimos.
+
+Secção temporal do relatório de qualidade: igual nas duas variantes.
+
+SHA-256 antes e depois, com 554 triplos no modelo conceptual:
+7ec3e6a523679a42ca521929b2e402028ddb101d37f51ec9f434c04a1ebfac80  data/sample/horarios.csv
+6d9227691d4dff5491762ef2432bfdc977c06ce72ab62ff559c7bee1430fa921  data/sample/salas.csv
+e1eef16d860d14689a485e61a9cfabf8488dc2d569e467e69831d5f837f438b5  data/scraped/docentes_uc_parcial.csv
+d58524aa672cf2b23fef372dd6053f941173ae10b45b9091cb852b074998c615  ontology/modelo.owl

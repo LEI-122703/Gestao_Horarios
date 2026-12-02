@@ -1,0 +1,13 @@
+# Evidências de validação da ontologia
+
+- [Fase 1A](fase-1a/) — log HermiT, capturas de HermiT, Drools e SQWRL
+  e verificação posterior da reconciliação com a exportação de referência.
+- [Fase 1B](fase-1b/) — capturas no Protégé, verificações diretas dos
+  motores e reconciliação das 26 019 aulas entre as duas fases.
+- [Fase 1B.1](fase-1b.1/comparacao-lf-crlf.txt) — duas importações completas
+  em cópias temporárias e comparação semântica dos grafos.
+
+As capturas de execução são as das sessões originais. Foi omitida a
+barra de título, onde o Protégé mostra o caminho local do ficheiro.
+Os [logs históricos do projeto](../../gestao/evidencias/) mantêm-se
+disponíveis na sua localização original.

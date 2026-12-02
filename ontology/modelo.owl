@@ -67,6 +67,55 @@
     
 
 
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#representaOcorrencia">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#temRepresentacao"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#OcorrenciaAula"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temRepresentacao">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#OcorrenciaAula"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Aula"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temSemestre">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#pertenceAAnoLetivo"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AnoLetivo"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Semestre"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#pertenceAAnoLetivo">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Semestre"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#AnoLetivo"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#referenteASemestre">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#temHorario"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Horario"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Semestre"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temHorario">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Semestre"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Horario"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#referenteAAnoLetivo">
+        <owl:inverseOf rdf:resource="https://example.org/ads/iscte#temHorarioNoAno"/>
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Horario"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#AnoLetivo"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#temHorarioNoAno">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AnoLetivo"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Horario"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#emSemestre">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:range rdf:resource="https://example.org/ads/iscte#Semestre"/>
+    </owl:ObjectProperty>
+
     <!-- https://example.org/ads/iscte#afetaAula -->
 
     <owl:ObjectProperty rdf:about="https://example.org/ads/iscte#afetaAula">
@@ -596,6 +645,36 @@
     
 
 
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#identificadorOcorrencia">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#OcorrenciaAula"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#codigoAnoLetivo">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#AnoLetivo"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#numeroSemestre">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Semestre"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#dataInicioSemestre">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Semestre"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#dataFimSemestre">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#Semestre"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#sha256Fonte">
+        <rdfs:domain rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
     <!-- https://example.org/ads/iscte#capacidadeExame -->
 
     <owl:DatatypeProperty rdf:about="https://example.org/ads/iscte#capacidadeExame">
@@ -862,9 +941,74 @@
     
 
 
+    <owl:Class rdf:about="https://example.org/ads/iscte#OcorrenciaAula">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#identificadorOcorrencia"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://example.org/ads/iscte#Aula"/>
+        <rdfs:comment xml:lang="pt">Identidade permanente da ocorrência letiva, preservada entre representações.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#AnoLetivo">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#codigoAnoLetivo"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://example.org/ads/iscte#Semestre"/>
+        <rdfs:comment xml:lang="pt">Ano académico identificado pelo respetivo código.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="https://example.org/ads/iscte#Semestre">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#pertenceAAnoLetivo"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/ads/iscte#AnoLetivo"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#numeroSemestre"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#dataInicioSemestre"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#dataFimSemestre"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="pt">Semestre de um ano letivo com limites do calendário quando conhecidos.</rdfs:comment>
+    </owl:Class>
+
     <!-- https://example.org/ads/iscte#Aula -->
 
     <owl:Class rdf:about="https://example.org/ads/iscte#Aula">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#representaOcorrencia"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/ads/iscte#OcorrenciaAula"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#emSemestre"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/ads/iscte#Semestre"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://example.org/ads/iscte#pertenceAHorario"/>
@@ -971,6 +1115,20 @@
     <!-- https://example.org/ads/iscte#Horario -->
 
     <owl:Class rdf:about="https://example.org/ads/iscte#Horario">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#referenteAAnoLetivo"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/ads/iscte#AnoLetivo"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/ads/iscte#referenteASemestre"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/ads/iscte#Semestre"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <owl:disjointWith rdf:resource="https://example.org/ads/iscte#VersaoHorario"/>
         <rdfs:comment xml:lang="pt">Organização de aulas; as suas versões permitem identificar estados a comparar.</rdfs:comment>
     </owl:Class>

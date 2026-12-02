@@ -1,0 +1,22 @@
+{
+  "ano_letivo": "2022/2023",
+  "sha256_horarios_canonico": "b734574dcac8ea5a88c14b883bd4bf71459c5ff22ef6fcb0e655b75b7b83a72a",
+  "fonte": "https://area-estudante.iscte-iul.pt/contents/estudantes/informacao-academica/calendarios/1172/calendario-letivo",
+  "semestres": [
+    {
+      "numero": 1,
+      "limites": ["2022-09-01", "2023-01-28"],
+      "aulas": ["2022-09-01", "2022-12-17"],
+      "interrupcoes": [["2022-12-19", "2023-01-02"]],
+      "avaliacoes": ["2023-01-03", "2023-01-28"]
+    },
+    {
+      "numero": 2,
+      "limites": ["2023-01-30", "2023-07-01"],
+      "aulas": ["2023-01-30", "2023-05-27"],
+      "interrupcoes": [["2023-02-20", "2023-02-26"], ["2023-04-03", "2023-04-15"]],
+      "avaliacoes": ["2023-05-29", "2023-07-01"]
+    }
+  ],
+  "epoca_especial": ["2023-07-10", "2023-07-15"]
+}

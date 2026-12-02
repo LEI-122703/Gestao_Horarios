@@ -1,0 +1,9 @@
+Registos CSV, aulas antigas, aulas novas e ocorrências: 26019 26019 26019 26019
+Duplicados integrais adicionais preservados: 3
+IRIs de Aula preservados: 26019
+Triplos de referência sem nós anónimos ausentes na nova exportação: 0
+Aulas sem data ou sem sala preservadas: 16 2254
+Aulas por semestre: {1: 25849, 2: 33}
+Triplos antes e depois: 460294 590374
+Triplos novos de identidade: 104076
+Triplos novos de classificação de aulas: 25882

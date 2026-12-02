@@ -1,5 +1,13 @@
 # Fase 1A — Auditoria conceptual da ontologia
 
+## Seguimento na Fase 1B
+
+As observações A01 e A02 deram origem a `OcorrenciaAula`, `AnoLetivo` e
+`Semestre`. A importação preserva os IRIs históricos e classifica as aulas
+cuja data é sustentada pelo calendário oficial. O inventário e os resultados
+abaixo registam a Fase 1A. As alterações posteriores encontram-se em
+[Identidade e temporalidade](identidade_e_temporalidade.md).
+
 ## Referência e âmbito
 
 Projeto 1 — Gestão de horários do ISCTE, requisitos 2, 5 e 7.

@@ -28,7 +28,34 @@ Linhas com data não vazia inválida: nenhuma.
 - `horarios.csv:17794`: curso `DP, DPSL`, turno `03945S01`, fim `16:30:00`.
 - `horarios.csv:17795`: curso `DP, DPSL`, turno `03945S01`, fim `18:30:00`.
 
-Não se deduzem datas a partir do dia da semana ou de outras aulas; as lacunas permanecem ausentes.
+As datas em falta permanecem por preencher.
+
+## Distribuição temporal e semestres
+
+Datas de **2022-09-02** a **2023-06-07**. Há registos em 142 dias distintos.
+
+- 2022-09 — 5340 registos.
+- 2022-10 — 8668 registos.
+- 2022-11 — 9127 registos.
+- 2022-12 — 2718 registos.
+- 2023-01 — 107 registos.
+- 2023-02 — 20 registos.
+- 2023-03 — 13 registos.
+- 2023-04 — 9 registos.
+- 2023-05 — 0 registos.
+- 2023-06 — 1 registos.
+
+Intervalos de pelo menos sete dias consecutivos sem registos entre as datas extremas: 2022-12-23 a 2023-01-01, 2023-03-25 a 2023-04-04, 2023-04-21 a 2023-06-06.
+
+Classificação pela data de início da aula no calendário associado à origem.
+
+- 1.º semestre — 25849 registos.
+- 2.º semestre — 33 registos.
+- Indeterminado (interrupção letiva) — 16 registos.
+- Indeterminado (período de avaliação) — 105 registos.
+- Indeterminado (sem data) — 16 registos.
+
+[Calendário letivo do Iscte 2022/2023](https://area-estudante.iscte-iul.pt/contents/estudantes/informacao-academica/calendarios/1172/calendario-letivo).
 
 ## Salas e capacidades
 
@@ -41,7 +68,7 @@ O importador conserva essas aulas e omite `ocorreEm` quando a sala está vazia. 
 
 ## Identificadores e colisões
 
-Os CSV não fornecem um identificador imutável da ocorrência. Os códigos de turno não identificam isoladamente uma aula. Os IDs das aulas usam todas as colunas e um sufixo para preservar linhas duplicadas; mudar o conteúdo altera o ID.
+Os CSV não fornecem um identificador imutável da ocorrência. Os códigos de turno não identificam isoladamente uma aula. Os IRIs das representações originais conservam as suas chaves e cada linha fica ligada a uma ocorrência permanente. As estratégias e os limites de reimportação estão descritos na [documentação de identidade e temporalidade](../docs/arquitetura/identidade_e_temporalidade.md).
 Colisões de slug entre designações distintas observadas: Sala: 0; Curso: 0; Turno: 0; Turma: 0; UC: 0.
 
 ## Resultados da auditoria operacional

@@ -19,11 +19,13 @@ ontology/
 scripts/
   modelo_ontologia.py          Leitura do modelo e utilitários RDF/identificadores
   gerar_ontologia.py           Importação dos CSV e escrita de horarios.owl
+  calendario_letivo.py         Classificação temporal dos horários de origem conhecida
   validar_capacidade.py        Auditoria SPARQL, evidências e relatórios
   docentes_iscte.py            Recolha independente de atividades letivas
   analisar_docentes.py         Qualidade e correspondência dos CSV locais
-knowledge/consultas/
-  capacidade.rq               Consulta da auditoria operacional de capacidade
+knowledge/
+  calendario_iscte_2022_2023.json  Calendário e SHA-256 canónico do CSV histórico
+  consultas/capacidade.rq      Consulta da auditoria operacional de capacidade
 data/sample/
   horarios.csv                26 019 registos reais de aulas
   salas.csv                   Catálogo de 131 salas
@@ -32,6 +34,7 @@ data/scraped/
 tests/
   test_ontologia.py            Regressões do modelo, importação e auditoria
   test_docentes.py             Regressões da recolha e análise local
+  test_identidade_temporalidade.py  Identidade, versões e fronteiras do calendário
 reports/
   qualidade_dados.md           Qualidade dos horários e salas
   docentes_qualidade_correspondencias.md  Qualidade e correspondência de UCs
@@ -69,9 +72,10 @@ mantido exatamente como estava e é copiado integralmente para a saída.
 
 ## Modelo conceptual
 
-O modelo atual contém 20 classes, 25 pares de propriedades inversas e nove
+O modelo contém 23 classes, 29 pares de propriedades inversas e 19
 restrições. `UnidadeCurricular`, `Turno` e `Aula` distinguem UC, grupo de ensino
-e ocorrência datada e são classes disjuntas. `Turma` é um conceito distinto.
+e representação de uma ocorrência letiva e são classes disjuntas.
+`Turma` representa um grupo de alunos.
 
 `Professor` e `ResponsavelHorario` são subclasses de `Pessoa` e podem coincidir.
 Os docentes têm `nomePessoa` e `identificadorPessoa`. As relações distinguem
@@ -85,7 +89,24 @@ IRI. `pertenceACurso` e `eDeUnidade` ligam turnos a cursos e UCs, com inversas.
 As salas conservam capacidades normal/exame, características e localização.
 
 `Horario` e `VersaoHorario` são distintos. `pertenceAVersao` associa aulas a
-versões e `derivaDeVersao` relaciona versões. `AvaliacaoQualidade` associa
+versões e `derivaDeVersao` relaciona versões. Cada `Aula` liga-se a uma
+`OcorrenciaAula` permanente através de `representaOcorrencia`. Uma nova
+representação pode alterar sala, data e horas conservando essa ligação.
+O horário agregado refere-se ao `AnoLetivo` 2022/2023. Cada aula recebe
+`emSemestre` quando a data de início é compatível com um período de aulas
+do calendário oficial associado à origem. Os restantes casos ficam
+indeterminados. Os detalhes estão em
+[Identidade e temporalidade](docs/arquitetura/identidade_e_temporalidade.md).
+
+Na importação, `sha256Fonte` regista o SHA-256 dos bytes efetivamente
+lidos. O calendário histórico usa um SHA-256 canónico calculado após
+converter apenas os finais de linha CRLF em LF. Assim, as duas variantes
+recebem a mesma classificação. Alterações em campos, espaços, colunas
+ou na ordem dos registos alteram o hash canónico e exigem nova validação
+da origem. Os resultados da reprodução constam das
+[evidências de validação](docs/arquitetura/evidencias/).
+
+`AvaliacaoQualidade` associa
 versão, critério e valor decimal. `PedidoAlteracao` representa aula/versão,
 sala pretendida, solicitante, motivo, estado, decisão, justificação, datas,
 decisor e versão resultante. Estas declarações não executam um fluxo de aprovação.
@@ -97,6 +118,8 @@ Aula SubClassOf temTurno some Turno
 Aula SubClassOf pertenceAHorario some Horario
 Aula SubClassOf ocorreEm only Sala
 Aula SubClassOf ocorreEm max 1 Sala
+Aula SubClassOf representaOcorrencia exactly 1 OcorrenciaAula
+Aula SubClassOf emSemestre max 1 Semestre
 Sala SubClassOf localizadaEm some Edificio
 Turno SubClassOf eDeUnidade some UnidadeCurricular
 ```
@@ -126,8 +149,9 @@ Com `modelo.owl` já existente e guardado no Protégé:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-O comando importa as 26 019 aulas e as salas, materializa evidências da auditoria
-e escreve apenas `horarios.owl` e os relatórios seguintes:
+O comando importa as 26 019 aulas, as respetivas identidades permanentes e
+as salas, materializa evidências da auditoria e escreve `horarios.owl` e os
+relatórios seguintes:
 
 - `reports/qualidade_dados.md`: qualidade dos CSV, lacunas e resumo da auditoria.
 - `reports/generated/violacoes_capacidade.csv`: todas as aulas e o seu resultado,
@@ -274,9 +298,10 @@ Nome isolado, siglas de curso sem reconciliação e candidatos múltiplos não
 produzem associações automáticas. Códigos alfanuméricos conservam os prefixos;
 só códigos totalmente numéricos perdem zeros à esquerda para comparação.
 
-O ano dos horários é inferido das datas, assumindo setembro–agosto, e não de
-um calendário oficial. O semestre da oferta não é identificado no CSV dos
-horários. Confirmar a UC não confirma a afetação do docente a um turno/aula.
+Para a correspondência de docentes, este script infere o ano das datas
+usando setembro–agosto. A classificação por calendário na ontologia é
+independente. O CSV dos horários não identifica o semestre curricular da
+oferta. Confirmar a UC não confirma a afetação do docente a um turno/aula.
 A cobertura global de docentes é indeterminada: o CSV parcial não inclui o
 universo esperado de perfis ou o log da recolha. Os registos não encontrados
 podem referir UCs fora do recorte dos horários, sem serem erros.
@@ -350,9 +375,10 @@ existentes não são eliminados. Se o ambiente já existir, pode ser reutilizado
 O requisito 2 precisa das restantes regras e operações autorizadas de atualização.
 O requisito 5 precisa de métricas, preferências, pesos e comparação efetiva de
 versões. O requisito 7 precisa de estados/transições, autorizações, análise de
-impacto e aplicação de pedidos com novas versões e histórico. Um identificador
-imutável da origem e a correspondência entre ocorrências alteradas continuam
-por definir.
+impacto e aplicação de pedidos com novas versões e histórico. A criação de
+novas versões deverá conservar o identificador permanente da ocorrência.
+A correspondência entre CSV externos requer uma chave persistida ou
+reconciliação validada.
 
 Os dados de scraping são analisados separadamente e ainda não são importados
 na ontologia. Não há novas interfaces ou bases de dados nesta fase.
