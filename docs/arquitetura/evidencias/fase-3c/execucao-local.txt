@@ -1,0 +1,14 @@
+Resumo transcrito dos resultados enviados pelo operador (Windows, Fuseki 6.3.0).
+consultar_dados.py docentes --fuseki --limite 5: Linhas: 467
+consultar_dados.py aulas_por_versao --fuseki --versao <IRI da versão original S1> --limite 5: Linhas: 25849
+verificar_consultas_fuseki.py:
+  docentes 467; ucs_por_docente 712; docentes_por_uc 712; coordenacao_docentes 445;
+  proveniencia_docentes 2421; cobertura_docentes 759.
+  S1: 25849 aulas, 3338 sobrelotadas, 2219 indeterminadas.
+  S2: 33 aulas, 0 sobrelotadas, 25 indeterminadas.
+  Indeterminado: 137 aulas, 3 sobrelotadas, 65 indeterminadas.
+  Nove consultas e filtros de referência confirmados.
+python -m unittest discover -s tests -p test_cliente_fuseki.py -v
+Ran 6 tests in 0.564s
+OK
+O aviso de IRI inválido resulta de um caso negativo deliberado.

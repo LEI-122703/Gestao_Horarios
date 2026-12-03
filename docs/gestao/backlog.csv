@@ -4,9 +4,9 @@ F0-02,Configurar quadro de gestão e responsabilidades,RT,F0-01,"Quadro real, pr
 F1-01,Auditar ontologia e axiomas atuais,R2,F0-01,Inventário e problemas documentados; validação no Protégé,Concluído e publicado,Por atribuir
 F1-02,Modelar semestre e identidade imutável da aula,R2/R5/R7,F1-01,Identidade independente de sala e hora; semestre explícito ou desconhecido; portabilidade LF/CRLF,Concluído e publicado,Por atribuir
 F1-03,"Modelar versões, regras, avaliações e pedidos",R2/R5/R7,F1-02,"Modelo conceptual revisto, consistente e documentado",Concluído e publicado (a853ad8),Por atribuir
-F2-01,Adaptar importação e preservar proveniência,R2,F1-03,Registos originais preservados; resultados reproduzidos e semestres validados,Concluído e validado localmente na Fase 2D,Por atribuir
-F2-02,Integrar associações docentes–UC confirmadas,R2,F2-01,Associações com proveniência; sem atribuição inventada a turnos,Concluído e validado localmente na Fase 2D,Por atribuir
-F3-01,Configurar armazenamento RDF persistente,R2,F2-01,"Consulta, atualização, reinício e recuperação testados",Por fazer,Por atribuir
+F2-01,Adaptar importação e preservar proveniência,R2,F1-03,Registos originais preservados; resultados reproduzidos e semestres validados,Concluído e publicado (96f4d7e),Por atribuir
+F2-02,Integrar associações docentes–UC confirmadas,R2,F2-01,Associações com proveniência; sem atribuição inventada a turnos,Concluído e publicado (96f4d7e),Por atribuir
+F3-01,Configurar armazenamento RDF persistente,R2,F2-01,"Consulta, escrita isolada, indisponibilidade controlada e persistência após reinício testadas; backup/restauro pendente",Concluído e validado localmente (Fase 3D),Por atribuir
 F4-01,Generalizar auditoria de capacidade,R2,F3-01,"Resultados conforme, violação e indeterminado por versão",Por fazer,Por atribuir
 F4-02,Implementar duração consecutiva parametrizável,R2,F4-01,"Testes no limite, acima do limite e dados incompletos",Por fazer,Por atribuir
 F4-03,Implementar restantes regras validadas,R2,F4-01,Conflitos e adequação com testes de duplicados e aulas partilhadas,Por fazer,Por atribuir

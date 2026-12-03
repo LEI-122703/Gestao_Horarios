@@ -468,10 +468,45 @@ novas versões deverá conservar o identificador permanente da ocorrência.
 A correspondência entre CSV externos requer uma chave persistida ou
 reconciliação validada.
 
-A Fase 2 está validada localmente (154 testes aprovados). Os dados de
+A Fase 2 está concluída e publicada em `96f4d7e` (154 testes aprovados). Os dados de
 scraping são incluídos na exportação de referência com `--docentes`, preservando
 a informação histórica e os casos por reconciliar. Não há novas interfaces
 ou bases de dados nesta fase.
 Os CSV foram preservados. `horarios.owl` continua excluído do Git por ser uma
 saída integral gerada; `modelo.owl` é o modelo conceptual a manter e versionar.
 Nenhum script faz commit, push ou alterações ao histórico Git.
+
+## Base de dados RDF (Fase 3)
+
+Consultar [instalação e cliente Fuseki](docs/arquitetura/base_dados_rdf.md).
+Com o servidor local em execução e o snapshot inicial carregado:
+
+```powershell
+python scripts\consultar_dados.py docentes --fuseki --limite 5
+python scripts\verificar_consultas_fuseki.py
+```
+
+Sem `--fuseki`, o modo local RDFLib permanece disponível. O cliente é de
+leitura por defeito; a atualização interna explícita não constitui uma
+autorização de negócio. Não expor a base de dados à rede. Não repetir a carga
+inicial sobre dados existentes.
+
+### Validação do armazenamento (Fase 3D)
+
+Com o snapshot inicial carregado, sem outros operadores a escrever:
+`python scripts/validar_persistencia_fuseki.py --preparar`, reiniciar o servidor
+com o mesmo diretório TDB2, depois
+`python scripts/validar_persistencia_fuseki.py --confirmar`.
+Ver [procedimento e condições de segurança](docs/arquitetura/base_dados_rdf.md).
+Não repetir a preparação nem apagar o token se houver erro. O ensaio não
+escreve no grafo padrão e compara 15 conjuntos de resultados entre motores.
+
+A Fase 3 foi validada no Fuseki 6.3.0 com TDB2: escrita isolada,
+indisponibilidade controlada, reinício, 15 conjuntos de resultados equivalentes
+e limpeza do grafo de teste. Os 170 testes de regressão passaram (223,611 s).
+O grafo padrão conserva os 636 365 triplos de referência e os CSV/modelo OWL
+não apresentam alterações no Git. Consultar o [registo local](docs/arquitetura/evidencias/fase-3d/execucao-local.txt).
+A ordenação direta de `xsd:time` funcionou no Fuseki, mas não nos testes RDFLib;
+preferir Python ou comparação portável de `xsd:dateTime` para intervalos locais.
+Não estão validados backup/restauro perante perda de disco, concorrência nem
+autorização de negócio. O próximo passo é a Fase 4 (motor de regras).

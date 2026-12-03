@@ -27,3 +27,8 @@ disponíveis na sua localização original.
 - Fase 2C — [execução das consultas e testes](fase-2c/execucao.txt).
 
 - Fase 2D — [regressão integral e validação local](fase-2d/execucao-local.txt): 154 testes e quatro validadores.
+
+- Fase 3B — [execução local](fase-3b/execucao-local.txt), [contagem](fase-3b/consulta-triplos.webp) e [consulta de docentes](fase-3b/consulta-docentes.webp).
+- Fase 3C — [testes do cliente](fase-3c/testes-cliente.txt); [execução HTTP real e testes locais](fase-3c/execucao-local.txt).
+
+- Fase 3D — [testes unitários do ensaio](fase-3d/testes-unitarios.txt); [persistência real, equivalência e regressão integral](fase-3d/execucao-local.txt): 170 testes aprovados.

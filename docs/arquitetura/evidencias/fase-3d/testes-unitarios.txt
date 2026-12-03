@@ -1,0 +1,26 @@
+Ambiente de desenvolvimento: RDFLib 7.5.0; Python 3.13; dataset local em memória e mocks, sem Fuseki real.
+As mensagens de contagem e comparação integral no cenário unitário são simulações das funções substituídas; não constituem prova de persistência em disco.
+test_comparison_preserves_multiplicity_types_and_missing (test_persistencia_fuseki.PersistenceTests.test_comparison_preserves_multiplicity_types_and_missing) ... ok
+test_invalid_token_and_failed_write_retains_state (test_persistencia_fuseki.PersistenceTests.test_invalid_token_and_failed_write_retains_state) ... ok
+test_marker_cycle_isolated (test_persistencia_fuseki.PersistenceTests.test_marker_cycle_isolated) ... ok
+test_refuses_existing_state_or_graph (test_persistencia_fuseki.PersistenceTests.test_refuses_existing_state_or_graph) ... ok
+test_unexpected_content_not_deleted (test_persistencia_fuseki.PersistenceTests.test_unexpected_content_not_deleted) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.484s
+
+OK
+Comparação direta: date=true; time=None; inversa=None
+Comparação direta: date=true; time=None; inversa=None
+INSERT e UPDATE confirmados; quatro triplos no grafo de teste.
+Agora parar e reiniciar o Fuseki manualmente, sem apagar a pasta TDB2.
+Comparação direta: date=true; time=None; inversa=None
+Comparação direta: date=true; time=None; inversa=None
+Marcador persistente e comparações temporais confirmados.
+15 conjuntos de resultados equivalentes (nove consultas, três âmbitos).
+Comparação direta: date=true; time=None; inversa=None
+Grafo de teste limpo; 636365 triplos do grafo padrão confirmados.
+Comparação direta: date=true; time=None; inversa=None
+Comparação direta: date=true; time=None; inversa=None
+INSERT e UPDATE confirmados; quatro triplos no grafo de teste.
+Agora parar e reiniciar o Fuseki manualmente, sem apagar a pasta TDB2.

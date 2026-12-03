@@ -1,0 +1,9 @@
+Fase 3A/3B — resultados comunicados pelo operador (Windows, 03/12/2026).
+Apache Jena Fuseki 6.3.0; Java 21.0.4; --localhost --port=3030 --tdb2 --update; dataset /ads; memória indicada 4 GiB.
+Fonte: horarios.owl | 76208456 bytes | SHA-256: 164ae3435aa5492a613017817617e05df2bb4747d4bdfe50e92e20c2cdd5a7da
+Carregamento HTTP: 200
+Triplos: 636365; aulas: 26019; ocorrencias: 26019; professores: 467; atividades: 2421; versoes: 3; violacoes_capacidade: 3341; horarios: 3.
+--verificar: mesmos totais, confirmados.
+Testes do importador: 5/5, 0.116 s, OK.
+Interface: contagem 636365, 0.193 s; consulta de professores LIMIT 10, 10 linhas em 0.134 s (tempos observados, não benchmark).
+Persistência após reinício e igualdade semântica integral: por verificar.
