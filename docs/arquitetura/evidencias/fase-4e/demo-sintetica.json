@@ -1,0 +1,144 @@
+{
+  "dados": "EXCLUSIVAMENTE SINTÉTICOS",
+  "resumo": {
+    "versao": "https://example.org/ads/iscte#demo-4e-versao",
+    "aulas": 3,
+    "regras": {
+      "R08": {
+        "Conforme": 1,
+        "Violação": 1,
+        "Indeterminado": 0,
+        "Não aplicável": 0
+      },
+      "R09": {
+        "Conforme": 2,
+        "Violação": 1,
+        "Indeterminado": 0,
+        "Não aplicável": 0
+      }
+    },
+    "R08_detalhe": {
+      "unidade_resultados": "par candidato ou aula sem par",
+      "pares": 1,
+      "pares_violacao": 1,
+      "pares_indeterminados": 0,
+      "aulas_distintas_em_violacao": 2,
+      "aulas_distintas_em_pares": 2,
+      "aulas_nao_avaliaveis": 0,
+      "aulas_sem_par_observado": 1,
+      "aulas_nao_aplicaveis": 0
+    }
+  },
+  "resultados": {
+    "R08": [
+      {
+        "regra": "R08",
+        "estado": "Violação",
+        "aulas": [
+          "https://example.org/ads/iscte#demo-4e-aula-A",
+          "https://example.org/ads/iscte#demo-4e-aula-B"
+        ],
+        "ocorrencias": [
+          "https://example.org/ads/iscte#demo-4e-ocorrencia-A",
+          "https://example.org/ads/iscte#demo-4e-ocorrencia-B"
+        ],
+        "motivo": "Docente atribuído a intervalos incompatíveis",
+        "evidencia": {
+          "unidade": "par",
+          "data": "2022-10-10",
+          "recursos": [
+            "https://example.org/ads/iscte#demo-4e-professor-P1"
+          ],
+          "sobreposicao_segundos": 1800.0,
+          "intervalos_identicos": false,
+          "atribuicoes_incompletas": []
+        }
+      },
+      {
+        "regra": "R08",
+        "estado": "Conforme",
+        "aulas": [
+          "https://example.org/ads/iscte#demo-4e-aula-C"
+        ],
+        "ocorrencias": [
+          "https://example.org/ads/iscte#demo-4e-ocorrencia-C"
+        ],
+        "motivo": "Sem conflito entre atribuições explícitas observadas",
+        "evidencia": {
+          "unidade": "aula"
+        }
+      }
+    ],
+    "R09": [
+      {
+        "regra": "R09",
+        "estado": "Conforme",
+        "aulas": [
+          "https://example.org/ads/iscte#demo-4e-aula-A"
+        ],
+        "ocorrencias": [
+          "https://example.org/ads/iscte#demo-4e-ocorrencia-A"
+        ],
+        "motivo": "Intervalo contido na janela",
+        "evidencia": {
+          "politica": "DEMONSTRACAO-SEM-VALOR-INSTITUCIONAL",
+          "data": "2022-10-10",
+          "inicio": "10:00:00",
+          "fim": "11:30:00",
+          "janelas": [
+            [
+              "08:00:00",
+              "18:00:00"
+            ]
+          ]
+        }
+      },
+      {
+        "regra": "R09",
+        "estado": "Conforme",
+        "aulas": [
+          "https://example.org/ads/iscte#demo-4e-aula-B"
+        ],
+        "ocorrencias": [
+          "https://example.org/ads/iscte#demo-4e-ocorrencia-B"
+        ],
+        "motivo": "Intervalo contido na janela",
+        "evidencia": {
+          "politica": "DEMONSTRACAO-SEM-VALOR-INSTITUCIONAL",
+          "data": "2022-10-10",
+          "inicio": "11:00:00",
+          "fim": "12:30:00",
+          "janelas": [
+            [
+              "08:00:00",
+              "18:00:00"
+            ]
+          ]
+        }
+      },
+      {
+        "regra": "R09",
+        "estado": "Violação",
+        "aulas": [
+          "https://example.org/ads/iscte#demo-4e-aula-C"
+        ],
+        "ocorrencias": [
+          "https://example.org/ads/iscte#demo-4e-ocorrencia-C"
+        ],
+        "motivo": "Intervalo fora das janelas permitidas",
+        "evidencia": {
+          "politica": "DEMONSTRACAO-SEM-VALOR-INSTITUCIONAL",
+          "data": "2022-10-10",
+          "inicio": "19:30:00",
+          "fim": "20:30:00",
+          "janelas": [
+            [
+              "08:00:00",
+              "18:00:00"
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

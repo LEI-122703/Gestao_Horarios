@@ -1,0 +1,8 @@
+Validação local Fase 4E — transcrição resumida do terminal enviado pelo utilizador.
+R05: 20131 conformes, 590 violações, 4043 indeterminados, 1255 não aplicáveis.
+R08/R09 históricas: 26019 indeterminações cada. Demonstração sintética: R08 1 par em violação, 2 aulas afetadas; R09 2 conformes, 1 violação.
+R05 reconciliada; R08 e R09 indeterminadas nas 26019 aulas históricas. Equivalência Fuseki/RDFLib confirmada.
+Ran 14 tests in 0.299s — OK
+Ran 34 tests in 2.316s — OK
+Totais de referência confirmados: 636365 triplos, 26019 aulas, 26019 ocorrências, 467 professores, 2421 atividades, 3 versões, 3341 violações de capacidade e 3 horários.
+git diff HEAD -- data/ ontology/ sem output.

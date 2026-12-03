@@ -1,0 +1,6 @@
+Fase 4A: confirmação local comunicada pelo utilizador — 4 testes aprovados em 1,264 s; resultados coincidentes com diagnostico.json.
+Fase 4B: execução independente em Linux, Python 3.13, RDFLib 7.5.0.
+Docentes: {'docentes': 467, 'atividades': 2421, 'correspondencias': {'Não encontrada': 1284, 'Confirmada': 712, 'Ambígua': 425}}
+horarios.owl: 26019 aulas reais; 636365 triplos; resultados: {'Conforme': 20369, 'Violação': 3341, 'Indeterminado': 2309}
+Relatório de teste: 100 aulas reais e seis cenários em memória.
+Reconciliação integral executada antes do último aperto lexical (rejeição explícita de literais mal tipados e de frações de segundo superiores a seis dígitos); os nove testes de unidade foram repetidos após o aperto. Os horários da fonte têm precisão de segundos. A validação final da versão entregue, incluindo o Fuseki real, fica para a execução local do utilizador.

@@ -1,0 +1,447 @@
+Registo fornecido pelo utilizador; caminho local do repositório substituído.
+
+```
+(.venv) PS <REPOSITORIO>> python scripts\publicar_avaliacoes_fuseki.py diagnosticar
+{
+  "publicados": [],
+  "em_falta": [],
+  "nao_registados": [],
+  "revisoes": 0
+}
+(.venv) PS <REPOSITORIO>> python scripts\publicar_avaliacoes_fuseki.py publicar tmp\4f\execucoes\r02-180
+{
+  "triplos": 636365,
+  "aulas": 26019,
+  "ocorrencias": 26019,
+  "professores": 467,
+  "atividades": 2421,
+  "versoes": 3,
+  "violacoes_capacidade": 3341,
+  "horarios": 3
+}
+Totais de referência confirmados.
+Grafo reservado: urn:ads:4f:publicacao:dados:93cea1001090439ea353b7dde3bc1f01
+{
+  "triplos": 636365,
+  "aulas": 26019,
+  "ocorrencias": 26019,
+  "professores": 467,
+  "atividades": 2421,
+  "versoes": 3,
+  "violacoes_capacidade": 3341,
+  "horarios": 3
+}
+Totais de referência confirmados.
+{
+  "execucao": "https://example.org/ads/iscte#4f-execucao-r02-180",
+  "grafo": "urn:ads:4f:publicacao:dados:93cea1001090439ea353b7dde3bc1f01",
+  "revisao": 1,
+  "triplos": 434993,
+  "sha256_valores_rdf": "52190e7d21d24d3467a59169e71cd27c59036ba37d6ac5aae4d15e787cc8ad5e",
+  "publicacao": "confirmada"
+}
+(.venv) PS <REPOSITORIO>> python scripts\publicar_avaliacoes_fuseki.py publicar tmp\4f\execucoes\r02-240
+{
+  "triplos": 636365,
+  "aulas": 26019,
+  "ocorrencias": 26019,
+  "professores": 467,
+  "atividades": 2421,
+  "versoes": 3,
+  "violacoes_capacidade": 3341,
+  "horarios": 3
+}
+Totais de referência confirmados.
+Grafo reservado: urn:ads:4f:publicacao:dados:220efbec8b8a443fb6e8676711fec33e
+{
+  "triplos": 636365,
+  "aulas": 26019,
+  "ocorrencias": 26019,
+  "professores": 467,
+  "atividades": 2421,
+  "versoes": 3,
+  "violacoes_capacidade": 3341,
+  "horarios": 3
+}
+Totais de referência confirmados.
+{
+  "execucao": "https://example.org/ads/iscte#4f-execucao-r02-240",
+  "grafo": "urn:ads:4f:publicacao:dados:220efbec8b8a443fb6e8676711fec33e",
+  "revisao": 2,
+  "triplos": 433087,
+  "sha256_valores_rdf": "3043c742b89f0e5585aedc8c40023eeff41d8d331b25379a4dd45ca8f972f72a",
+  "publicacao": "confirmada"
+}
+(.venv) PS <REPOSITORIO>> python scripts\publicar_avaliacoes_fuseki.py listar
+{
+  "revisoes": [
+    {
+      "anterior_sha256": null,
+      "configuracao": {
+        "equivalencias": {},
+        "limite_duracao": 180,
+        "mancha": null,
+        "regras": {
+          "R02": "obrigatoria"
+        }
+      },
+      "revisao": 1,
+      "sha256": "b356ae39401bdfdcabc331676dd3d68b65d01f48b77f31f2ef97d52b98a4ceeb"
+    },
+    {
+      "anterior_sha256": "b356ae39401bdfdcabc331676dd3d68b65d01f48b77f31f2ef97d52b98a4ceeb",
+      "configuracao": {
+        "equivalencias": {},
+        "limite_duracao": 240,
+        "mancha": null,
+        "regras": {
+          "R02": "obrigatoria"
+        }
+      },
+      "revisao": 2,
+      "sha256": "f5f84074078c558e8c0fd3e1f9511b7274d11e5cfe52205d987742c2c0637528"
+    }
+  ],
+  "execucoes": [
+    {
+      "execucao": "https://example.org/ads/iscte#4f-execucao-r02-180",
+      "grafo": "urn:ads:4f:publicacao:dados:93cea1001090439ea353b7dde3bc1f01",
+      "revisao": 1,
+      "referencia": {
+        "catalogo_sha256": null,
+        "projecao_sha256": "5a43a445fb0fb1fab572139e5b26d90848149d5cb021d1cf50376b3d8397eda5",
+        "versao": "https://example.org/ads/iscte#versaohorario-csv-iscte-2022-2023-s1-original"
+      },
+      "resumo": {
+        "R02_detalhe": {
+          "aulas_distintas_em_violacao": 1809,
+          "aulas_nao_agrupaveis": 46,
+          "blocos": 35544,
+          "blocos_indeterminados": 13,
+          "unidade_resultados": "bloco por turma ou aula não agrupável"
+        },
+        "aulas": 25849,
+        "regras": {
+          "R02": {
+            "Conforme": 34303,
+            "Indeterminado": 59,
+            "Não aplicável": 0,
+            "Violação": 1228
+          }
+        },
+        "versao": "https://example.org/ads/iscte#versaohorario-csv-iscte-2022-2023-s1-original"
+      }
+    },
+    {
+      "execucao": "https://example.org/ads/iscte#4f-execucao-r02-240",
+      "grafo": "urn:ads:4f:publicacao:dados:220efbec8b8a443fb6e8676711fec33e",
+      "revisao": 2,
+      "referencia": {
+        "catalogo_sha256": null,
+        "projecao_sha256": "5a43a445fb0fb1fab572139e5b26d90848149d5cb021d1cf50376b3d8397eda5",
+        "versao": "https://example.org/ads/iscte#versaohorario-csv-iscte-2022-2023-s1-original"
+      },
+      "resumo": {
+        "R02_detalhe": {
+          "aulas_distintas_em_violacao": 1236,
+          "aulas_nao_agrupaveis": 46,
+          "blocos": 35544,
+          "blocos_indeterminados": 13,
+          "unidade_resultados": "bloco por turma ou aula não agrupável"
+        },
+        "aulas": 25849,
+        "regras": {
+          "R02": {
+            "Conforme": 34656,
+            "Indeterminado": 59,
+            "Não aplicável": 0,
+            "Violação": 875
+          }
+        },
+        "versao": "https://example.org/ads/iscte#versaohorario-csv-iscte-2022-2023-s1-original"
+      }
+    }
+  ]
+}
+(.venv) PS <REPOSITORIO>> python scripts\publicar_avaliacoes_fuseki.py resultados "https://example.org/ads/iscte#4f-execucao-r02-180"
+{
+  "execucao": "https://example.org/ads/iscte#4f-execucao-r02-180",
+  "grafo": "urn:ads:4f:publicacao:dados:93cea1001090439ea353b7dde3bc1f01",
+  "regras": {
+    "R02": {
+      "Conforme": 34303,
+      "Violação": 1228,
+      "Indeterminado": 59,
+      "Não aplicável": 0
+    }
+  }
+}
+(.venv) PS <REPOSITORIO>> python scripts\publicar_avaliacoes_fuseki.py resultados "https://example.org/ads/iscte#4f-execucao-r02-240"
+{
+  "execucao": "https://example.org/ads/iscte#4f-execucao-r02-240",
+  "grafo": "urn:ads:4f:publicacao:dados:220efbec8b8a443fb6e8676711fec33e",
+  "regras": {
+    "R02": {
+      "Conforme": 34656,
+      "Violação": 875,
+      "Indeterminado": 59,
+      "Não aplicável": 0
+    }
+  }
+}
+(.venv) PS <REPOSITORIO>> python scripts\publicar_avaliacoes_fuseki.py violacoes "https://example.org/ads/iscte#4f-execucao-r02-180" --limite 3
+{
+  "execucao": "https://example.org/ads/iscte#4f-execucao-r02-180",
+  "violacoes": [
+    {
+      "resultado": "https://example.org/ads/iscte#4f-resultado-004c3fb4732e4947dff14d5d46f46daf9f0be53e92aedc93fc152328d7c74859",
+      "violacao": "https://example.org/ads/iscte#4f-violacao-004c3fb4732e4947dff14d5d46f46daf9f0be53e92aedc93fc152328d7c74859",
+      "motivo": "Duração consecutiva superior ao limite",
+      "evidencia": {
+        "aulas": [
+          "https://example.org/ads/iscte#aula-ad506103817c74aedad0a227-1",
+          "https://example.org/ads/iscte#aula-b7b4f1dbaafe80cbcfb60b56-1",
+          "https://example.org/ads/iscte#aula-d1516d82f044fbbe06dd7199-1"
+        ],
+        "estado": "Violação",
+        "evidencia": {
+          "contexto_curso": "https://example.org/ads/iscte#curso-mia",
+          "data": "2022-10-24",
+          "duracao_segundos": 16200.0,
+          "excesso_segundos": 5400.0,
+          "fim_microssegundos": 63000000000,
+          "inicio_microssegundos": 46800000000,
+          "limite_minutos": 180,
+          "sobreposicao": false,
+          "turma": "ARQ-D6",
+          "uc": "https://example.org/ads/iscte#unidadeexecucao-7bbd143e3dd7e81908ccda6b",
+          "unidade": "bloco"
+        },
+        "motivo": "Duração consecutiva superior ao limite",
+        "ocorrencias": [
+          "https://example.org/ads/iscte#ocorrenciaaula-fa656485aac448d88f505557853558f8edc2abe6e09880bb62fad19009379956-1",
+          "https://example.org/ads/iscte#ocorrenciaaula-85dacf98f044c1f39ac541962a7f1a2f756d5369610cc40169b4a3ce9c400559-1",
+          "https://example.org/ads/iscte#ocorrenciaaula-6dfa39bf1686ae856864465c100aa8967132b10493f726585cb12b8383037a4a-1"
+        ],
+        "regra": "R02"
+      }
+    },
+    {
+      "resultado": "https://example.org/ads/iscte#4f-resultado-004dabfb4854c2c5befafeb4020021736ebaa9a75d89693b6eefff1a1742f43d",
+      "violacao": "https://example.org/ads/iscte#4f-violacao-004dabfb4854c2c5befafeb4020021736ebaa9a75d89693b6eefff1a1742f43d",
+      "motivo": "Duração consecutiva superior ao limite",
+      "evidencia": {
+        "aulas": [
+          "https://example.org/ads/iscte#aula-4676c0f4ebe6c461e091a28c-1",
+          "https://example.org/ads/iscte#aula-ae3a6925b76c9b2010c1ccd8-1",
+          "https://example.org/ads/iscte#aula-d7f4d428cae338576e273db2-1"
+        ],
+        "estado": "Violação",
+        "evidencia": {
+          "contexto_curso": "https://example.org/ads/iscte#curso-mia",
+          "data": "2022-11-15",
+          "duracao_segundos": 16200.0,
+          "excesso_segundos": 5400.0,
+          "fim_microssegundos": 45000000000,
+          "inicio_microssegundos": 28800000000,
+          "limite_minutos": 180,
+          "sobreposicao": false,
+          "turma": "ARQ-B2",
+          "uc": "https://example.org/ads/iscte#unidadeexecucao-fa9bb0054935570246e1158d",
+          "unidade": "bloco"
+        },
+        "motivo": "Duração consecutiva superior ao limite",
+        "ocorrencias": [
+          "https://example.org/ads/iscte#ocorrenciaaula-06ea53cda4d8d2c8c6421e360c929fc3927e595e4975eea80d97744bee48a9c4-1",
+          "https://example.org/ads/iscte#ocorrenciaaula-24a2e835210bc80d997a37cdd319c27072ae87535e364f06f1b8b5e43ad0722f-1",
+          "https://example.org/ads/iscte#ocorrenciaaula-12ac9b81167883ae58e56ab8b9b0a43229a27dba3ff9c0733acb5c02d637c753-1"
+        ],
+        "regra": "R02"
+      }
+    },
+    {
+      "resultado": "https://example.org/ads/iscte#4f-resultado-005def4c1775b9b462db1c85ac5e7c8aa7d996cc3552345a9325297b9736bd33",
+      "violacao": "https://example.org/ads/iscte#4f-violacao-005def4c1775b9b462db1c85ac5e7c8aa7d996cc3552345a9325297b9736bd33",
+      "motivo": "Duração consecutiva superior ao limite",
+      "evidencia": {
+        "aulas": [
+          "https://example.org/ads/iscte#aula-3afcd2f6787bb1543a646efe-1",
+          "https://example.org/ads/iscte#aula-f59eee482315801d14374df7-1"
+        ],
+        "estado": "Violação",
+        "evidencia": {
+          "contexto_curso": "https://example.org/ads/iscte#curso-meec",
+          "data": "2022-09-30",
+          "duracao_segundos": 14400.0,
+          "excesso_segundos": 3600.0,
+          "fim_microssegundos": 79200000000,
+          "inicio_microssegundos": 64800000000,
+          "limite_minutos": 180,
+          "sobreposicao": false,
+          "turma": "MEECA1",
+          "uc": "https://example.org/ads/iscte#unidadeexecucao-8d889eb2bf4344d153277056",
+          "unidade": "bloco"
+        },
+        "motivo": "Duração consecutiva superior ao limite",
+        "ocorrencias": [
+          "https://example.org/ads/iscte#ocorrenciaaula-6cc91082d717166b192963989d29d669eb2d7b4fea1490b7246f08467d40329b-1",
+          "https://example.org/ads/iscte#ocorrenciaaula-c8e348be39ebed4194cfbfe0cad8112d98cf0f689a30588fcd5c6c6ad29faf8c-1"
+        ],
+        "regra": "R02"
+      }
+    }
+  ]
+}
+(.venv) PS <REPOSITORIO>> python scripts\publicar_avaliacoes_fuseki.py verificar tmp\4f\execucoes\r02-180
+{
+  "triplos": 636365,
+  "aulas": 26019,
+  "ocorrencias": 26019,
+  "professores": 467,
+  "atividades": 2421,
+  "versoes": 3,
+  "violacoes_capacidade": 3341,
+  "horarios": 3
+}
+Totais de referência confirmados.
+{
+  "execucao": "https://example.org/ads/iscte#4f-execucao-r02-180",
+  "grafo": "urn:ads:4f:publicacao:dados:93cea1001090439ea353b7dde3bc1f01",
+  "revisao": 1,
+  "triplos": 434993,
+  "sha256_valores_rdf": "52190e7d21d24d3467a59169e71cd27c59036ba37d6ac5aae4d15e787cc8ad5e",
+  "verificacao": "equivalente"
+}
+(.venv) PS <REPOSITORIO>> python scripts\publicar_avaliacoes_fuseki.py verificar tmp\4f\execucoes\r02-240
+{
+  "triplos": 636365,
+  "aulas": 26019,
+  "ocorrencias": 26019,
+  "professores": 467,
+  "atividades": 2421,
+  "versoes": 3,
+  "violacoes_capacidade": 3341,
+  "horarios": 3
+}
+Totais de referência confirmados.
+{
+  "execucao": "https://example.org/ads/iscte#4f-execucao-r02-240",
+  "grafo": "urn:ads:4f:publicacao:dados:220efbec8b8a443fb6e8676711fec33e",
+  "revisao": 2,
+  "triplos": 433087,
+  "sha256_valores_rdf": "3043c742b89f0e5585aedc8c40023eeff41d8d331b25379a4dd45ca8f972f72a",
+  "verificacao": "equivalente"
+}
+(.venv) PS <REPOSITORIO>> python scripts\publicar_avaliacoes_fuseki.py diagnosticar
+{
+  "publicados": [
+    "urn:ads:4f:publicacao:dados:220efbec8b8a443fb6e8676711fec33e",
+    "urn:ads:4f:publicacao:dados:93cea1001090439ea353b7dde3bc1f01"
+  ],
+  "em_falta": [],
+  "nao_registados": [],
+  "revisoes": 2
+}
+(.venv) PS <REPOSITORIO>> python -m unittest discover -s tests -p test_publicar_avaliacoes_fuseki.py -v
+test_atomic_conflicting_revision (test_publicar_avaliacoes_fuseki.PublicationTests.test_atomic_conflicting_revision) ... <REPOSITORIO>\.venv\Lib\site-packages\rdflib\graph.py:1721: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  query_graph = self.default_context.identifier
+<REPOSITORIO>\.venv\Lib\site-packages\rdflib\plugins\sparql\evaluate.py:233: DeprecationWarning: Dataset.contexts is deprecated, use Dataset.graphs instead.
+  for graph in ctx.dataset.contexts():
+<REPOSITORIO>\.venv\Lib\site-packages\rdflib\plugins\sparql\evaluate.py:235: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  if graph == ctx.dataset.default_context:
+<REPOSITORIO>\.venv\Lib\site-packages\rdflib\graph.py:2344: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  context = self.default_context
+Grafo reservado: urn:ads:4f:publicacao:dados:e8f8e115ff724924a0c64c9383332a17
+<REPOSITORIO>\.venv\Lib\site-packages\rdflib\graph.py:1781: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  query_graph = self.default_context.identifier
+<REPOSITORIO>\.venv\Lib\site-packages\rdflib\plugins\sparql\update.py:186: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  dg = ctx.graph if type(ctx.graph) is Graph else ctx.dataset.default_context
+ok
+test_conditional_register_no_overwrite (test_publicar_avaliacoes_fuseki.PublicationTests.test_conditional_register_no_overwrite) ... Grafo reservado: urn:ads:4f:publicacao:dados:f6e1ad43b4814e4fb8cfb104d7f62126
+ok
+test_duplicate_and_branch (test_publicar_avaliacoes_fuseki.PublicationTests.test_duplicate_and_branch) ... Grafo reservado: urn:ads:4f:publicacao:dados:a2b83eeaeb6d46ac8e088aa8ac48066c
+ok
+test_evolution_and_history (test_publicar_avaliacoes_fuseki.PublicationTests.test_evolution_and_history) ... Grafo reservado: urn:ads:4f:publicacao:dados:140f73a4a52941fc9470d751240bb319
+Grafo reservado: urn:ads:4f:publicacao:dados:845d4c52821b4f839090d3c9539c2f2f
+ok
+test_failure_leaves_graph_without_registration (test_publicar_avaliacoes_fuseki.PublicationTests.test_failure_leaves_graph_without_registration) ... Grafo reservado: urn:ads:4f:publicacao:dados:8cad9e7d6e9d4956816e945f54d9cb2d
+ok
+test_fingerprint_types_order_and_lexical (test_publicar_avaliacoes_fuseki.PublicationTests.test_fingerprint_types_order_and_lexical) ... ok
+test_http_graph_store_protocol (test_publicar_avaliacoes_fuseki.PublicationTests.test_http_graph_store_protocol) ... ok
+test_invalid_package (test_publicar_avaliacoes_fuseki.PublicationTests.test_invalid_package) ... ok
+test_modified_snapshot_refuses (test_publicar_avaliacoes_fuseki.PublicationTests.test_modified_snapshot_refuses) ... ok
+test_old_revision_after_new (test_publicar_avaliacoes_fuseki.PublicationTests.test_old_revision_after_new) ... Grafo reservado: urn:ads:4f:publicacao:dados:b7fa2a38c10a40309b4427b4aa9fd84f
+Grafo reservado: urn:ads:4f:publicacao:dados:daf508ae35634fb0891043e9b564b07e
+ok
+test_orphan_blocks_new_publication (test_publicar_avaliacoes_fuseki.PublicationTests.test_orphan_blocks_new_publication) ... ok
+test_query_violation_evidence (test_publicar_avaliacoes_fuseki.PublicationTests.test_query_violation_evidence) ... Grafo reservado: urn:ads:4f:publicacao:dados:6478ac21355c4deda21cd1dd05450094
+ok
+test_remote_tamper_detected (test_publicar_avaliacoes_fuseki.PublicationTests.test_remote_tamper_detected) ... Grafo reservado: urn:ads:4f:publicacao:dados:d224e5a165cc4ade88314b7cc35c59cd
+ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 7.234s
+
+OK
+(.venv) PS <REPOSITORIO>> python -m unittest discover -s tests -p test_avaliacoes_versionadas.py -v
+test_all_rules_export (test_avaliacoes_versionadas.VersionedTests.test_all_rules_export) ... ok
+test_capacity_violation_typed (test_avaliacoes_versionadas.VersionedTests.test_capacity_violation_typed) ... ok
+test_duplicate_json_key (test_avaliacoes_versionadas.VersionedTests.test_duplicate_json_key) ... ok
+test_evolution_and_rdf_links (test_avaliacoes_versionadas.VersionedTests.test_evolution_and_rdf_links) ... ok
+test_export_verify_and_no_overwrite (test_avaliacoes_versionadas.VersionedTests.test_export_verify_and_no_overwrite) ... ok
+test_gap_and_invalid_config (test_avaliacoes_versionadas.VersionedTests.test_gap_and_invalid_config) ... ok
+test_remote_and_scope (test_avaliacoes_versionadas.VersionedTests.test_remote_and_scope) ... ok
+test_replay_preserves_noncanonical_lexical_form (test_avaliacoes_versionadas.VersionedTests.test_replay_preserves_noncanonical_lexical_form) ... ok
+test_replay_rejects_modified_summary (test_avaliacoes_versionadas.VersionedTests.test_replay_rejects_modified_summary) ... ok
+test_revision_history (test_avaliacoes_versionadas.VersionedTests.test_revision_history) ... ok
+test_revision_tampering (test_avaliacoes_versionadas.VersionedTests.test_revision_tampering) ... ok
+test_rules_and_catalog_guards (test_avaliacoes_versionadas.VersionedTests.test_rules_and_catalog_guards) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.448s
+
+OK
+(.venv) PS <REPOSITORIO>> python scripts\importar_fuseki.py --verificar
+{
+  "triplos": 636365,
+  "aulas": 26019,
+  "ocorrencias": 26019,
+  "professores": 467,
+  "atividades": 2421,
+  "versoes": 3,
+  "violacoes_capacidade": 3341,
+  "horarios": 3
+}
+Totais de referência confirmados.
+(.venv) PS <REPOSITORIO>> git diff HEAD -- data/ ontology/
+(.venv) PS <REPOSITORIO>> git status --short
+ M docs/arquitetura/evidencias/README.md
+?? docs/arquitetura/avaliacoes_versionadas.md
+?? docs/arquitetura/especificacao_motor_regras.md
+?? docs/arquitetura/evidencias/fase-4a/
+?? docs/arquitetura/evidencias/fase-4b/
+?? docs/arquitetura/evidencias/fase-4c/
+?? docs/arquitetura/evidencias/fase-4d/
+?? docs/arquitetura/evidencias/fase-4e/
+?? docs/arquitetura/evidencias/fase-4f1/
+?? docs/arquitetura/evidencias/fase-4f2/
+?? docs/arquitetura/motor_regras.md
+?? knowledge/configuracoes/
+?? scripts/auditar_motor_regras.py
+?? scripts/avaliacoes_versionadas.py
+?? scripts/demonstrar_regras_4e.py
+?? scripts/motor_regras.py
+?? scripts/publicar_avaliacoes_fuseki.py
+?? scripts/verificar_adequacao_docentes_mancha.py
+?? scripts/verificar_conflitos.py
+?? scripts/verificar_duracao.py
+?? scripts/verificar_motor_regras.py
+?? tests/test_adequacao_docentes_mancha.py
+?? tests/test_auditar_motor_regras.py
+?? tests/test_avaliacoes_versionadas.py
+?? tests/test_conflitos_regras.py
+?? tests/test_duracao_regras.py
+?? tests/test_motor_regras.py
+?? tests/test_publicar_avaliacoes_fuseki.py
+(.venv) PS <REPOSITORIO>> 
+```

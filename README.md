@@ -460,7 +460,7 @@ existentes não são eliminados. Se o ambiente já existir, pode ser reutilizado
 
 ## Próximas fases
 
-O requisito 2 precisa das restantes regras e operações autorizadas de atualização.
+O requisito 2 tem o motor de nove regras e as avaliações versionadas e persistentes validados; faltam os serviços de consulta/atualização autorizada e a interface.
 O requisito 5 precisa de métricas, preferências, pesos e comparação efetiva de
 versões. O requisito 7 precisa de estados/transições, autorizações, análise de
 impacto e aplicação de pedidos com novas versões e histórico. A criação de
@@ -509,4 +509,35 @@ não apresentam alterações no Git. Consultar o [registo local](docs/arquitetur
 A ordenação direta de `xsd:time` funcionou no Fuseki, mas não nos testes RDFLib;
 preferir Python ou comparação portável de `xsd:dateTime` para intervalos locais.
 Não estão validados backup/restauro perante perda de disco, concorrência nem
-autorização de negócio. O próximo passo é a Fase 4 (motor de regras).
+autorização de negócio. O ensaio 3D exige ausência de grafos nomeados; não o repetir no dataset que já contém avaliações publicadas.
+
+## Motor de regras e avaliações persistentes (Fase 4)
+
+Fase 4 concluída e validada localmente em 03-12-2026: 243 testes
+(309,173 s), quatro validadores com zero diagnósticos e 27 combinações
+regra/âmbito equivalentes em RDFLib e Fuseki, sobre 26 019 aulas.
+O motor suporta nove regras e os quatro estados de avaliação; a R08 e a R09
+ficam indeterminadas nos dados históricos, mas foram demonstradas com dados
+sintéticos. Não se inferem atribuições docentes nem mancha institucional.
+
+```powershell
+$v = "https://example.org/ads/iscte#versaohorario-csv-iscte-2022-2023-s1-original"
+python scripts\motor_regras.py --fuseki --versao $v --catalogo data\sample\salas.csv
+python scripts\publicar_avaliacoes_fuseki.py listar
+python scripts\publicar_avaliacoes_fuseki.py diagnosticar
+```
+
+As revisões da R02 (180 e 240 minutos) conservam 1 228 e 875 violações
+no primeiro semestre. Os dois grafos de avaliação contêm 434 993 e
+433 087 triplos, além do registo de publicação separado; as contagens
+do grafo padrão permanecem em 636 365 triplos. Preservar os pacotes
+locais `tmp/4f/` e o TDB2, fora do Git. Não repetir a carga ou publicação
+das mesmas execuções. Em instalação nova, seguir as instruções de criação
+e publicação, não presumir a existência do histórico.
+
+Referências: [motor](docs/arquitetura/motor_regras.md),
+[avaliações versionadas](docs/arquitetura/avaliacoes_versionadas.md),
+[registo final](docs/arquitetura/evidencias/fase-4g/execucao-local.txt).
+Próxima fase: serviços de consulta, atualização autorizada e perfis.
+A comparação de qualidade entre variantes, a gestão de pedidos, a interface,
+a concorrência de negócio e a recuperação de perda de disco ainda não estão concluídas.

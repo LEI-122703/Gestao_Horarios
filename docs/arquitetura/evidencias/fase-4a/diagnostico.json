@@ -1,0 +1,191 @@
+{
+  "registos": 26019,
+  "semestre": {
+    "1": 25849,
+    "None": 137,
+    "2": 33
+  },
+  "registos_distintos": 26016,
+  "grupos_duplicados_integrais": 2,
+  "duplicados_adicionais": 3,
+  "registos_com_varios_cursos": 11085,
+  "registos_com_varias_turmas": 8055,
+  "turmas_atomicas": 529,
+  "turmas_atomicas_em_varios_contextos": 289,
+  "registos_sem_data": 16,
+  "registos_sem_turma": 46,
+  "registos_sem_sala": 2254,
+  "registos_distintos_com_intervalo_e_data_validos": 26003,
+  "duracao_exploratoria_por_contexto_uc_turma_dia": {
+    "blocos": 35686,
+    "blocos_multiaula": 8743,
+    "blocos_180_min": 8671,
+    "blocos_acima_180_min": 1279,
+    "acima_180_multiaula": 1098,
+    "acima_180_sem_sobreposicao": 1279,
+    "acima_180_uma_aula": 181,
+    "registos_distintos_acima_180_min": 1869,
+    "blocos_acima_180_por_semestre": {
+      "1": 1228,
+      "2": 14,
+      "None": 37
+    }
+  },
+  "conflitos_exploratorios": {
+    "sala": {
+      "pares": 0,
+      "pares_por_semestre": {},
+      "registos_distintos_afetados": 0,
+      "tipos": {}
+    },
+    "turno": {
+      "pares": 0,
+      "pares_por_semestre": {},
+      "registos_distintos_afetados": 0,
+      "tipos": {}
+    },
+    "turma_contextual": {
+      "pares": 579,
+      "pares_por_semestre": {
+        "1": 579
+      },
+      "registos_distintos_afetados": 764,
+      "tipos": {
+        "outros_pares_sobrepostos": 579
+      }
+    },
+    "turma_global": {
+      "pares": 931,
+      "pares_por_semestre": {
+        "1": 931
+      },
+      "registos_distintos_afetados": 1152,
+      "tipos": {
+        "outros_pares_sobrepostos": 579,
+        "contextos_diferentes_com_intersecao": 350,
+        "contextos_diferentes_sem_intersecao": 2
+      }
+    }
+  },
+  "adequacao_exploratoria_catalogo": {
+    "marca_X": 20131,
+    "dispensa_explicita_com_sala": 30,
+    "requisito_sem_coluna_exata": 2953,
+    "dispensa_explicita_sem_sala": 1225,
+    "sem_sala": 1013,
+    "sem_marca_X": 596,
+    "sala_fora_catalogo": 55,
+    "requisito_desconhecido": 16
+  },
+  "sem_marca_X_mas_reportada_no_horario": {
+    "videoconferencia": 6
+  },
+  "requisitos_por_categoria": {
+    "(vazio)": {
+      "requisito_desconhecido": 16
+    },
+    "Anfiteatro aulas": {
+      "sem_sala": 10,
+      "marca_X": 324,
+      "sem_marca_X": 147
+    },
+    "Arq 1": {
+      "marca_X": 192,
+      "sem_sala": 4,
+      "sem_marca_X": 2
+    },
+    "Arq 2": {
+      "marca_X": 184,
+      "sem_sala": 6
+    },
+    "Arq 3": {
+      "marca_X": 227,
+      "sem_marca_X": 11
+    },
+    "Arq 4": {
+      "marca_X": 194,
+      "sem_sala": 6
+    },
+    "Arq 5": {
+      "marca_X": 143,
+      "sem_marca_X": 9,
+      "sem_sala": 2
+    },
+    "Arq 6": {
+      "marca_X": 121,
+      "sem_sala": 1
+    },
+    "BYOD (Bring Your Own Device)": {
+      "sem_marca_X": 96,
+      "marca_X": 779,
+      "sala_fora_catalogo": 52,
+      "sem_sala": 24
+    },
+    "Lab ISTA": {
+      "requisito_sem_coluna_exata": 262,
+      "sem_sala": 23
+    },
+    "Laboratório de Arquitectura de Computadores I": {
+      "marca_X": 68,
+      "sem_sala": 2
+    },
+    "Laboratório de Arquitectura de Computadores II": {
+      "marca_X": 68,
+      "sem_sala": 1
+    },
+    "Laboratório de Electrónica": {
+      "sem_marca_X": 10,
+      "marca_X": 44
+    },
+    "Laboratório de Informática": {
+      "sem_sala": 76,
+      "marca_X": 2211,
+      "sem_marca_X": 66,
+      "sala_fora_catalogo": 1
+    },
+    "Laboratório de Jornalismo": {
+      "sem_marca_X": 2,
+      "sem_sala": 1
+    },
+    "Laboratório de Redes de Computadores I": {
+      "sem_marca_X": 13,
+      "sem_sala": 5,
+      "marca_X": 7
+    },
+    "Laboratório de Redes de Computadores II": {
+      "sem_marca_X": 15,
+      "sem_sala": 4
+    },
+    "Laboratório de Telecomunicações": {
+      "marca_X": 4
+    },
+    "Não necessita de sala": {
+      "dispensa_explicita_com_sala": 30,
+      "dispensa_explicita_sem_sala": 1225
+    },
+    "Sala Aulas Mestrado": {
+      "marca_X": 4483,
+      "sem_sala": 291,
+      "sem_marca_X": 167,
+      "sala_fora_catalogo": 2
+    },
+    "Sala Aulas Mestrado Plus": {
+      "marca_X": 151,
+      "sem_sala": 2,
+      "sem_marca_X": 1
+    },
+    "Sala de Aulas normal": {
+      "marca_X": 10885,
+      "sem_sala": 405,
+      "sem_marca_X": 50
+    },
+    "Sala/anfiteatro aulas": {
+      "requisito_sem_coluna_exata": 2691,
+      "sem_sala": 150
+    },
+    "videoconferencia": {
+      "sem_marca_X": 7,
+      "marca_X": 46
+    }
+  }
+}

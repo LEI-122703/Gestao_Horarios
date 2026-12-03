@@ -1,0 +1,14 @@
+test_capacity_invalid_or_multiple (test_motor_regras.RuleEngineTests.test_capacity_invalid_or_multiple) ... ok
+test_capacity_limit_and_excess (test_motor_regras.RuleEngineTests.test_capacity_limit_and_excess) ... ok
+test_capacity_unknown_not_replaced (test_motor_regras.RuleEngineTests.test_capacity_unknown_not_replaced) ... ok
+test_inverse_and_remote_projection (test_motor_regras.RuleEngineTests.test_inverse_and_remote_projection) ... ok
+test_isolation_and_no_writes (test_motor_regras.RuleEngineTests.test_isolation_and_no_writes) ... ok
+test_rule_selection (test_motor_regras.RuleEngineTests.test_rule_selection) ... ok
+test_scope_and_identity_rejected (test_motor_regras.RuleEngineTests.test_scope_and_identity_rejected) ... ok
+test_temporal_limits (test_motor_regras.RuleEngineTests.test_temporal_limits) ... ok
+test_temporal_unknown_and_ambiguous (test_motor_regras.RuleEngineTests.test_temporal_unknown_and_ambiguous) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.254s
+
+OK

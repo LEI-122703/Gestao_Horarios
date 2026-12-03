@@ -1,0 +1,31 @@
+Python 3.13.5
+RDFLib 7.5.0
+test_context_date_and_version (test_duracao_regras.DurationTests.test_context_date_and_version) ... ok
+test_exact_limit_and_seconds (test_duracao_regras.DurationTests.test_exact_limit_and_seconds) ... ok
+test_gap (test_duracao_regras.DurationTests.test_gap) ... ok
+test_invalid_limit (test_duracao_regras.DurationTests.test_invalid_limit) ... ok
+test_limit_and_revision (test_duracao_regras.DurationTests.test_limit_and_revision) ... ok
+test_missing_and_invalid (test_duracao_regras.DurationTests.test_missing_and_invalid) ... ok
+test_multiturma_and_no_double_count (test_duracao_regras.DurationTests.test_multiturma_and_no_double_count) ... ok
+test_overlap_and_duplicates_preserved (test_duracao_regras.DurationTests.test_overlap_and_duplicates_preserved) ... ok
+test_projection_and_no_writes (test_duracao_regras.DurationTests.test_projection_and_no_writes) ... ok
+test_single_long_class (test_duracao_regras.DurationTests.test_single_long_class) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.253s
+
+OK
+test_capacity_invalid_or_multiple (test_motor_regras.RuleEngineTests.test_capacity_invalid_or_multiple) ... ok
+test_capacity_limit_and_excess (test_motor_regras.RuleEngineTests.test_capacity_limit_and_excess) ... ok
+test_capacity_unknown_not_replaced (test_motor_regras.RuleEngineTests.test_capacity_unknown_not_replaced) ... ok
+test_inverse_and_remote_projection (test_motor_regras.RuleEngineTests.test_inverse_and_remote_projection) ... ok
+test_isolation_and_no_writes (test_motor_regras.RuleEngineTests.test_isolation_and_no_writes) ... ok
+test_rule_selection (test_motor_regras.RuleEngineTests.test_rule_selection) ... ok
+test_scope_and_identity_rejected (test_motor_regras.RuleEngineTests.test_scope_and_identity_rejected) ... ok
+test_temporal_limits (test_motor_regras.RuleEngineTests.test_temporal_limits) ... ok
+test_temporal_unknown_and_ambiguous (test_motor_regras.RuleEngineTests.test_temporal_unknown_and_ambiguous) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.251s
+
+OK

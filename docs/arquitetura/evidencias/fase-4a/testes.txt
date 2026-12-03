@@ -1,0 +1,9 @@
+test_contiguous_blocks_and_gaps (test_auditar_motor_regras.RuleAuditTests.test_contiguous_blocks_and_gaps) ... ok
+test_half_open_and_nested (test_auditar_motor_regras.RuleAuditTests.test_half_open_and_nested) ... ok
+test_historical_reconciliation (test_auditar_motor_regras.RuleAuditTests.test_historical_reconciliation) ... ok
+test_tokens (test_auditar_motor_regras.RuleAuditTests.test_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.572s
+
+OK

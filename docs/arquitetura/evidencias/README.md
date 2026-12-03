@@ -32,3 +32,22 @@ disponíveis na sua localização original.
 - Fase 3C — [testes do cliente](fase-3c/testes-cliente.txt); [execução HTTP real e testes locais](fase-3c/execucao-local.txt).
 
 - Fase 3D — [testes unitários do ensaio](fase-3d/testes-unitarios.txt); [persistência real, equivalência e regressão integral](fase-3d/execucao-local.txt): 170 testes aprovados.
+
+- Fase 4A — [diagnóstico](fase-4a/diagnostico.json), [testes](fase-4a/testes.txt).
+- Fase 4B — [testes](fase-4b/testes.txt), [reconciliação](fase-4b/reconciliacao.txt), [ambiente e limites](fase-4b/ambiente.txt), [execução local](fase-4b/execucao-local.txt).
+
+- Fase 4C — [testes unitários e regressão](fase-4c/testes.txt), [reconciliação R02 em RDFLib](fase-4c/reconciliacao.txt).
+- Fase 4C — [resumo da validação local](fase-4c/execucao-local.txt): R02 equivalente nos dois motores e 19 testes aprovados.
+- Fase 4D — [testes unitários e regressão](fase-4d/testes.txt), [reconciliação em RDFLib](fase-4d/reconciliacao.txt).
+- Fase 4D — [validação local](fase-4d/execucao-local.txt): equivalência dos dois motores e 34 testes aprovados.
+- Fase 4E — [testes](fase-4e/testes.txt), [reconciliação em RDFLib](fase-4e/reconciliacao.txt) e [demonstração exclusivamente sintética](fase-4e/demo-sintetica.json).
+
+- Fase 4E — [validação local](fase-4e/execucao-local.txt): 14 novos testes, 34 de regressão e equivalência Fuseki/RDFLib.
+- Fase 4F.1 — [testes](fase-4f1/testes.txt), [regressão](fase-4f1/regressao.txt) e [execuções em RDFLib](fase-4f1/reconciliacao.txt).
+- Fase 4F.1 — [validação local](fase-4f1/execucao-local.txt): duas revisões, zero diagnósticos, reexecução integral da revisão 1 e 12 testes aprovados.
+- Fase 4F.2 — [testes](fase-4f2/testes.txt), [regressão](fase-4f2/regressao.txt) e [impressões digitais das exportações locais](fase-4f2/impressoes.txt).
+
+- Fase 4F.2 — [validação local](fase-4f2/execucao-local.txt): duas publicações, duas revisões, equivalência integral do conteúdo RDF publicado, zero grafos em falta ou não registados; 13 testes novos e 12 de regressão aprovados.
+
+- Fase 4G — [auditoria conjunta em RDFLib](fase-4g/auditoria-rdflib.txt): 27 combinações regra/âmbito; validação Fuseki e regressão integral concluídas.
+- Fase 4G — [execução local final](fase-4g/execucao-local.txt): 27 combinações equivalentes, quatro validadores sem diagnósticos, 243 testes aprovados (309,173 s) e registo persistente consistente.

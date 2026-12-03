@@ -1,0 +1,8 @@
+Resumo transcrito da execução local comunicada pelo utilizador (Windows, Fuseki 6.3.0).
+R02 com limite 180: s1 1228 violações, 1809 aulas distintas; s2 14, 17; indeterminado 37, 43.
+R02 com limite 240: s1 875 violações, 1236 aulas distintas; restantes âmbitos zero violações.
+verificar_duracao.py --fuseki: 1279 blocos em violação; 1869 aulas distintas afetadas; referência 4A confirmada. Equivalência Fuseki/RDFLib confirmada.
+test_duracao_regras.py: Ran 10 tests in 0.244s; OK.
+test_motor_regras.py: Ran 9 tests in 0.262s; OK.
+importar_fuseki.py --verificar: Totais de referência confirmados (636365 triplos, 26019 aulas e ocorrências, 467 professores, 2421 atividades, 3 versões, 3341 violações de capacidade e 3 horários).
+git diff HEAD -- data/ ontology/: sem output.
