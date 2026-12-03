@@ -552,11 +552,17 @@ def write_quality_report(horarios, salas, results, destination):
     return stats
 
 
-def generate_ontology(horarios, salas, amostra=100):
+def generate_ontology(horarios, salas, amostra=100, docentes=None):
     if amostra < 0:
         raise ValueError("O tamanho da amostra não pode ser negativo.")
 
     graph, count, results = build_ontology(horarios, salas)
+    if docentes is not None:
+        if __package__:
+            from .importar_docentes import import_teachers
+        else:
+            from importar_docentes import import_teachers
+        print(f"Docentes: {import_teachers(graph, docentes, horarios)}")
     populated_path = ROOT / "ontology/horarios.owl"
     populated_path.parent.mkdir(parents=True, exist_ok=True)
     graph.serialize(destination=populated_path, format="xml")
@@ -581,6 +587,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--horarios", type=Path, default=ROOT / "data/sample/horarios.csv")
     parser.add_argument("--salas", type=Path, default=ROOT / "data/sample/salas.csv")
+    parser.add_argument("--docentes", type=Path, default=None,
+                        help="Acrescenta atividades docentes do CSV indicado, sem inferir lecionação")
     parser.add_argument(
         "--amostra", type=int, default=100,
         help="Primeiras N aulas do CSV para o relatório de teste (predefinição: 100)",
@@ -598,7 +606,7 @@ def main():
         print("Três exemplos avaliados só em memória; modelo.owl não foi alterado.")
         print("Regra/consulta declaradas; inferência SWRL/SQWRL não executada.")
     else:
-        generate_ontology(args.horarios, args.salas, args.amostra)
+        generate_ontology(args.horarios, args.salas, args.amostra, docentes=args.docentes)
 
 
 if __name__ == "__main__":

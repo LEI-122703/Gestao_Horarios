@@ -1,0 +1,20 @@
+Validação local Python 3.13 / RDFLib 7.5.0.
+Modelo: 1739 -> 1860 triplos, zero removidos (comparação RDF canónica).
+Docentes: {'docentes': 467, 'atividades': 2421, 'correspondencias': {'Não encontrada': 1284, 'Confirmada': 712, 'Ambígua': 425}}
+horarios.owl: 26019 aulas reais; 636365 triplos; resultados: {'Conforme': 20369, 'Violação': 3341, 'Indeterminado': 2309}
+Relatório de teste: 100 aulas reais e seis cenários em memória.
+
+test_all_evidence_and_targets (test_importar_docentes.TeacherImportTests.test_all_evidence_and_targets) ... ok
+test_counts_and_unchanged_base (test_importar_docentes.TeacherImportTests.test_counts_and_unchanged_base) ... ok
+test_homonyms_not_merged (test_importar_docentes.TeacherImportTests.test_homonyms_not_merged) ... ok
+test_missing_target_rejected_without_writes (test_importar_docentes.TeacherImportTests.test_missing_target_rejected_without_writes) ... ok
+test_no_invented_assignments (test_importar_docentes.TeacherImportTests.test_no_invented_assignments) ... ok
+test_repeat_and_lf_crlf (test_importar_docentes.TeacherImportTests.test_repeat_and_lf_crlf) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 7.088s
+
+OK
+
+Testes da preparação OWL: 7/7 aprovados.
+HermiT: validação manual pendente.

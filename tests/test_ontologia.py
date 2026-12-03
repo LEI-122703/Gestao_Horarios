@@ -830,8 +830,14 @@ class ExportacoesTests(unittest.TestCase):
         self.assertFalse(list(self.completo.objects(ADS["sala-0s08"], ADS.localizadaEm)))
         self.assertEqual(summary["resultados"], {"Conforme": 20369, "Violação": 3341, "Indeterminado": 2309})
         self.assertEqual(summary["violacoes"], 3341)
-        for cls in (ADS.Professor, ADS.ResponsavelHorario, ADS.PedidoAlteracao, ADS.AvaliacaoQualidade):
+        for cls in (ADS.ResponsavelHorario, ADS.PedidoAlteracao, ADS.AvaliacaoQualidade):
             self.assertFalse(list(self.completo.subjects(RDF.type, cls)))
+        professores = set(self.completo.subjects(RDF.type, ADS.Professor))
+        if professores:
+            from scripts.importar_docentes import professor_iri
+            from scripts.analisar_docentes import FIELDS, read_csv
+            fontes = read_csv(ROOT / "data/scraped/docentes_uc_parcial.csv", FIELDS)
+            self.assertEqual(professores, {professor_iri(r["docente_id"].strip()) for r in fontes})
         # Compara a exportação com uma nova importação de todas as linhas,
         # incluindo duplicados e as ligações/propriedades de cada aula.
         imported = load_model()

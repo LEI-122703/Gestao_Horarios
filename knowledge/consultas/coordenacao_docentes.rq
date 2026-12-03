@@ -1,0 +1,10 @@
+PREFIX ads: <https://example.org/ads/iscte#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Indicação da fonte, não atribuição oficial a um turno.
+SELECT ?atividade ?docente ?nome ?uc ?nomeUC ?ano ?semestre ?coordenacao WHERE {
+ ?atividade a ads:AtividadeDocente ; ads:docenteDaAtividade ?docente ; ads:estadoCorrespondenciaAtividade "Confirmada"^^xsd:string ; ads:ucReconciliadaAtividade ?uc ; ads:anoLetivoAtividade ?ano ; ads:semestreAtividade ?semestre ; ads:indicacaoCoordenacaoAtividade ?coordenacao .
+ FILTER(LCASE(STR(?coordenacao)) = "sim")
+ ?docente ads:nomePessoa ?nome . ?uc rdfs:label ?nomeUC .
+} ORDER BY ?ano ?semestre ?nomeUC ?docente ?atividade

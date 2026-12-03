@@ -22,3 +22,8 @@ As capturas de execução são as das sessões originais. Foi omitida a
 barra de título, onde o Protégé mostra o caminho local do ficheiro.
 Os [logs históricos do projeto](../../gestao/evidencias/) mantêm-se
 disponíveis na sua localização original.
+
+- Fase 2B — [execução Python](fase-2b/execucao.txt), [extrato HermiT](fase-2b/hermit.txt) e [captura](fase-2b/hermit.webp).
+- Fase 2C — [execução das consultas e testes](fase-2c/execucao.txt).
+
+- Fase 2D — [regressão integral e validação local](fase-2d/execucao-local.txt): 154 testes e quatro validadores.

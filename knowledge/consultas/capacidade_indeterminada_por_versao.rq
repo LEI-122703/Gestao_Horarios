@@ -1,0 +1,16 @@
+PREFIX ads: <https://example.org/ads/iscte#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?versao ?aula WHERE {
+ ?aula ads:pertenceAVersao ?versao ; a ads:Aula .
+ OPTIONAL { ?aula ads:inscritosTurno ?n .
+   BIND(IF(isNumeric(?n) && datatype(?n) IN (xsd:integer,xsd:int,xsd:long,xsd:short,xsd:byte,xsd:nonNegativeInteger,xsd:positiveInteger,xsd:nonPositiveInteger,xsd:negativeInteger,xsd:unsignedInt,xsd:unsignedLong,xsd:unsignedShort,xsd:unsignedByte) && ?n >= 0, ?n, 1/0) AS ?nValido)
+ }
+ OPTIONAL { ?aula ads:ocorreEm ?s .
+   OPTIONAL { ?s a ads:Sala ; ads:capacidadeNormal ?c .
+     BIND(IF(isNumeric(?c) && datatype(?c) IN (xsd:integer,xsd:int,xsd:long,xsd:short,xsd:byte,xsd:nonNegativeInteger,xsd:positiveInteger,xsd:nonPositiveInteger,xsd:negativeInteger,xsd:unsignedInt,xsd:unsignedLong,xsd:unsignedShort,xsd:unsignedByte) && ?c >= 0, ?c, 1/0) AS ?cValida)
+   }
+ }
+} GROUP BY ?versao ?aula
+HAVING (!(COUNT(DISTINCT ?s) = 1 && COUNT(DISTINCT ?n) = 1 && COUNT(DISTINCT ?c) = 1 && SUM(IF(BOUND(?nValido), 1, 0)) > 0 && SUM(IF(BOUND(?cValida), 1, 0)) > 0))
+ORDER BY ?aula

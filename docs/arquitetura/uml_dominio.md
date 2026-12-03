@@ -1,6 +1,6 @@
 # UML global do domínio ADS
 
-As quatro vistas cobrem as 42 classes de domínio. Classes repetidas
+As quatro vistas cobrem as 43 classes de domínio após a Fase 2. Classes repetidas
 na margem das vistas representam pontos de ligação. As relações
 mostradas usam o nome da orientação principal da ontologia. O inventário
 regista as inversas, cardinalidades e restantes axiomas.
@@ -29,6 +29,8 @@ classDiagram
     Aula <|-- AulaSobrelotada
     Pessoa <|-- Professor
     Pessoa <|-- ResponsavelHorario
+    AtividadeDocente --> Professor : docenteDaAtividade
+    AtividadeDocente --> UnidadeCurricular : ucReconciliadaAtividade (0..1)
     Professor --> UnidadeCurricular : associadoAUnidade
     Professor --> UnidadeCurricular : coordenaUnidade
     Professor --> Aula : leciona
@@ -108,7 +110,8 @@ classDiagram
     AlternativaSala --> ResultadoValidacao : resultadoDaAlternativa
 ```
 
-[Inventário](evidencias/fase-1f/inventario.txt) ·
+[Inventário histórico da Fase 1](evidencias/fase-1f/inventario.txt) ·
+[Integração docente e inventário da Fase 2](integracao_dados.md) ·
 [Modelo de versões](modelo_versoes_horarios.md) ·
 [Regras e qualidade](modelo_regras_e_qualidade.md) ·
 [Pedidos, estados e BPMN](modelo_pedidos_alteracao.md)

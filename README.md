@@ -30,9 +30,14 @@ scripts/
   validar_capacidade.py        Auditoria SPARQL, evidências e relatórios
   docentes_iscte.py            Recolha independente de atividades letivas
   analisar_docentes.py         Qualidade e correspondência dos CSV locais
+  auditar_integracao_docentes.py  Reconciliação e cobertura temporal
+  importar_docentes.py         Importação histórica de atividades docentes
+  preparar_validacao_docentes.py  Cópia lógica para validação no Protégé
+  validar_integridade_docentes.py  Integridade do snapshot docente
+  consultar_dados.py           Consultas SPARQL locais
 knowledge/
   calendario_iscte_2022_2023.json  Calendário e SHA-256 canónico do CSV histórico
-  consultas/capacidade.rq      Consulta da auditoria operacional de capacidade
+  consultas/                   Auditoria de capacidade e nove consultas da Fase 2
 data/sample/
   horarios.csv                26 019 registos reais de aulas
   salas.csv                   Catálogo de 131 salas
@@ -46,6 +51,8 @@ tests/
   test_regras_e_qualidade.py    Regras, avaliações, histórico e comparabilidade
   test_pedidos_alteracao.py     Pedidos, alternativas, decisões e revalidação
   test_auditoria_integrada.py   Regressões da consolidação e validação transversal
+  test_importar_docentes.py     Integração e proveniência docente
+  test_consultas_docentes.py    Consultas e integridade docente
 reports/
   qualidade_dados.md           Qualidade dos horários e salas
   docentes_qualidade_correspondencias.md  Qualidade e correspondência de UCs
@@ -83,8 +90,8 @@ mantido exatamente como estava e é copiado integralmente para a saída.
 
 ## Modelo conceptual
 
-O modelo contém 42 classes, 39 pares de propriedades inversas e 123
-restrições. `UnidadeCurricular`, `Turno` e `Aula` distinguem UC, grupo de ensino
+O modelo contém 43 classes de domínio, 127 propriedades de objeto, 98 de
+dados, 40 pares de propriedades inversas e 139 restrições (Fase 2). `UnidadeCurricular`, `Turno` e `Aula` distinguem UC, grupo de ensino
 e representação de uma ocorrência letiva e são classes disjuntas.
 `Turma` representa um grupo de alunos.
 
@@ -180,10 +187,11 @@ python -m venv .venv
 Com `modelo.owl` já existente e guardado no Protégé:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\gerar_ontologia.py
+.\.venv\Scripts\python.exe scripts\gerar_ontologia.py --docentes data\scraped\docentes_uc_parcial.csv
 .\.venv\Scripts\python.exe scripts\validar_integridade_versoes.py
 .\.venv\Scripts\python.exe scripts\validar_integridade_avaliacoes.py
 .\.venv\Scripts\python.exe scripts\validar_integridade_pedidos.py
+.\.venv\Scripts\python.exe scripts\validar_integridade_docentes.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
@@ -326,8 +334,30 @@ Nenhuma lacuna é preenchida por suposição.
 
 O script e o CSV fornecidos foram integrados em `scripts/docentes_iscte.py`
 e `data/scraped/docentes_uc_parcial.csv`. O CSV é uma cópia integral do original.
-Nenhum dos scripts de docentes importa RDFLib ou chama o importador dos horários.
-Os docentes ainda não são acrescentados a `horarios.owl`.
+Os scripts de recolha e análise continuam independentes de RDFLib.
+A Fase 2B introduz a importação histórica opcional, sem relações de lecionação.
+Para gerar a exportação integrada de referência da Fase 2:
+
+```powershell
+python scripts\gerar_ontologia.py --docentes data\scraped\docentes_uc_parcial.csv
+```
+
+Sem `--docentes`, mantém-se a exportação anterior, só de horários e salas.
+Ver [integração de docentes](docs/arquitetura/integracao_dados.md).
+
+Na Fase 2C foram introduzidas nove consultas SELECT e uma validação local
+específica do snapshot histórico. Depois de gerar com `--docentes`:
+
+```powershell
+python scripts\validar_integridade_docentes.py
+python scripts\consultar_dados.py docentes --limite 5
+python scripts\consultar_dados.py --help
+```
+
+As consultas de horários exigem `--versao` com o IRI completo da versão.
+Os parâmetros de docentes/UCs são IRIs, não nomes. Não existem atribuições
+letivas inventadas. A descrição completa das consultas e do contrato de
+integridade está no documento de integração.
 
 Para analisar apenas os ficheiros locais, sem rede e sem instalar `lxml`:
 
@@ -400,12 +430,12 @@ e uma pasta de relatório própria, por exemplo:
 `--saida` escolhe a pasta do Markdown; os dois CSV são escritos na sua subpasta
 `generated/`, criada automaticamente. Não altera os dados de origem nem os OWL.
 
-Antes de integrar na ontologia, aprovar uma reconciliação com identificadores
-oficiais, curso/oferta e ano. Usar o identificador/perfil de origem das pessoas,
-nunca apenas o nome, e conservar URL e timestamp. Validar separadamente
-`associadoAUnidade` e `coordenaUnidade`, incluindo a validade temporal.
-Este CSV não permite inferir `lecionaTurno` ou `leciona`. Casos ambíguos,
-ausentes ou não encontrados ficam fora da integração automática.
+A integração histórica da Fase 2B conserva todos os registos, usando o
+identificador/perfil de origem das pessoas, nunca apenas o nome. Apenas as
+correspondências reconciliadas apontam para as UCs locais; as restantes
+atividades conservam a evidência sem ligação curricular automática. Não
+materializa associações ou coordenações atemporais nem `lecionaTurno` ou `leciona`.
+A confirmação oficial das afetações letivas continua indisponível.
 
 ## Regenerar relatórios e ficheiros locais
 
@@ -413,7 +443,7 @@ Os dois comandos seguintes regeneram todos os relatórios a partir dos dados
 existentes, sem executar scraping. A importação também atualiza `horarios.owl`:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\gerar_ontologia.py
+.\.venv\Scripts\python.exe scripts\gerar_ontologia.py --docentes data\scraped\docentes_uc_parcial.csv
 .\.venv\Scripts\python.exe scripts\analisar_docentes.py
 ```
 
@@ -438,8 +468,10 @@ novas versões deverá conservar o identificador permanente da ocorrência.
 A correspondência entre CSV externos requer uma chave persistida ou
 reconciliação validada.
 
-Os dados de scraping são analisados separadamente e ainda não são importados
-na ontologia. Não há novas interfaces ou bases de dados nesta fase.
+A Fase 2 está validada localmente (154 testes aprovados). Os dados de
+scraping são incluídos na exportação de referência com `--docentes`, preservando
+a informação histórica e os casos por reconciliar. Não há novas interfaces
+ou bases de dados nesta fase.
 Os CSV foram preservados. `horarios.owl` continua excluído do Git por ser uma
 saída integral gerada; `modelo.owl` é o modelo conceptual a manter e versionar.
 Nenhum script faz commit, push ou alterações ao histórico Git.
