@@ -1,0 +1,11 @@
+Validação local Fase 5E — resumo do terminal enviado pelo utilizador, Windows/PyCharm/Fuseki real.
+
+python scripts\verificar_servicos_avaliacoes.py
+Revisões publicadas: 2; avaliações publicadas: 2; violações R02: 1228 (180 min), 875 (240 min).
+Seis violações paginadas distintas; quatro operações não autorizadas recusadas; zero escritas Fuseki. Contas temporárias e sintéticas.
+
+python -m unittest discover -s tests -p test_servicos_avaliacoes.py -v
+Ran 12 tests in 6.961s
+OK
+Avisos de depreciação RDFLib; nenhum erro. Git status: apenas alterações esperadas da Fase 5.
+Publicação autenticada positiva ainda testada apenas no Dataset sintético.

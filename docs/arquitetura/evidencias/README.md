@@ -51,3 +51,20 @@ disponíveis na sua localização original.
 
 - Fase 4G — [auditoria conjunta em RDFLib](fase-4g/auditoria-rdflib.txt): 27 combinações regra/âmbito; validação Fuseki e regressão integral concluídas.
 - Fase 4G — [execução local final](fase-4g/execucao-local.txt): 27 combinações equivalentes, quatro validadores sem diagnósticos, 243 testes aprovados (309,173 s) e registo persistente consistente.
+
+- Fase 5A — [testes da política de permissões](fase-5a/testes.txt); [contratos dos serviços](../servicos_e_permissoes.md).
+
+- Fase 5B — [testes de consultas paginadas](fase-5b/testes.txt), incluindo amostra histórica; validação Fuseki pendente.
+
+- Fase 5B — [validação local](fase-5b/execucao-local.txt): consultas e paginação Fuseki confirmadas, 12 testes aprovados.
+- Fase 5C — [testes de autenticação](fase-5c/testes.txt), [regressão direcionada](fase-5c/regressao.txt); validação Fuseki real pendente. Bases de contas exclusivamente temporárias nos testes.
+
+- Fase 5C — [validação local](fase-5c/execucao-local.txt): demonstração Fuseki sem escritas e 14 testes aprovados.
+- Fase 5D — [testes de atualização em Dataset sintético](fase-5d/testes.txt), [regressão de autenticação](fase-5d/regressao.txt). Recusa dos originais no Fuseki real pendente; escrita positiva Fuseki reservada a uma variante de teste.
+
+- Fase 5D — [validação local](fase-5d/execucao-local.txt): seis recusas no Fuseki, zero escritas, 15 testes aprovados.
+- Fase 5E — [testes dos serviços de avaliação](fase-5e/testes.txt), [regressão direcionada](fase-5e/regressao.txt): 12 + 29 testes aprovados. Publicação sintética; validação Fuseki de leitura pendente.
+
+- Fase 5E — [validação local](fase-5e/execucao-local.txt): leitura autenticada no Fuseki, 12 testes aprovados.
+- Fase 5F — [regressão direcionada](fase-5f/regressao-direcionada.txt): 62 testes aprovados, incluindo dois da auditoria integrada; regressão integral e auditoria real posteriormente concluídas.
+- Fase 5F — [execução local final](fase-5f/execucao-local.txt): auditoria integrada no Fuseki sem escritas, 12 recusas, 305 testes aprovados (395,860 s), referência histórica e avaliações preservadas.

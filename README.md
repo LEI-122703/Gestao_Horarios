@@ -538,6 +538,41 @@ e publicação, não presumir a existência do histórico.
 Referências: [motor](docs/arquitetura/motor_regras.md),
 [avaliações versionadas](docs/arquitetura/avaliacoes_versionadas.md),
 [registo final](docs/arquitetura/evidencias/fase-4g/execucao-local.txt).
-Próxima fase: serviços de consulta, atualização autorizada e perfis.
+A camada de serviços foi implementada e validada na Fase 5 (ver abaixo).
 A comparação de qualidade entre variantes, a gestão de pedidos, a interface,
 a concorrência de negócio e a recuperação de perda de disco ainda não estão concluídas.
+
+## Serviços de consulta, atualização e autorização (Fase 5)
+
+Fase 5 concluída e validada localmente em 03-12-2026: 305 testes
+aprovados (395,860 s), incluindo os 62 acrescentados nesta fase.
+A camada de serviços Python fornece consultas paginadas, autenticação
+com contas e sessões SQLite, autorização por perfil e autoria, edição
+condicionada de aulas em rascunho e acesso a configurações e avaliações
+versionadas. Os perfis de acesso não implicam papéis académicos na ontologia.
+
+Com o Fuseki local e a referência histórica já carregados, incluindo as duas
+avaliações R02 da Fase 4:
+
+```powershell
+python scripts\verificar_fase_5.py
+python -m unittest discover -s tests -v
+```
+
+A auditoria utiliza contas temporárias e não escreve no Fuseki. Confirmou
+3 horários, 3 versões, 26 019 aulas, 2 revisões, 2 avaliações, 12 recusas
+de operações não autorizadas, zero grafos em falta ou não registados e
+636 365 triplos no grafo padrão. A regressão integral terminou sem falhas
+ou erros; os datasets e a ontologia permanecem inalterados.
+
+Referências: [serviços e permissões](docs/arquitetura/servicos_e_permissoes.md),
+[registo final](docs/arquitetura/evidencias/fase-5f/execucao-local.txt).
+Não guardar credenciais, tokens, bases SQLite de execução ou pacotes de
+avaliação gerados no Git. Não expor diretamente o Fuseki à rede.
+
+Limites: as escritas positivas dos serviços foram testadas em Dataset RDFLib
+sintético; no Fuseki real foram confirmadas leituras e recusas sem escritas.
+A criação de variantes, validação positiva de escrita real, adaptação dos
+controlos da referência histórica e coordenação de edição/publicação são
+tarefas da Fase 6. A publicação autenticada ainda se restringe a versões
+originais arquivadas. Comparação, pedidos e interface permanecem pendentes.

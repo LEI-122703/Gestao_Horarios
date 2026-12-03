@@ -1,0 +1,146 @@
+"""5E: authenticated configuration and evaluation services, no client paths.
+Single application process / operator; publication of immutable originals only.
+"""
+from pathlib import Path
+from threading import RLock
+from uuid import uuid4
+import json
+if __package__:
+    from . import avaliacoes_versionadas as a, publicar_avaliacoes_fuseki as p
+    from .permissoes import Acao
+    from .autenticacao import NaoAutorizado
+else:
+    import avaliacoes_versionadas as a
+    import publicar_avaliacoes_fuseki as p
+    from permissoes import Acao
+    from autenticacao import NaoAutorizado
+
+LOCK = RLock()
+
+
+class AuditoriaIncerta(RuntimeError):
+    """A operação pode estar concluída; consultar estado, nunca repetir automaticamente."""
+
+
+def bounds(pagina, limite):
+    if type(pagina) is not int or not 1 <= pagina <= 100000 or type(limite) is not int or not 1 <= limite <= 200:
+        raise ValueError('Página (1–100000) ou limite (1–200) inválido.')
+    return (pagina-1)*limite
+
+
+def page(items, pagina, limite):
+    start=bounds(pagina,limite)
+    return {'pagina':pagina,'limite':limite,'tem_seguinte':len(items)>start+limite,
+            'itens':items[start:start+limite]}
+
+
+class Avaliacoes:
+    def __init__(self, contas, source, *, root=None, catalog=None):
+        self.contas=contas; self.source=source
+        # Paths are server-only dependencies, never parameters of service methods.
+        self.root=Path(root) if root is not None else a.m.ROOT/'tmp/4f'
+        self.catalog=Path(catalog) if catalog is not None else a.m.ROOT/'data/sample/salas.csv'
+
+    def _history(self, *, write=False):
+        entries, published=p.read_registry(self.source)
+        p.check_graphs(self.source,entries)
+        local=a.history(self.root/'configuracoes')
+        p.compatible(published,local)
+        if write and len(local)<len(published):
+            raise ValueError('Histórico local incompleto; recuperar revisões publicadas antes de escrever.')
+        return entries, local if len(local)>=len(published) else published, len(published)
+
+    def _audit(self, actor, action, resource, result):
+        with self.contas.db(write=True) as db:
+            self.contas.audit(db,actor,action,resource,result)
+
+    def configuracoes(self, token, *, pagina=1, limite=50):
+        self.contas.exigir(token,Acao.CONSULTAR); bounds(pagina,limite)
+        with LOCK:
+            _, rows, n=self._history()
+            return page([dict(r,publicada=r['revisao']<=n) for r in rows],pagina,limite)
+
+    def registar_configuracao(self, token, config, *, anterior_sha256):
+        actor=self.contas.exigir(token,Acao.CONFIGURAR).pessoa
+        # Copy JSON only; cap size and reject non-JSON values before accessing storage.
+        if not isinstance(config,dict) or any(not isinstance(k,str) for k in config):
+            raise ValueError('Configuração inválida.')
+        raw=a.canonical(config)
+        if len(raw.encode('utf-8'))>65536: raise ValueError('Configuração demasiado grande.')
+        config=json.loads(raw); a.validate_config(config)
+        with LOCK:
+            _,rows,_=self._history(write=True)
+            head=rows[-1]['sha256'] if rows else None
+            if anterior_sha256!=head: raise ValueError('Revisão desatualizada; consultar histórico.')
+            self.contas.exigir(token,Acao.CONFIGURAR)
+            self._audit(actor,'configurar_regras',str(len(rows)+1),'iniciado')
+            row=a.register(self.root/'configuracoes',config)
+            try:
+                self._audit(actor,'configurar_regras',row['sha256'],'ok')
+            except Exception as exc:
+                raise AuditoriaIncerta(f'Revisão {row["sha256"]} registada; auditoria final não confirmada. Consultar histórico, não repetir.') from exc
+            return row
+
+    def historico_avaliacoes(self, token, *, pagina=1, limite=50):
+        self.contas.exigir(token,Acao.CONSULTAR); bounds(pagina,limite)
+        with LOCK:
+            return page(p.listing(self.source)['execucoes'],pagina,limite)
+
+    def resultados_avaliacao(self, token, execucao):
+        self.contas.exigir(token,Acao.CONSULTAR)
+        with LOCK: return p.results(self.source,execucao)
+
+    def violacoes_avaliacao(self, token, execucao, *, pagina=1, limite=50):
+        self.contas.exigir(token,Acao.CONSULTAR); offset=bounds(pagina,limite)
+        run=p.run_iri(execucao); ads=a.ADS
+        with LOCK:
+            entries,_=p.read_registry(self.source); p.check_graphs(self.source,entries)
+            if str(run) not in entries: raise ValueError('Execução não publicada.')
+            graph=p.graph_iri(entries[str(run)]['grafo'])
+            q=f'''SELECT DISTINCT ?resultado ?violacao ?motivo ?evidencia WHERE {{ GRAPH {graph.n3()} {{
+                ?resultado a {ads.ResultadoValidacao.n3()}; {ads.resultadoDaExecucao.n3()} {run.n3()};
+                {ads.estadoResultado.n3()} {ads['validacao-violacao'].n3()}; {ads.registaViolacao.n3()} ?violacao;
+                {ads.justificacaoResultado.n3()} ?motivo; {ads.referenciaEvidencia.n3()} ?evidencia .
+            }} }} ORDER BY ?resultado ?violacao ?motivo ?evidencia LIMIT {limite+1} OFFSET {offset}'''
+            items=[{'resultado':str(r.resultado),'violacao':str(r.violacao),'motivo':str(r.motivo),
+                    'evidencia':json.loads(str(r.evidencia))} for r in self.source.select(q)]
+            if len({r['resultado'] for r in items})!=len(items): raise ValueError('Resultados ambíguos.')
+            return {'execucao':str(run),'pagina':pagina,'limite':limite,'tem_seguinte':len(items)>limite,'itens':items[:limite]}
+
+    def _immutable(self,version):
+        ads=a.ADS
+        q=f'''SELECT DISTINCT ?tipo ?estado WHERE {{ {version.n3()} a {ads.VersaoHorario.n3()};
+            {ads.tipoVersao.n3()} ?tipo; {ads.estadoVersao.n3()} ?estado . }}'''
+        if {(r.tipo,r.estado) for r in self.source.select(q)}!={(ads['tipo-original-importada'],ads['estado-arquivada'])}:
+            raise NaoAutorizado('Nesta fase só se avaliam versões originais arquivadas.')
+
+    def avaliar_publicar(self, token, versao, *, revisao):
+        actor=self.contas.exigir(token,Acao.AVALIAR).pessoa
+        if not isinstance(versao,str) or type(revisao) is not int or revisao<1: raise ValueError('Versão ou revisão inválida.')
+        version=a.m.version_iri(versao)
+        with LOCK:
+            self._immutable(version)
+            _,rows,_=self._history(write=True)
+            if revisao>len(rows): raise ValueError('Revisão inexistente.')
+            if not all(callable(getattr(self.source,name,None)) for name in ('upload','fingerprint','update')) or getattr(self.source,'allow_update',True) is False:
+                raise ValueError('Publicador não configurado no servidor.')
+            run_id='5e-'+uuid4().hex; run=str(a.ADS)+'4f-execucao-'+run_id
+            self._audit(actor,'publicar_avaliacao',run,'iniciado')
+            try:
+                a.export(self.source,version,rows[:revisao],run_id,self.root/'execucoes',
+                         catalog_path=self.catalog if 'R05' in rows[revisao-1]['configuracao']['regras'] else None)
+                self.contas.exigir(token,Acao.AVALIAR)
+                self._immutable(version)
+                result=p.publish(self.source,self.root/'execucoes'/run_id)
+            except Exception as exc:
+                try:
+                    self._audit(actor,'publicar_avaliacao',run,'nao_confirmado')
+                except Exception as audit_exc:
+                    raise AuditoriaIncerta(f'Execução {run}: operação e auditoria não confirmadas. Consultar estado, não repetir.') from audit_exc
+                raise
+            # If audit fails here the publication already exists; do not retry.
+            try:
+                self._audit(actor,'publicar_avaliacao',run,'ok')
+            except Exception as exc:
+                raise AuditoriaIncerta(f'Execução {run} publicada; auditoria final não confirmada. Consultar histórico, não repetir.') from exc
+            return result

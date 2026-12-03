@@ -1,0 +1,7 @@
+Validação reportada pelo utilizador, Windows + Fuseki real.
+python scripts\verificar_autenticacao.py
+Contas exclusivamente sintéticas e temporárias; sem sessão recusado; administrador isolado recusado; utilizador autorizado; horários 3; sessão revogada recusada; escritas Fuseki 0.
+python -m unittest discover -s tests -p test_autenticacao.py -v
+Ran 14 tests in 15.501s
+OK
+Git: ficheiros previstos das etapas 5A–5C, sem alterações de dados/ontologia reportadas no status.

@@ -1,0 +1,47 @@
+"""Fronteira de aplicação para consultas autenticadas; não recebe Principal do cliente."""
+if __package__:
+    from .permissoes import Acao
+    from .servicos_consulta import consultar
+    from .servicos_atualizacao import Atualizacoes
+    from .servicos_avaliacoes import Avaliacoes
+else:
+    from permissoes import Acao
+    from servicos_consulta import consultar
+    from servicos_atualizacao import Atualizacoes
+    from servicos_avaliacoes import Avaliacoes
+
+class ServicosAutorizados:
+    def __init__(self,contas,source,*,avaliacoes_root=None,catalogo=None):
+        # Ambos são dependências de confiança construídas no servidor.
+        self.contas=contas
+        self.source=source
+        self._atualizacoes=Atualizacoes(contas,source)
+        self._avaliacoes=Avaliacoes(contas,source,root=avaliacoes_root,catalog=catalogo)
+
+    def consultar(self,token,kind,*,filtros=None,pagina=1,limite=50,total=False):
+        self.contas.exigir(token,Acao.CONSULTAR)
+        return consultar(self.source,kind,filtros=filtros,pagina=pagina,limite=limite,total=total)
+
+    def estado_edicao(self,token,versao,aula):
+        return self._atualizacoes.estado(token,versao,aula)
+
+    def atualizar_aula(self,token,versao,aula,*,etag,alteracoes):
+        return self._atualizacoes.atualizar(token,versao,aula,etag=etag,alteracoes=alteracoes)
+
+    def configuracoes(self,token,*,pagina=1,limite=50):
+        return self._avaliacoes.configuracoes(token,pagina=pagina,limite=limite)
+
+    def registar_configuracao(self,token,config,*,anterior_sha256):
+        return self._avaliacoes.registar_configuracao(token,config,anterior_sha256=anterior_sha256)
+
+    def historico_avaliacoes(self,token,*,pagina=1,limite=50):
+        return self._avaliacoes.historico_avaliacoes(token,pagina=pagina,limite=limite)
+
+    def resultados_avaliacao(self,token,execucao):
+        return self._avaliacoes.resultados_avaliacao(token,execucao)
+
+    def violacoes_avaliacao(self,token,execucao,*,pagina=1,limite=50):
+        return self._avaliacoes.violacoes_avaliacao(token,execucao,pagina=pagina,limite=limite)
+
+    def avaliar_publicar(self,token,versao,*,revisao):
+        return self._avaliacoes.avaliar_publicar(token,versao,revisao=revisao)

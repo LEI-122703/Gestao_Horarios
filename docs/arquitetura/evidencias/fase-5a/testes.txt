@@ -1,0 +1,12 @@
+test_cancel_owner_pending (test_permissoes.PermissionTests.test_cancel_owner_pending) ... ok
+test_combined_roles (test_permissoes.PermissionTests.test_combined_roles) ... ok
+test_common_actions (test_permissoes.PermissionTests.test_common_actions) ... ok
+test_decision_and_application (test_permissoes.PermissionTests.test_decision_and_application) ... ok
+test_default_deny (test_permissoes.PermissionTests.test_default_deny) ... ok
+test_edit_owner_and_state (test_permissoes.PermissionTests.test_edit_owner_and_state) ... ok
+test_role_separation (test_permissoes.PermissionTests.test_role_separation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK

@@ -7,12 +7,12 @@ F1-03,"Modelar versões, regras, avaliações e pedidos",R2/R5/R7,F1-02,"Modelo 
 F2-01,Adaptar importação e preservar proveniência,R2,F1-03,Registos originais preservados; resultados reproduzidos e semestres validados,Concluído e publicado (96f4d7e),Por atribuir
 F2-02,Integrar associações docentes–UC confirmadas,R2,F2-01,Associações com proveniência; sem atribuição inventada a turnos,Concluído e publicado (96f4d7e),Por atribuir
 F3-01,Configurar armazenamento RDF persistente,R2,F2-01,"Consulta, escrita isolada, indisponibilidade controlada e persistência após reinício testadas; backup/restauro pendente",Concluído e publicado (a9fd906),Por atribuir
-F4-01,Generalizar auditoria de capacidade,R2,F3-01,"Resultados conforme, violação e indeterminado por versão",Concluído e validado localmente (Fase 4G),Por atribuir
-F4-02,Implementar duração consecutiva parametrizável,R2,F4-01,"Testes no limite, acima do limite e dados incompletos",Concluído e validado localmente (Fase 4G),Por atribuir
-F4-03,Implementar restantes regras validadas,R2,F4-01,Conflitos e adequação com testes de duplicados e aulas partilhadas,Concluído e validado localmente (Fase 4G),Por atribuir
-F4-04,Configurar e versionar regras,R2,F4-02;F4-03,Parâmetros e resultados reproduzíveis,Concluído e validado localmente (Fase 4G),Por atribuir
-F5-01,Serviços de consulta e atualização,R2,F3-01,Filtros e atualizações persistentes autorizadas,Por fazer,Por atribuir
-F5-02,Definir perfis e autorização,R2/R5/R7,F5-01,Ações proibidas bloqueadas e ações válidas registadas,Por fazer,Por atribuir
+F4-01,Generalizar auditoria de capacidade,R2,F3-01,"Resultados conforme, violação e indeterminado por versão",Concluído e publicado (d277f688),Por atribuir
+F4-02,Implementar duração consecutiva parametrizável,R2,F4-01,"Testes no limite, acima do limite e dados incompletos",Concluído e publicado (d277f688),Por atribuir
+F4-03,Implementar restantes regras validadas,R2,F4-01,Conflitos e adequação com testes de duplicados e aulas partilhadas,Concluído e publicado (d277f688),Por atribuir
+F4-04,Configurar e versionar regras,R2,F4-02;F4-03,Parâmetros e resultados reproduzíveis,Concluído e publicado (d277f688),Por atribuir
+F5-01,Serviços de consulta e atualização,R2,F3-01,Filtros e atualizações persistentes autorizadas,Implementado e validado (Fase 5F); escrita positiva no Fuseki pendente (Fase 6),Por atribuir
+F5-02,Definir perfis e autorização,R2/R5/R7,F5-01,Ações proibidas bloqueadas e ações válidas registadas,Concluído e validado localmente (Fase 5F); segurança web e concorrência pendentes,Por atribuir
 F6-01,Criar versões e diferenças por aula,R5/R7,F2-01;F3-01;F5-02,Original preservado; variantes isoladas com autoria,Por fazer,Por atribuir
 F7-01,Calcular métricas de qualidade,R5,F4-04;F6-01,Métricas por versão e cobertura explícita,Por fazer,Por atribuir
 F7-02,Comparar versões com pesos e critérios comuns,R5,F7-01,Comparação de pelo menos duas variantes do mesmo semestre,Por fazer,Por atribuir
