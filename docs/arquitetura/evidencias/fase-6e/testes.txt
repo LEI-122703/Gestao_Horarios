@@ -1,0 +1,17 @@
+Excerto da execução em Linux / Python 3.13 / RDFLib; avisos de depreciação omitidos.
+test_ambiguous_state (test_avaliacoes_variantes.VariantEvaluationTests.test_ambiguous_state) ... ok
+test_changed_after_export (test_avaliacoes_variantes.VariantEvaluationTests.test_changed_after_export) ... ok
+test_changed_frozen_content (test_avaliacoes_variantes.VariantEvaluationTests.test_changed_frozen_content) ... ok
+test_demo_and_nonempty_guard (test_avaliacoes_variantes.VariantEvaluationTests.test_demo_and_nonempty_guard) ... Grafo reservado: urn:ads:4f:publicacao:dados:6150c57e0b21478c89aeb2c91f5d9870
+Grafo reservado: urn:ads:4f:publicacao:dados:4dc544e62a34401cb710e2a5029b46ee
+ok
+test_denial_and_draft (test_avaliacoes_variantes.VariantEvaluationTests.test_denial_and_draft) ... ok
+test_missing_submission (test_avaliacoes_variantes.VariantEvaluationTests.test_missing_submission) ... ok
+test_proposal_and_later_states (test_avaliacoes_variantes.VariantEvaluationTests.test_proposal_and_later_states) ... Grafo reservado: urn:ads:4f:publicacao:dados:1043f8a6138f44e4a678e2adb463be6e
+Grafo reservado: urn:ads:4f:publicacao:dados:d6ed0a08ed874932ac09b9ec8f828a01
+Grafo reservado: urn:ads:4f:publicacao:dados:4ea321219a7641e18f1aab0101a2eced
+ok
+test_shared_reference_changed_after_export (test_avaliacoes_variantes.VariantEvaluationTests.test_shared_reference_changed_after_export) ... ok
+----------------------------------------------------------------------
+Ran 8 tests in 19.961s
+OK

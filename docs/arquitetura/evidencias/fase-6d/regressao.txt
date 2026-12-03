@@ -1,0 +1,21 @@
+Política de permissões: Ran 7 tests in 0.001s — OK.
+test_ambiguous_identity (test_servicos_atualizacao.UpdateTests.test_ambiguous_identity) ... ok
+test_audit_failure_after_commit_is_uncertain (test_servicos_atualizacao.UpdateTests.test_audit_failure_after_commit_is_uncertain) ... ok
+test_concurrent_mutable_value (test_servicos_atualizacao.UpdateTests.test_concurrent_mutable_value) ... ok
+test_denial_before_source (test_servicos_atualizacao.UpdateTests.test_denial_before_source) ... ok
+test_evaluated_or_materialized_violation (test_servicos_atualizacao.UpdateTests.test_evaluated_or_materialized_violation) ... ok
+test_facade (test_servicos_atualizacao.UpdateTests.test_facade) ... ok
+test_historical_and_published (test_servicos_atualizacao.UpdateTests.test_historical_and_published) ... ok
+test_interval_preserves_date_and_occurrence (test_servicos_atualizacao.UpdateTests.test_interval_preserves_date_and_occurrence) ... ok
+test_invalid_inputs (test_servicos_atualizacao.UpdateTests.test_invalid_inputs) ... ok
+test_inverse_only_room (test_servicos_atualizacao.UpdateTests.test_inverse_only_room) ... ok
+test_noop_and_failure (test_servicos_atualizacao.UpdateTests.test_noop_and_failure) ... ok
+test_ownership (test_servicos_atualizacao.UpdateTests.test_ownership) ... ok
+test_room_inverse_and_old_evidence (test_servicos_atualizacao.UpdateTests.test_room_inverse_and_old_evidence) ... ok
+test_stale_and_concurrent_state (test_servicos_atualizacao.UpdateTests.test_stale_and_concurrent_state) ... ok
+test_teacher_assignment_and_removal (test_servicos_atualizacao.UpdateTests.test_teacher_assignment_and_removal) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 15.548s
+
+OK

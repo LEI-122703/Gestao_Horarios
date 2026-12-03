@@ -1,5 +1,5 @@
 """5E: authenticated configuration and evaluation services, no client paths.
-Single application process / operator; publication of immutable originals only.
+Single application process / operator; immutable originals and submitted variants.
 """
 from pathlib import Path
 from threading import RLock
@@ -9,11 +9,15 @@ if __package__:
     from . import avaliacoes_versionadas as a, publicar_avaliacoes_fuseki as p
     from .permissoes import Acao
     from .autenticacao import NaoAutorizado
+    from .servicos_diferencas import compare, root
+    from .servicos_ciclo_versoes import AUD, REG, PROPOSTA, VIGOR, ARQUIVADA
 else:
     import avaliacoes_versionadas as a
     import publicar_avaliacoes_fuseki as p
     from permissoes import Acao
     from autenticacao import NaoAutorizado
+    from servicos_diferencas import compare, root
+    from servicos_ciclo_versoes import AUD, REG, PROPOSTA, VIGOR, ARQUIVADA
 
 LOCK = RLock()
 
@@ -111,15 +115,35 @@ class Avaliacoes:
         ads=a.ADS
         q=f'''SELECT DISTINCT ?tipo ?estado WHERE {{ {version.n3()} a {ads.VersaoHorario.n3()};
             {ads.tipoVersao.n3()} ?tipo; {ads.estadoVersao.n3()} ?estado . }}'''
-        if {(r.tipo,r.estado) for r in self.source.select(q)}!={(ads['tipo-original-importada'],ads['estado-arquivada'])}:
-            raise NaoAutorizado('Nesta fase só se avaliam versões originais arquivadas.')
+        states={(r.tipo,r.estado) for r in self.source.select(q)}
+        if states=={(ads['tipo-original-importada'],ARQUIVADA)}:
+            return None  # preserve the historical publication contract
+        if len(states)!=1 or next(iter(states))[0]!=ads['tipo-variante-proposta'] or next(iter(states))[1] not in {PROPOSTA,VIGOR,ARQUIVADA}:
+            raise NaoAutorizado('Só se avaliam originais arquivados ou variantes submetidas e não editáveis.')
+        origin,horario=root(self.source,version)
+        if origin==version: raise ValueError('Origem de variante inválida.')
+        diff=compare(self.source,str(origin),str(version),limite=1)
+        content=diff['sha256_direita']
+        # A submitted variant must match the content frozen by its actual submission.
+        q=f"SELECT ?evento ?dados WHERE {{ GRAPH {REG.n3()} {{ ?evento a {AUD.Transicao.n3()}; {AUD.dados.n3()} ?dados }} }}"
+        events=[]
+        for row in self.source.select(q):
+            data=json.loads(str(row.dados))
+            if data.get('versao')==str(version) and data.get('acao')==Acao.SUBMETER_VARIANTE.value:
+                events.append(data)
+        authors={str(row.autor) for row in self.source.select(f"SELECT DISTINCT ?autor WHERE {{ {version.n3()} ({ads.criadaPor.n3()}|^{ads.criouVersao.n3()}) ?autor }}")}
+        if (len(events)!=1 or len(authors)!=1 or events[0].get('ator') not in authors
+                or events[0].get('horario')!=str(horario) or events[0].get('estado_novo')!='proposta'
+                or events[0].get('estado_anterior')!='rascunho' or events[0].get('sha256_conteudo')!=content):
+            raise ValueError('Conteúdo da variante não corresponde à submissão registada.')
+        return (str(origin),content,diff['sha256_esquerda'])
 
     def avaliar_publicar(self, token, versao, *, revisao):
         actor=self.contas.exigir(token,Acao.AVALIAR).pessoa
         if not isinstance(versao,str) or type(revisao) is not int or revisao<1: raise ValueError('Versão ou revisão inválida.')
         version=a.m.version_iri(versao)
         with LOCK:
-            self._immutable(version)
+            frozen=self._immutable(version)
             _,rows,_=self._history(write=True)
             if revisao>len(rows): raise ValueError('Revisão inexistente.')
             if not all(callable(getattr(self.source,name,None)) for name in ('upload','fingerprint','update')) or getattr(self.source,'allow_update',True) is False:
@@ -130,7 +154,8 @@ class Avaliacoes:
                 a.export(self.source,version,rows[:revisao],run_id,self.root/'execucoes',
                          catalog_path=self.catalog if 'R05' in rows[revisao-1]['configuracao']['regras'] else None)
                 self.contas.exigir(token,Acao.AVALIAR)
-                self._immutable(version)
+                if self._immutable(version)!=frozen:
+                    raise ValueError('Conteúdo da versão alterado durante a avaliação.')
                 result=p.publish(self.source,self.root/'execucoes'/run_id)
             except Exception as exc:
                 try:

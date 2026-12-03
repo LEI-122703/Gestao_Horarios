@@ -1,0 +1,13 @@
+Validação local comunicada pelo utilizador — Windows / Fuseki efémero
+python scripts\verificar_avaliacoes_variantes.py
+Destino exclusivo: http://127.0.0.1:3031/ads-test-6b
+Duas variantes avaliadas; uma revisão; duas avaliações; R01 violações A=1,
+B=0; R07 conformes A=3, B=3; três operações recusadas; dois pacotes
+verificados; grafo padrão e original preservados.
+python -m unittest discover -s tests -p test_avaliacoes_variantes.py -v
+Ran 8 tests in 21.278s
+OK
+python -m unittest discover -s tests -p test_servicos_avaliacoes.py -v
+Ran 12 tests in 6.920s
+OK
+Avisos de depreciação internos do RDFLib; sem falhas.

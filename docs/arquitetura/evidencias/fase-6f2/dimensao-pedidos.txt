@@ -1,0 +1,20 @@
+Medição offline: geração do pedido real com backend simulado; sem rede nem execução SPARQL sobre o semestre completo.
+{
+  "aulas": 25849,
+  "projecao_triplos": 432895,
+  "etapas": [
+    {
+      "triplos": 432895,
+      "nt_bytes": 71626975
+    },
+    {
+      "triplos": 458757,
+      "nt_bytes": 101274396
+    }
+  ],
+  "ask_bytes": 12042,
+  "update_bytes": 13027,
+  "guardas_snapshot_duas_versoes_bytes": 6984,
+  "tempo_medicao_s": 68.885
+}
+Subtotal antigo: 247581704 bytes (guardas, colisões, INSERT). A nova preparação transfere N-Triples separadamente.

@@ -18,6 +18,7 @@ class Acao(str, Enum):
     ATRIBUIR = 'atribuir_docente'
     DECIDIR = 'decidir_pedido'
     APLICAR = 'aplicar_pedido'
+    SUBMETER_VARIANTE = 'submeter_variante'
     PUBLICAR = 'publicar_versao'
     CONTAS = 'gerir_contas'
 
@@ -34,7 +35,7 @@ class Recurso:
     estado: str
     historico: bool = False
 
-COMUNS = frozenset({Acao.CONSULTAR, Acao.PROPOR, Acao.EDITAR, Acao.SUBMETER, Acao.CANCELAR})
+COMUNS = frozenset({Acao.CONSULTAR, Acao.PROPOR, Acao.EDITAR, Acao.SUBMETER_VARIANTE, Acao.SUBMETER, Acao.CANCELAR})
 GESTAO = frozenset({Acao.CONFIGURAR, Acao.AVALIAR, Acao.ATRIBUIR, Acao.DECIDIR, Acao.APLICAR, Acao.PUBLICAR})
 
 def permitido(principal, acao, recurso=None):
@@ -57,17 +58,17 @@ def permitido(principal, acao, recurso=None):
     gestor = Perfil.RESPONSAVEL in principal.perfis
     if acao in COMUNS and not comum or acao in GESTAO and not gestor:
         return False
-    if acao in {Acao.EDITAR, Acao.ATRIBUIR, Acao.PUBLICAR, Acao.CANCELAR, Acao.DECIDIR, Acao.APLICAR}:
+    if acao in {Acao.EDITAR, Acao.SUBMETER_VARIANTE, Acao.ATRIBUIR, Acao.PUBLICAR, Acao.CANCELAR, Acao.DECIDIR, Acao.APLICAR}:
         if not isinstance(recurso, Recurso) or recurso.historico is not False:
             return False
-        if acao == Acao.EDITAR:
+        if acao in {Acao.EDITAR, Acao.SUBMETER_VARIANTE}:
             return recurso.estado == 'rascunho' and recurso.autor == principal.pessoa
         if acao == Acao.CANCELAR:
             return recurso.estado == 'pendente' and recurso.autor == principal.pessoa
         if acao == Acao.ATRIBUIR:
             return recurso.estado == 'rascunho'
         if acao == Acao.PUBLICAR:
-            return recurso.estado == 'rascunho'
+            return recurso.estado == 'proposta'
         if acao == Acao.DECIDIR:
             return recurso.estado == 'pendente'
         return recurso.estado == 'aprovado'

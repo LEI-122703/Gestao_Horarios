@@ -1,0 +1,8 @@
+Resumo da execução local comunicada pelo utilizador (Fase 6C).
+Endpoint exclusivo http://127.0.0.1:3031/ads-test-6b
+Dados EXCLUSIVAMENTE SINTETICOS; variantes 2; ocorrências 3;
+alteradas 2; iguais 1; por campo: horaFim 1, horaInicio 1, lecionadaPor 1, ocorreEm 1.
+Operações recusadas 2; ETag desatualizado recusado 1; eventos de atualização 3;
+original preservado; diagnósticos de versões 0; paginação confirmada.
+Ran 8 tests in 12.574s — OK.
+Git status: apenas ficheiros esperados das fases 6A–6C.

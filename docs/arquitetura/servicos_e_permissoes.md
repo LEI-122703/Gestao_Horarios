@@ -30,7 +30,8 @@ Reutilizar `cliente_fuseki.FusekiClient`, `consultar_dados.run_remote`, `motor_r
 | Atribuir docente a rascunho | Não | Sim | Não |
 | Decidir pedido pendente | Não | Sim | Não |
 | Aplicar pedido aprovado | Não | Sim | Não |
-| Publicar variante em rascunho | Não | Sim | Não |
+| Submeter variante própria em rascunho (6D) | Sim | Sim | Não |
+| Publicar variante submetida (6D) | Não | Sim | Não |
 | Gerir contas | Não | Não | Sim |
 
 Perfis acumuláveis. Negar por omissão, incluindo principal ausente/inativo, perfil desconhecido, ação desconhecida e metadados de recurso ausentes em operações condicionadas. Nenhuma edição sobre originais históricos ou versões publicadas; a evolução cria novas versões. O estado `historico` do recurso é uma proteção adicional; os estados operacionais normalizados do módulo não são literais OWL. O adaptador deve mapear explicitamente os estados e tipos da ontologia, rejeitando valores desconhecidos. `Pessoa` é a identidade de autoria; `Professor` não confere privilégios; o perfil responsável exige associação verificada a `ResponsavelHorario` quando a operação RDF o requer. Não inferir atribuições letivas a partir de atividades docentes. O módulo `permissoes.py` é uma função pura, não uma fronteira de segurança autónoma: principal e recurso só podem vir de fontes confiáveis do servidor. Não aceitar perfis, autoria ou estados declarados pelo cliente.
@@ -155,3 +156,16 @@ sintético; não se presume validação positiva no Fuseki a partir desta audito
 de leitura. Autenticação na aplicação não protege acesso direto ao Fuseki.
 Mantêm-se os limites de concorrência entre subsistemas, exposição web e
 recuperação de perda de disco.
+
+## Atualização da política na Fase 6D
+
+A permissão PUBLICAR foi restringida a propostas já submetidas pelo autor; a nova ação SUBMETER_VARIANTE exige autoria e estado rascunho. Ver [ciclo operacional](gestao_operacional_versoes.md). A ação SUBMETER relativa a pedidos não foi modificada.
+
+## Atualização das avaliações na Fase 6E
+
+O limite 5E a originais arquivados foi alargado a variantes submetidas
+(proposta, em vigor ou arquivada), preservando a autorização do responsável
+e a recusa de rascunhos. Exige coerência estrutural com a origem e com o evento
+de submissão 6D, e revalida o conteúdo antes da publicação. Ver
+[gestão operacional](gestao_operacional_versoes.md#6e--avaliação-de-variantes-submetidas).
+A publicação de resultados não altera o estado operacional da variante.

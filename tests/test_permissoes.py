@@ -37,7 +37,7 @@ class PermissionTests(unittest.TestCase):
         self.assertFalse(permitido(self.user,A.CANCELAR,Recurso('p2','pendente')))
         self.assertFalse(permitido(self.user,A.CANCELAR,Recurso('p1','aprovado')))
     def test_decision_and_application(self):
-        for a,estado in ((A.DECIDIR,'pendente'),(A.APLICAR,'aprovado'),(A.PUBLICAR,'rascunho'),(A.ATRIBUIR,'rascunho')):
+        for a,estado in ((A.DECIDIR,'pendente'),(A.APLICAR,'aprovado'),(A.PUBLICAR,'proposta'),(A.ATRIBUIR,'rascunho')):
             r=Recurso('p1',estado)
             self.assertTrue(permitido(self.manager,a,r))
             self.assertFalse(permitido(self.user,a,r))

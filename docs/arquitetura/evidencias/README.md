@@ -68,3 +68,18 @@ disponíveis na sua localização original.
 - Fase 5E — [validação local](fase-5e/execucao-local.txt): leitura autenticada no Fuseki, 12 testes aprovados.
 - Fase 5F — [regressão direcionada](fase-5f/regressao-direcionada.txt): 62 testes aprovados, incluindo dois da auditoria integrada; regressão integral e auditoria real posteriormente concluídas.
 - Fase 5F — [execução local final](fase-5f/execucao-local.txt): auditoria integrada no Fuseki sem escritas, 12 recusas, 305 testes aprovados (395,860 s), referência histórica e avaliações preservadas.
+
+- Fase 6A — [arquitetura operacional das versões](../gestao_operacional_versoes.md), [testes](fase-6a/testes.txt): inspeção de leitura e plano de identidades, 11 testes aprovados; [reconciliação das 26019 aulas históricas](fase-6a/reconciliacao.txt) em RDFLib; validação Fuseki pendente.
+
+- Fase 6A — [validação local](fase-6a/execucao-local.txt): inspeção Fuseki, 26019 ocorrências, 11 testes aprovados.
+- Fase 6B — [testes](fase-6b/testes.txt), [regressão direcionada](fase-6b/regressao.txt): criação autenticada, guardas SPARQL, auditoria, demonstração isolada e preservação do original em RDFLib; validação Fuseki efémera pendente.
+- Fase 6B — [validação local](fase-6b/execucao-local.txt): escrita Fuseki efémera, duas variantes e 17 testes aprovados.
+- Fase 6C — [testes](fase-6c/testes.txt): diferenças estruturais e demonstração isolada em RDFLib; validação Fuseki pendente.
+- Fase 6C — [validação local](fase-6c/execucao-local.txt): edição independente no Fuseki efémero, oito testes aprovados.
+- Fase 6D — [testes](fase-6d/testes.txt), [regressão](fase-6d/regressao.txt): ciclo de vida e publicação condicionada em Dataset RDFLib sintético; validação Fuseki efémera pendente.
+- Fase 6D — [validação local](fase-6d/execucao-local.txt): ciclo de vida confirmado no Fuseki efémero, dez testes do ciclo e sete de permissões aprovados.
+- Fase 6E — [testes](fase-6e/testes.txt), [regressão](fase-6e/regressao.txt): oito testes de avaliações de variantes e doze de regressão 5E aprovados em Dataset RDFLib; validação Fuseki efémera pendente.
+- Fase 6E — [validação local](fase-6e/execucao-local.txt): duas avaliações publicadas no Fuseki efémero, oito testes novos e doze de regressão aprovados.
+- Fase 6F.1 — [medição offline da escala s1](fase-6f1/dimensao-pedidos.txt): subtotal de 247581704 bytes para uma criação; não enviado. [Testes da auditoria](fase-6f1/testes.txt); ciclo completo de s2 no Fuseki isolado pendente. Otimização s1 e regressão geral pendentes.
+- Fase 6F.1 — [validação local](fase-6f1/execucao-local.txt): ciclo completo de s2 no Fuseki isolado, sete testes aprovados, referência histórica integral e avaliações preservadas.
+- Fase 6F.2 — [testes da preparação](fase-6f2/testes.txt), [regressão direcionada](fase-6f2/regressao.txt), [medição offline](fase-6f2/dimensao-pedidos.txt): validação à escala s1 no Fuseki e regressão integral pendentes.

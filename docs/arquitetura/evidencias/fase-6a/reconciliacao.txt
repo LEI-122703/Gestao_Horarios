@@ -1,0 +1,40 @@
+Aulas importadas: 26019
+{
+  "s1": {
+    "versao": "https://example.org/ads/iscte#versaohorario-csv-iscte-2022-2023-s1-original",
+    "horario": "https://example.org/ads/iscte#horario-csv-iscte-2022-2023-s1",
+    "ano_letivo": "2022/2023",
+    "semestre": 1,
+    "aulas": 25849,
+    "ocorrencias": 25849,
+    "sem_data": 0,
+    "elegivel_para_variante": true,
+    "sha256_identidades_ambito": "a0c98702097f50100144c72acd5dba92fb3c2220ae5e683050de83b5d8a9106f",
+    "representacoes_planeadas_por_variante": 25849
+  },
+  "s2": {
+    "versao": "https://example.org/ads/iscte#versaohorario-csv-iscte-2022-2023-s2-original",
+    "horario": "https://example.org/ads/iscte#horario-csv-iscte-2022-2023-s2",
+    "ano_letivo": "2022/2023",
+    "semestre": 2,
+    "aulas": 33,
+    "ocorrencias": 33,
+    "sem_data": 0,
+    "elegivel_para_variante": true,
+    "sha256_identidades_ambito": "734fea868a4b07c1eeab1b3d5db5788d84d09a10ca9d40562ccc9f89bfe334e9",
+    "representacoes_planeadas_por_variante": 33
+  },
+  "indeterminado": {
+    "versao": "https://example.org/ads/iscte#versaohorario-csv-iscte-2022-2023-indeterminado-original",
+    "horario": "https://example.org/ads/iscte#horario-csv-iscte-2022-2023-indeterminado",
+    "ano_letivo": "2022/2023",
+    "semestre": null,
+    "aulas": 137,
+    "ocorrencias": 137,
+    "sem_data": 16,
+    "elegivel_para_variante": false,
+    "sha256_identidades_ambito": "dc47d98c7f1fd259ef0364a59beb663fd432a64af85527fb601a028e6e8fc6b1"
+  },
+  "ocorrencias_distintas": 26019
+}
+Segundos: 17.268

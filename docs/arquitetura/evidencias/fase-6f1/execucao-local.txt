@@ -1,0 +1,17 @@
+Fase 6F.1 — execução Windows/Fuseki comunicada pelo operador
+Comando: python scripts\verificar_fase_6.py --ambito s2 --ciclo
+Origem exclusivamente de leitura: 3030/ads; destino isolado 3031/ads-test-6b.
+Resumo transcrito do resultado:
+- Origem: 636365 triplos, 26019 ocorrências permanentes.
+- SHA-256 sem nós anónimos: 18822144ca490ecc5b5e214b650a5752ee93323789d3c6207532e1577bf01871.
+- 786 triplos com nós anónimos; digest: 44277853407189524610084243661321424183991730209392895169666691117969882321011802.
+- Cópia final: 636897 triplos, 26052 representações.
+- Variante: 33 aulas; uma ocorrência alterada, 32 iguais; estado em-vigor.
+- Criação 1.873 s, comparação inicial 0.301 s, edição e comparação 0.546 s, ciclo e avaliação 7.562 s.
+- R01: 8 conformes, 0 violações, 25 indeterminados, 0 não aplicáveis.
+- R07: 33 conformes, 0 violações, 0 indeterminados, 0 não aplicáveis.
+- Maior query: 394589 bytes; maior update: 396116 bytes.
+- Tempo integral: 185.79 s. Originais e histórico de avaliações preservados; zero escritas em /ads.
+- Regressão direcionada: Ran 7 tests in 9.457s; OK.
+- Avisos RDFLib/NTSerializer não bloquearam os testes.
+- Estado Git: ficheiros previstos 6A–6F.1 por publicar.

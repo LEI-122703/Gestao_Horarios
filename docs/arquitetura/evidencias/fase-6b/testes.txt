@@ -1,0 +1,22 @@
+test_author_conflict (test_servicos_variantes.VariantTests.test_author_conflict) ... ok
+test_collision (test_servicos_variantes.VariantTests.test_collision) ... ok
+test_concurrent_new_member (test_servicos_variantes.VariantTests.test_concurrent_new_member) ... ok
+test_concurrent_removed_value (test_servicos_variantes.VariantTests.test_concurrent_removed_value) ... ok
+test_concurrent_value (test_servicos_variantes.VariantTests.test_concurrent_value) ... ok
+test_create_complete (test_servicos_variantes.VariantTests.test_create_complete) ... ok
+test_denial_before_query (test_servicos_variantes.VariantTests.test_denial_before_query) ... ok
+test_facade (test_servicos_variantes.VariantTests.test_facade) ... ok
+test_failure_no_retry (test_servicos_variantes.VariantTests.test_failure_no_retry) ... ok
+test_historical_sample (test_servicos_variantes.VariantTests.test_historical_sample) ... ok
+test_invalid_name_or_origin (test_servicos_variantes.VariantTests.test_invalid_name_or_origin) ... ok
+test_isolated_demo_and_refusal (test_servicos_variantes.VariantTests.test_isolated_demo_and_refusal) ... ok
+test_isolated_endpoint (test_servicos_variantes.VariantTests.test_isolated_endpoint) ... ok
+test_no_copy_derived (test_servicos_variantes.VariantTests.test_no_copy_derived) ... ok
+test_post_commit_failure (test_servicos_variantes.VariantTests.test_post_commit_failure) ... ok
+test_recheck_session (test_servicos_variantes.VariantTests.test_recheck_session) ... ok
+test_two_authors_and_reuse (test_servicos_variantes.VariantTests.test_two_authors_and_reuse) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 16.985s
+
+OK
