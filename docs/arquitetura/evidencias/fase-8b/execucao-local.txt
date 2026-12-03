@@ -1,0 +1,10 @@
+Resumo do terminal do operador (Windows; não é transcrição integral).
+Correção da auditoria 8B: 2 testes aprovados, 23.386 s.
+Destino 3031, inspeção somente leitura, dados exclusivamente sintéticos.
+Equivalente: true; modo: reconstrucao-fixture-equivalencia-rdf.
+Diferenças de representação bruta: 8; ausentes: 0; inesperados: 0.
+2 pedidos; 1 aplicado, 1 rejeitado; 4 análises, 7 eventos;
+1 versão em vigor, 1 ocorrência permanente, 4 representações.
+Sala e evidência: true. Prova de aplicação: true. Erro de prova: null.
+Diagnósticos pedidos: []; diagnósticos versões: []; estado confirmado: true.
+git diff HEAD -- data/ ontology/: vazio; avisos LF/CRLF e depreciação RDFLib.

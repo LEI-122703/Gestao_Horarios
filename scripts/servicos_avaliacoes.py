@@ -118,6 +118,26 @@ class Avaliacoes:
         states={(r.tipo,r.estado) for r in self.source.select(q)}
         if states=={(ads['tipo-original-importada'],ARQUIVADA)}:
             return None  # preserve the historical publication contract
+        if len(states)==1 and next(iter(states))[0]==ads['tipo-alteracao-aprovada']:
+            if next(iter(states))[1] not in {VIGOR,ARQUIVADA}: raise NaoAutorizado('Alteração aprovada não é imutável.')
+            from .servicos_decisao_pedidos import AUD as A8, REG as R8, content_hash, read_request
+            from .servicos_variantes import snapshot
+            from .servicos_atualizacao import iri, term
+            rows=[]
+            for row in self.source.select(f'SELECT ?e ?d WHERE {{ GRAPH {term(R8)} {{ ?e a {term(A8.Aplicacao)}; {term(A8.dados)} ?d }} }}'):
+                data=json.loads(str(row.d))
+                if data.get('versao')==str(version): rows.append((str(row.e),data))
+            if len(rows)!=1: raise ValueError('Prova de aplicação ausente ou ambígua.')
+            event,data=rows[0]; request=read_request(self.source,iri(data['pedido']))[0]
+            if request['estado']!='aplicado' or request['versao_resultante']!=str(version) or request['versao_base_aplicacao']!=data['base'] or request['historico'][-1]['evento']!=event or request['historico'][-1]['autor']!=data['ator'] or data['evento']!=event or content_hash(snapshot(self.source,version))!=data['conteudo_sha256'] or content_hash(snapshot(self.source,iri(data['base'])))!=data['base_sha256']:
+                raise ValueError('Conteúdo da alteração não corresponde à aplicação registada.')
+            from .servicos_atualizacao import state
+            from .bases_variantes import prop
+            meta=state(self.source,{'base':f'{term(version)} {prop("derivaDeVersao","originaVersao")} ?v','autor':f'{term(version)} {prop("criadaPor","criouVersao")} ?v'})
+            if meta!={'base':{iri(data['base'])},'autor':{iri(data['ator'])}}: raise ValueError('Metadados da aplicação divergentes.')
+            origin,h=root(self.source,version)
+            diff=compare(self.source,str(origin),str(version),limite=1)
+            return (str(origin),diff['sha256_direita'],diff['sha256_esquerda'])
         if len(states)!=1 or next(iter(states))[0]!=ads['tipo-variante-proposta'] or next(iter(states))[1] not in {PROPOSTA,VIGOR,ARQUIVADA}:
             raise NaoAutorizado('Só se avaliam originais arquivados ou variantes submetidas e não editáveis.')
         origin,horario=root(self.source,version)

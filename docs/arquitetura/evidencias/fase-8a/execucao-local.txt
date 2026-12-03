@@ -1,0 +1,7 @@
+Resumo do terminal do operador (Windows; não é transcrição integral).
+20 testes test_servicos_pedidos.py: OK, 25.717 s.
+2 testes test_desempenho_projecoes.py: OK, 0.163 s.
+Fuseki isolado 3031: dados sintéticos; 2 pedidos, 1 pendente, 1 cancelado,
+2 autores, 3 eventos, 4 recusas; paginação confirmada; horários preservados.
+Diagnósticos de pedidos: 0. Diagnósticos de versões: 0.
+git diff HEAD -- data/ ontology/: vazio. Avisos LF/CRLF e depreciação RDFLib.

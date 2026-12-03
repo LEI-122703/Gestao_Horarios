@@ -210,3 +210,39 @@ comparação persistida, preservando a referência histórica e avaliações
 A autorização para comparar não concede autorização para publicar.
 Continuam a aplicar-se os limites de concorrência, proteção de ficheiros
 e segurança do endpoint descritos em 7E.
+
+## Fase 8A — Pedidos de alteração de sala
+
+O serviço autenticado de pedidos está disponível na fachada: submissão de uma
+ocorrência da versão em vigor, detalhe, lista paginada e cancelamento pelo autor
+com ETag. Utilizadores comuns consultam apenas os próprios pedidos por decisão
+conservadora de privacidade; responsáveis consultam todos. Mantêm-se as ações
+SUBMETER/CANCELAR e a separação do administrador. Não se aprovam nem aplicam
+pedidos nesta etapa. Contrato, histórico e limites em
+[gestão operacional dos pedidos](gestao_operacional_pedidos.md).
+
+### Fase 8B — decisões e aplicação de mudanças de sala
+
+A ação `DECIDIR` permite iniciar a análise de um pedido pendente e decidir
+um pedido em análise, apenas por responsável autenticado. `APLICAR` exige
+estado aprovado. A fachada fornece `analisar_pedido`, `analises_pedido`,
+`decidir_pedido` e `aplicar_pedido`; a consulta das análises obedece à mesma
+visibilidade do pedido. A decisão de aprovação não altera a ocupação até à
+aplicação, que revalida o estado atual, preserva a identidade das ocorrências
+e cria uma versão descendente. A publicação de propostas sobre uma alteração
+aprovada em vigor é recusada até existir reconciliação explícita.
+O papel materializado em RDF é histórico; as permissões atuais provêm de SQLite.
+Ver [gestão operacional de pedidos](gestao_operacional_pedidos.md).
+
+### Encerramento da Fase 8
+
+A auditoria 8C confirmou a fachada autenticada de pedidos com dados históricos
+em TDB2 isolado: submissão, análise, decisão, revalidação, aplicação, duas
+recusas e avaliação publicada da versão resultante. Uma alteração em 33 aulas,
+originais e histórico 4F preservados, zero escritas em `/ads`, zero diagnósticos
+nos validadores. Regressão integral 491/491. As decisões são de contas sintéticas,
+não atos institucionais. Mantêm-se a visibilidade restrita, as guardas de
+concorrência e as limitações operacionais da [gestão de pedidos](gestao_operacional_pedidos.md).
+A interface web ainda não foi implementada; autenticação, autorização do lado
+servidor, proteção CSRF, gestão segura de sessões e tratamento de escritas
+incertas devem ser preservados na integração.

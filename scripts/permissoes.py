@@ -70,6 +70,6 @@ def permitido(principal, acao, recurso=None):
         if acao == Acao.PUBLICAR:
             return recurso.estado == 'proposta'
         if acao == Acao.DECIDIR:
-            return recurso.estado == 'pendente'
+            return recurso.estado in ('pendente','em-analise')
         return recurso.estado == 'aprovado'
     return acao in COMUNS or acao in GESTAO

@@ -100,3 +100,13 @@ disponíveis na sua localização original.
 - Fase 7F — [testes da auditoria](fase-7f/testes.txt), [regressão dirigida](fase-7f/regressao.txt), [reconciliação histórica offline](fase-7f/reconciliacao.txt): preparação da auditoria de duas propostas completas; execução Fuseki real e regressão integral pendentes.
 
 - Fase 7F — [execução local final](fase-7f/execucao-local.txt): sete testes específicos (33,835 s), comparação de duas propostas completas no Fuseki isolado (2847,123 s), cobertura comum R01 de 91,415529%, pontuações A 85,873889/B 85,878121, originais e avaliações históricas preservados, zero escritas em `/ads`; regressão integral 444/444 (1431,101 s).
+
+- Fase 8A — [testes de pedidos](fase-8a/testes.txt), [equivalência das otimizações](fase-8a/equivalencia.txt), [regressão direcionada](fase-8a/regressao.txt) e [medição offline](fase-8a/desempenho.txt). Validação no Fuseki Windows pendente.
+
+- `fase-8a/execucao-local.txt`: resumo da validação do operador.
+- `fase-8b/`: testes de análise, decisão, aplicação, regressões e cenário integrado.
+
+- Fase 8B — [validação local da correção](fase-8b/execucao-local.txt): dois testes aprovados, inspeção somente de leitura, equivalência RDF confirmada (oito diferenças de representação; zero ausentes e zero inesperados); zero diagnósticos.
+- Fase 8C — [testes da auditoria](fase-8c/testes.txt), [seleção histórica offline](fase-8c/reconciliacao.txt): ciclo integrado de mudança de sala preparado para s2. Execução Fuseki e regressão integral pendentes.
+
+- Fase 8C — [execução local final](fase-8c/execucao-local.txt): quatro testes específicos (35,805 s), auditoria histórica s2 (324,093 s), uma mudança em 33 aulas, zero diagnósticos e zero escritas no original; regressão 491/491 (1727,754 s), incluindo os vinte testes mais lentos.

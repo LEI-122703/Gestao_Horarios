@@ -55,12 +55,17 @@ def capture(source,v):
         if node==r:
             require(m['kind']=={ORIGINAL} and m['estado']=={ARQUIVADA} and not m['origem'],'Original incoerente.')
         else:
-            require(m['kind']=={PROPOSAL} and m['origem']=={r} and len(m['autor'])==1,'Variante incompatível.')
+            if m['kind']=={ADS['tipo-alteracao-aprovada']}:
+                require(m['estado']<={VIGOR,ARQUIVADA} and root(source,node)==(r,h),'Alteração aprovada incompatível.')
+            else:
+                require(m['kind']=={PROPOSAL} and m['origem']=={r},'Variante incompatível.')
+            require(len(m['autor'])==1,'Autor ambíguo.')
             author=next(iter(m['autor']))
             require(source.ask(f'ASK {{ {term(author)} a {term(ADS.Pessoa)} }}'),'Autor inválido.')
         if m['estado']=={VIGOR}: active.append(node)
         if node==v: target=m
     require(len(active)<=1,'Mais de uma versão em vigor.')
+    require(target is not None and target['kind']=={PROPOSAL},'Só propostas de utilizador usam este ciclo.')
     rows=snapshot(source,v); original=snapshot(source,r)
     a=project(source,v,base,rows=rows); b=project(source,r,base,rows=original)
     require(rows==snapshot(source,v) and original==snapshot(source,r),'Projeção alterada durante leitura.')
@@ -97,6 +102,8 @@ class CicloVersoes:
         old,new=(PROPOSTA,VIGOR) if publish else (DRAFT,PROPOSTA)
         replaced=active[0] if publish and active else None
         if replaced==v: raise ConflitoAtualizacao('Versão já em vigor.')
+        if replaced is not None and self.source.ask(f'ASK {{ {term(replaced)} {term(ADS.tipoVersao)} {term(ADS["tipo-alteracao-aprovada"])} }}'):
+            raise ConflitoAtualizacao('Publicação de proposta sobre alteração aprovada exige reconciliação explícita; não anular pedidos aplicados.')
         changes=[(v,old,new)]+([(replaced,VIGOR,ARQUIVADA)] if replaced else [])
         event=AUD['evento-'+uuid4().hex]
         payload={'ator':p.pessoa,'acao':action.value,'versao':str(v),'horario':data['horario'],

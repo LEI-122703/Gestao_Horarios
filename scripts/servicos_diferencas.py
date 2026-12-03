@@ -2,6 +2,7 @@
 Leitura de versões do mesmo original semestral; não altera o RDF.
 """
 from collections import defaultdict
+from functools import lru_cache
 import json
 from rdflib import RDF, URIRef
 if __package__:
@@ -23,20 +24,28 @@ FIELDS=sorted(PROPS-{ADS.pertenceAVersao,ADS.representaOcorrencia},key=str)
 MUTABLE={ADS[x] for x in ('ocorreEm','horaInicio','horaFim','lecionadaPor','caracteristicaReal','lotacaoReportada')}
 
 def root(source,v):
-    m=meta(source,v,{'tipo':term(RDF.type),'kind':prop('tipoVersao'),'estado':prop('estadoVersao'),
+    seen=set(); h=None; cursor=v
+    while True:
+        require(cursor not in seen and len(seen)<100,'Derivação cíclica ou demasiado longa.'); seen.add(cursor)
+        m=meta(source,cursor,{'tipo':term(RDF.type),'kind':prop('tipoVersao'),'estado':prop('estadoVersao'),
                      'horario':prop('versaoDe','temVersao'),'origem':prop('derivaDeVersao','originaVersao'),
                      'autor':prop('criadaPor','criouVersao')})
-    require(ADS.VersaoHorario in m['tipo'],'Versão inexistente ou sem tipo.')
-    h=single(m['horario'],'Horário')
-    st=single(m['estado'],'Estado'); require(st in STATES,'Estado inválido.')
-    if m['kind']=={ORIGINAL}:
-        require(not m['origem'] and st==ADS['estado-arquivada'],'Original incoerente.')
-        return v,h
-    require(m['kind']=={PROPOSAL},'Tipo de variante não suportado.')
-    parent=single(m['origem'],'Origem'); require(parent!=v,'Autoderivação.')
-    author=single(m['autor'],'Autor')
-    require(source.ask(f'ASK {{ {term(author)} a {term(ADS.Pessoa)} }}'),'Autor sem tipo Pessoa.')
-    return parent,h
+        require(ADS.VersaoHorario in m['tipo'],'Versão inexistente ou sem tipo.')
+        schedule=single(m['horario'],'Horário'); h=schedule if h is None else h
+        require(schedule==h,'Derivação entre horários.')
+        st=single(m['estado'],'Estado'); require(st in STATES,'Estado inválido.')
+        if m['kind']=={ORIGINAL}:
+            require(not m['origem'] and st==ADS['estado-arquivada'],'Original incoerente.')
+            return cursor,h
+        approved=m['kind']=={ADS['tipo-alteracao-aprovada']}
+        require(m['kind']=={PROPOSAL} or approved,'Tipo de variante não suportado.')
+        if approved: require(st in {ADS['estado-em-vigor'],ADS['estado-arquivada']},'Estado de alteração aprovada inválido.')
+        author=single(m['autor'],'Autor')
+        require(source.ask(f'ASK {{ {term(author)} a {term(ADS.Pessoa)} }}'),'Autor sem tipo Pessoa.')
+        parent=single(m['origem'],'Origem'); require(parent!=cursor,'Autoderivação.')
+        if not approved:
+            require(source.ask(f'ASK {{ {term(parent)} {term(ADS.tipoVersao)} {term(ORIGINAL)} }}'),'Proposta não deriva diretamente do original.')
+        cursor=parent
 
 
 def value_set(terms):
@@ -49,12 +58,18 @@ def project(source,v,base,*,rows=None):
     for a,p,o in (snapshot(source,v) if rows is None else rows): by[a][p].add(o)
     expected={m.aula:m.ocorrencia for m in base.membros} if v==base.versao else {a:o for o,_,a in plan(base,v)}
     require(set(by)==set(expected),'Conjunto de representações incompatível com o original.')
+    # Cache estritamente local à projeção: termos repetidos (salas, turmas,
+    # horários) não precisam de nova serialização canónica em cada aula.
+    # Guardar apenas texto imutável; cada resultado mantém listas independentes.
+    @lru_cache(maxsize=8192)
+    def encoded(terms):
+        return tuple(sorted({canonical(term_key(t)) for t in terms}))
     result={}
     for a,o in expected.items():
         d=by[a]
         require(ADS.Aula in d[RDF.type] and d[ADS.pertenceAVersao]=={v} and d[ADS.representaOcorrencia]=={o}
                 and d[ADS.pertenceAHorario]=={base.horario} and d[ADS.emSemestre]=={base.semestre},'Identidade ou âmbito incoerente.')
-        result[str(o)]={'aula':str(a),'campos':{str(p).split('#')[-1]:value_set(d[p]) for p in FIELDS}}
+        result[str(o)]={'aula':str(a),'campos':{str(p).split('#')[-1]:[json.loads(k) for k in encoded(frozenset(d[p]))] for p in FIELDS}}
     return result
 
 

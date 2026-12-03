@@ -28,6 +28,8 @@ class ServicosAutorizados:
         self._avaliacoes=Avaliacoes(contas,source,root=avaliacoes_root,catalog=catalogo)
         self._quality_roots=(avaliacoes_root,politicas_root)
         self._qualidade=None
+        self._pedidos=None
+        self._catalogo_pedidos=catalogo
 
     def consultar(self,token,kind,*,filtros=None,pagina=1,limite=50,total=False):
         self.contas.exigir(token,Acao.CONSULTAR)
@@ -99,3 +101,34 @@ class ServicosAutorizados:
 
     def relatorio_qualidade(self,token,ident):
         return self._quality().relatorio(token,ident)
+
+    def _requests(self):
+        if self._pedidos is None:
+            if not __package__: raise RuntimeError("Importar serviços pelo pacote scripts.")
+            from .servicos_decisao_pedidos import DecisaoPedidos
+            self._pedidos=DecisaoPedidos(self.contas,self.source,catalog=self._catalogo_pedidos)
+        return self._pedidos
+
+    def submeter_pedido(self,token,versao,aula,*,motivo,sala_pretendida=None):
+        return self._requests().submeter(token,versao,aula,motivo=motivo,sala_pretendida=sala_pretendida)
+
+    def consultar_pedido(self,token,pedido):
+        return self._requests().obter(token,pedido)
+
+    def listar_pedidos(self,token,*,estado=None,meus=False,pagina=1,limite=50):
+        return self._requests().listar(token,estado=estado,meus=meus,pagina=pagina,limite=limite)
+
+    def cancelar_pedido(self,token,pedido,*,etag,motivo):
+        return self._requests().cancelar(token,pedido,etag=etag,motivo=motivo)
+
+    def analisar_pedido(self,token,pedido,*,etag):
+        return self._requests().analisar(token,pedido,etag=etag)
+
+    def decidir_pedido(self,token,pedido,*,etag,aprovar,sala=None,motivo):
+        return self._requests().decidir(token,pedido,etag=etag,aprovar=aprovar,sala=sala,motivo=motivo)
+
+    def aplicar_pedido(self,token,pedido,*,etag):
+        return self._requests().aplicar(token,pedido,etag=etag)
+
+    def analises_pedido(self,token,pedido):
+        return self._requests().analises(token,pedido)

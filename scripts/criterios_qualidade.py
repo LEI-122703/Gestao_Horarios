@@ -1,4 +1,5 @@
 """7A: contrato de métricas por ocorrência. Sem persistência nem ranking."""
+from collections import Counter
 from dataclasses import dataclass
 from fractions import Fraction
 from types import MappingProxyType
@@ -27,7 +28,8 @@ class Metrica:
         return frozenset(o for o, s in self.estados.items() if s == estado)
 
     def resumo(self):
-        c,v,i,n,f = (len(self.conjunto(s)) for s in (C,V,I,N,SEM_RESULTADO))
+        counts=Counter(self.estados.values())
+        c,v,i,n,f = (counts[s] for s in (C,V,I,N,SEM_RESULTADO))
         elegiveis = c+v+i+f
         avaliadas = c+v
         taxa = Fraction(100*v, avaliadas) if avaliadas else None

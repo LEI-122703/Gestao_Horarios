@@ -1,0 +1,24 @@
+test_after_commit_divergence_is_uncertain (test_decisao_pedidos.DecisionTests.test_after_commit_divergence_is_uncertain) ... ok
+test_ambiguous_occupancy (test_decisao_pedidos.DecisionTests.test_ambiguous_occupancy) ... ok
+test_analysis_tamper (test_decisao_pedidos.DecisionTests.test_analysis_tamper) ... ok
+test_capacity_blocks (test_decisao_pedidos.DecisionTests.test_capacity_blocks) ... ok
+test_complete_and_preservation (test_decisao_pedidos.DecisionTests.test_complete_and_preservation) ... ok
+test_concurrent_reference (test_decisao_pedidos.DecisionTests.test_concurrent_reference) ... ok
+test_demo (test_decisao_pedidos.DecisionTests.test_demo) ... ok
+test_forced_stage_and_proof (test_decisao_pedidos.DecisionTests.test_forced_stage_and_proof) ... ok
+test_manager_identity_reuse (test_decisao_pedidos.DecisionTests.test_manager_identity_reuse) ... ok
+test_no_retry (test_decisao_pedidos.DecisionTests.test_no_retry) ... ok
+test_occupied_and_adjacent (test_decisao_pedidos.DecisionTests.test_occupied_and_adjacent) ... ok
+test_permission_and_stale (test_decisao_pedidos.DecisionTests.test_permission_and_stale) ... ok
+test_rebase_preserves_unaffected_occurrence (test_decisao_pedidos.DecisionTests.test_rebase_preserves_unaffected_occurrence) ... ok
+test_reject (test_decisao_pedidos.DecisionTests.test_reject) ... ok
+test_reject_stale_analysis (test_decisao_pedidos.DecisionTests.test_reject_stale_analysis) ... ok
+test_revalidate_after_approval (test_decisao_pedidos.DecisionTests.test_revalidate_after_approval) ... ok
+test_second_request_not_reapplied (test_decisao_pedidos.DecisionTests.test_second_request_not_reapplied) ... ok
+test_subsequent_proposal_after_application (test_decisao_pedidos.DecisionTests.test_subsequent_proposal_after_application) ... ok
+test_unknown_suitability (test_decisao_pedidos.DecisionTests.test_unknown_suitability) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 103.259s
+
+OK

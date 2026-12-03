@@ -103,6 +103,11 @@ def actor_triples(actor):
             (actor,ADS.identificadorPessoa,Literal(str(actor).split('#')[-1],datatype=XSD.string))}
 
 
+def compatible_actor(actor, rows):
+    expected=actor_triples(actor)
+    return equivalent(rows,expected) or equivalent(rows,expected|{(actor,RDF.type,ADS.ResponsavelHorario)})
+
+
 def create_rows(base,mapping,rows,target,actor,label,code,instant):
     by=defaultdict(lambda:defaultdict(set))
     for a,p,o in rows: by[a][p].add(o)
@@ -152,7 +157,7 @@ class Variantes:
         event=AUD['evento-'+uuid4().hex]; instant=datetime.now(timezone.utc).isoformat()
         new=create_rows(base,mapping,rows,target,actor,nome.strip(),code,instant)
         author=actor_triples(actor); current=outgoing(self.source,{actor})
-        if current and not equivalent(current,author): raise BaseInvalida('IRI de autor já utilizado com dados incompatíveis.')
+        if current and not compatible_actor(actor,current): raise BaseInvalida('IRI de autor já utilizado com dados incompatíveis.')
         stage=None
         if needs_stage(rows):
             stage=Stage(self.source)
@@ -165,7 +170,7 @@ class Variantes:
                    f'FILTER NOT EXISTS {{ ?other {term(ADS.identificadorVersao)} ?code . FILTER(STR(?code)={term(Literal(code))}) }}',collision_guard({event} if stage else nodes|{event}|({actor} if not current else set()),excluded=stage.graphs if stage else (),subjects_graph=new_graph if stage else None)]
         if current:
             author_ps={'pessoa':f'{term(actor)} {term(RDF.type)} ?v','id':f'{term(actor)} {term(ADS.identificadorPessoa)} ?v'}
-            guards+=exact_guards(author_ps,{'pessoa':{ADS.Pessoa,OWL.NamedIndividual},'id':{o for s,p,o in current if p==ADS.identificadorPessoa}})
+            guards+=exact_guards(author_ps,{'pessoa':{o for s,p,o in current if p==RDF.type},'id':{o for s,p,o in current if p==ADS.identificadorPessoa}})
             guards.append(f'FILTER NOT EXISTS {{ {term(actor)} ?ap ?ao . FILTER(?ap NOT IN ({term(RDF.type)},{term(ADS.identificadorPessoa)})) }}')
         payload={'ator':str(actor),'acao':Acao.PROPOR.value,'origem':str(v),'versao':str(target),
                  'instante':instant,'aulas':len(mapping),'sha256_base':base.sha256,
@@ -191,7 +196,7 @@ class Variantes:
                 if not self.source.ask('ASK { '+' '.join(checks)+' }'): raise EscritaIncerta('Conteúdo divergente após criação.')
             elif not equivalent(outgoing(self.source,nodes),new) or snapshot(self.source,v)!=rows:
                 raise EscritaIncerta('Conteúdo divergente após criação.')
-            if not equivalent(outgoing(self.source,{actor}),author): raise EscritaIncerta('Autor divergente após criação.')
+            if not equivalent(outgoing(self.source,{actor}),current or author): raise EscritaIncerta('Autor divergente após criação.')
             if inspect(self.source,v)!=base: raise EscritaIncerta('Base divergente após criação.')
             if stage: stage.clean()
         except ConflitoAtualizacao: raise

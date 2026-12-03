@@ -1,0 +1,670 @@
+Ambiente de desenvolvimento: Python 3.13.5, RDFLib 7.5.0; não é execução Windows/Fuseki.
+
+=== test_servicos_diferencas.py ===
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/graph.py:1721: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  query_graph = self.default_context.identifier
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:173: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  IRIREF.setParseAction(lambda x: rdflib.URIRef(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:129: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+  self.setName(name)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:130: PyparsingDeprecationWarning: 'addParseAction' deprecated - use 'add_parse_action'
+  self.addParseAction(self.postParse2)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:212: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  PNAME_NS = Optional(Param("prefix", PN_PREFIX)) + Suppress(":").leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:245: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  PNAME_LN = PNAME_NS + Param("localname", PN_LOCAL.leaveWhitespace())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:252: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BLANK_NODE_LABEL.setParseAction(lambda x: rdflib.BNode(x[0][2:]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:273: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.integer))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:281: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DECIMAL.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.decimal))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:286: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DOUBLE.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.double))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:290: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  INTEGER_POSITIVE = Suppress("+") + INTEGER.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:291: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER_POSITIVE.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:296: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DECIMAL_POSITIVE = Suppress("+") + DECIMAL.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:299: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DOUBLE_POSITIVE = Suppress("+") + DOUBLE.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:302: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  INTEGER_NEGATIVE = Suppress("-") + INTEGER.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:303: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:306: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DECIMAL_NEGATIVE = Suppress("-") + DECIMAL.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:307: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DECIMAL_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:310: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DOUBLE_NEGATIVE = Suppress("-") + DOUBLE.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:311: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DOUBLE_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:321: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL_LONG1.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:329: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL_LONG2.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:338: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL1.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:347: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL2.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:353: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  NIL.setParseAction(lambda x: rdflib.RDF.nil)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:360: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  ANON.setParseAction(lambda x: rdflib.BNode())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:364: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  A.setParseAction(lambda x: rdflib.RDF.type)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:239: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+  self.setName(name)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:380: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  Var.setParseAction(lambda x: rdflib.term.Variable(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:397: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  Param("lang", LANGTAG.leaveWhitespace())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:398: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  | Literal("^^").leaveWhitespace() + Param("datatype", iri).leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:417: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BooleanLiteral = Keyword("true").setParseAction(lambda: rdflib.Literal(True)) | Keyword(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:419: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  ).setParseAction(lambda: rdflib.Literal(False))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:505: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  Param("part", PathPrimary) + Optional(Param("mod", PathMod.leaveWhitespace())),
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:545: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  Collection.setParseAction(expandCollection)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:549: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  CollectionPath.setParseAction(expandCollection)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:576: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BlankNodePropertyList.setParseAction(expandBNodeTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:582: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BlankNodePropertyListPath.setParseAction(expandBNodeTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:592: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  TriplesSameSubject.setParseAction(expandTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:632: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  TriplesSameSubjectPath.setParseAction(expandTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:657: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+  ExpressionList = NIL | Group(Suppress("(") + delimitedList(Expression) + Suppress(")"))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:1018: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+  + delimitedList(ParamList("expr", Expression))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:1553: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  return Query.parseString(q, parseAll=True)
+/opt/pyvenv/lib/python3.13/site-packages/pyparsing/util.py:466: PyparsingDeprecationWarning: 'parseAll' argument is deprecated, use 'parse_all'
+  return fn(self, *args, **kwargs)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/graph.py:2329: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  context = self.default_context
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/evaluate.py:233: DeprecationWarning: Dataset.contexts is deprecated, use Dataset.graphs instead.
+  for graph in ctx.dataset.contexts():
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/evaluate.py:235: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  if graph == ctx.dataset.default_context:
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/graph.py:1781: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  query_graph = self.default_context.identifier
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:1564: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  return UpdateUnit.parseString(q, parseAll=True)[0]
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/update.py:186: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  dg = ctx.graph if type(ctx.graph) is Graph else ctx.dataset.default_context
+test_ambiguous_occurrence_and_parent (test_servicos_diferencas.DifferenceTests.test_ambiguous_occurrence_and_parent) ... ok
+test_auth_and_invalid_input (test_servicos_diferencas.DifferenceTests.test_auth_and_invalid_input) ... ok
+test_changes_pagination_and_direction (test_servicos_diferencas.DifferenceTests.test_changes_pagination_and_direction) ... ok
+test_demo_and_nonempty_guard (test_servicos_diferencas.DifferenceTests.test_demo_and_nonempty_guard) ... ok
+test_equal_and_read_only (test_servicos_diferencas.DifferenceTests.test_equal_and_read_only) ... ok
+test_immutable_and_membership (test_servicos_diferencas.DifferenceTests.test_immutable_and_membership) ... ok
+test_inverse_and_missing (test_servicos_diferencas.DifferenceTests.test_inverse_and_missing) ... ok
+test_original_and_hash (test_servicos_diferencas.DifferenceTests.test_original_and_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 9.936s
+
+OK
+=== test_servicos_ciclo_versoes.py ===
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/graph.py:1721: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  query_graph = self.default_context.identifier
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:173: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  IRIREF.setParseAction(lambda x: rdflib.URIRef(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:129: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+  self.setName(name)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:130: PyparsingDeprecationWarning: 'addParseAction' deprecated - use 'add_parse_action'
+  self.addParseAction(self.postParse2)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:212: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  PNAME_NS = Optional(Param("prefix", PN_PREFIX)) + Suppress(":").leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:245: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  PNAME_LN = PNAME_NS + Param("localname", PN_LOCAL.leaveWhitespace())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:252: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BLANK_NODE_LABEL.setParseAction(lambda x: rdflib.BNode(x[0][2:]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:273: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.integer))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:281: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DECIMAL.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.decimal))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:286: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DOUBLE.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.double))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:290: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  INTEGER_POSITIVE = Suppress("+") + INTEGER.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:291: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER_POSITIVE.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:296: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DECIMAL_POSITIVE = Suppress("+") + DECIMAL.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:299: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DOUBLE_POSITIVE = Suppress("+") + DOUBLE.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:302: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  INTEGER_NEGATIVE = Suppress("-") + INTEGER.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:303: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:306: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DECIMAL_NEGATIVE = Suppress("-") + DECIMAL.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:307: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DECIMAL_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:310: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DOUBLE_NEGATIVE = Suppress("-") + DOUBLE.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:311: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DOUBLE_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:321: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL_LONG1.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:329: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL_LONG2.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:338: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL1.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:347: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL2.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:353: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  NIL.setParseAction(lambda x: rdflib.RDF.nil)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:360: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  ANON.setParseAction(lambda x: rdflib.BNode())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:364: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  A.setParseAction(lambda x: rdflib.RDF.type)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:239: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+  self.setName(name)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:380: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  Var.setParseAction(lambda x: rdflib.term.Variable(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:397: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  Param("lang", LANGTAG.leaveWhitespace())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:398: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  | Literal("^^").leaveWhitespace() + Param("datatype", iri).leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:417: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BooleanLiteral = Keyword("true").setParseAction(lambda: rdflib.Literal(True)) | Keyword(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:419: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  ).setParseAction(lambda: rdflib.Literal(False))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:505: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  Param("part", PathPrimary) + Optional(Param("mod", PathMod.leaveWhitespace())),
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:545: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  Collection.setParseAction(expandCollection)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:549: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  CollectionPath.setParseAction(expandCollection)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:576: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BlankNodePropertyList.setParseAction(expandBNodeTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:582: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BlankNodePropertyListPath.setParseAction(expandBNodeTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:592: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  TriplesSameSubject.setParseAction(expandTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:632: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  TriplesSameSubjectPath.setParseAction(expandTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:657: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+  ExpressionList = NIL | Group(Suppress("(") + delimitedList(Expression) + Suppress(")"))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:1018: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+  + delimitedList(ParamList("expr", Expression))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:1553: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  return Query.parseString(q, parseAll=True)
+/opt/pyvenv/lib/python3.13/site-packages/pyparsing/util.py:466: PyparsingDeprecationWarning: 'parseAll' argument is deprecated, use 'parse_all'
+  return fn(self, *args, **kwargs)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/graph.py:2329: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  context = self.default_context
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/evaluate.py:233: DeprecationWarning: Dataset.contexts is deprecated, use Dataset.graphs instead.
+  for graph in ctx.dataset.contexts():
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/evaluate.py:235: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  if graph == ctx.dataset.default_context:
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/graph.py:1781: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  query_graph = self.default_context.identifier
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:1564: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  return UpdateUnit.parseString(q, parseAll=True)[0]
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/update.py:186: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  dg = ctx.graph if type(ctx.graph) is Graph else ctx.dataset.default_context
+test_concurrent_content (test_servicos_ciclo_versoes.LifecycleTests.test_concurrent_content) ... ok
+test_concurrent_state (test_servicos_ciclo_versoes.LifecycleTests.test_concurrent_state) ... ok
+test_demo_and_nonempty_guard (test_servicos_ciclo_versoes.LifecycleTests.test_demo_and_nonempty_guard) ... ok
+test_denial_and_original (test_servicos_ciclo_versoes.LifecycleTests.test_denial_and_original) ... ok
+test_failure_no_retry (test_servicos_ciclo_versoes.LifecycleTests.test_failure_no_retry) ... ok
+test_invalid_multiple_active_or_immutable (test_servicos_ciclo_versoes.LifecycleTests.test_invalid_multiple_active_or_immutable) ... ok
+test_publish_replaces_atomically (test_servicos_ciclo_versoes.LifecycleTests.test_publish_replaces_atomically) ... ok
+test_stale_active (test_servicos_ciclo_versoes.LifecycleTests.test_stale_active) ... ok
+test_stale_content (test_servicos_ciclo_versoes.LifecycleTests.test_stale_content) ... ok
+test_submit_freezes_and_preserves (test_servicos_ciclo_versoes.LifecycleTests.test_submit_freezes_and_preserves) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 53.456s
+
+OK
+=== test_criterios_qualidade.py ===
+test_absence_not_inferred (test_criterios_qualidade.QualityContractTests.test_absence_not_inferred) ... ok
+test_actual_motor (test_criterios_qualidade.QualityContractTests.test_actual_motor) ... ok
+test_catalogue (test_criterios_qualidade.QualityContractTests.test_catalogue) ... ok
+test_coverage_guard (test_criterios_qualidade.QualityContractTests.test_coverage_guard) ... ok
+test_deduplicate_and_precedence (test_criterios_qualidade.QualityContractTests.test_deduplicate_and_precedence) ... ok
+test_duplicate_identity (test_criterios_qualidade.QualityContractTests.test_duplicate_identity) ... ok
+test_fraction_and_nonapplicability (test_criterios_qualidade.QualityContractTests.test_fraction_and_nonapplicability) ... ok
+test_invalid_result (test_criterios_qualidade.QualityContractTests.test_invalid_result) ... ok
+test_missing_and_no_data (test_criterios_qualidade.QualityContractTests.test_missing_and_no_data) ... ok
+test_same_coverage_different_unknown (test_criterios_qualidade.QualityContractTests.test_same_coverage_different_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.156s
+
+OK
+=== test_politicas_qualidade.py ===
+test_applicability_and_population (test_politicas_qualidade.QualityPolicyTests.test_applicability_and_population) ... ok
+test_config_defensive_copy_and_metric_readonly (test_politicas_qualidade.QualityPolicyTests.test_config_defensive_copy_and_metric_readonly) ... ok
+test_empty_and_disjoint (test_politicas_qualidade.QualityPolicyTests.test_empty_and_disjoint) ... ok
+test_exact_fractions_and_missing_result (test_politicas_qualidade.QualityPolicyTests.test_exact_fractions_and_missing_result) ... ok
+test_examples (test_politicas_qualidade.QualityPolicyTests.test_examples) ... ok
+test_missing_and_invalid_metric (test_politicas_qualidade.QualityPolicyTests.test_missing_and_invalid_metric) ... ok
+test_nary_intersection_not_pairwise (test_politicas_qualidade.QualityPolicyTests.test_nary_intersection_not_pairwise) ... ok
+test_partial_exact_intersection_and_excluded_violation (test_politicas_qualidade.QualityPolicyTests.test_partial_exact_intersection_and_excluded_violation) ... ok
+test_revision_history (test_politicas_qualidade.QualityPolicyTests.test_revision_history) ... ok
+test_strict_complete (test_politicas_qualidade.QualityPolicyTests.test_strict_complete) ... ok
+test_tampering_gap_and_duplicate_json (test_politicas_qualidade.QualityPolicyTests.test_tampering_gap_and_duplicate_json) ... ok
+test_weight_validation (test_politicas_qualidade.QualityPolicyTests.test_weight_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.007s
+
+OK
+=== test_permissoes.py ===
+test_cancel_owner_pending (test_permissoes.PermissionTests.test_cancel_owner_pending) ... ok
+test_combined_roles (test_permissoes.PermissionTests.test_combined_roles) ... ok
+test_common_actions (test_permissoes.PermissionTests.test_common_actions) ... ok
+test_decision_and_application (test_permissoes.PermissionTests.test_decision_and_application) ... ok
+test_default_deny (test_permissoes.PermissionTests.test_default_deny) ... ok
+test_edit_owner_and_state (test_permissoes.PermissionTests.test_edit_owner_and_state) ... ok
+test_role_separation (test_permissoes.PermissionTests.test_role_separation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+=== test_pedidos_alteracao.py ===
+test_analise_e_alternativas_incluem_recomendacao_impacto_e_indeterminacao (test_pedidos_alteracao.CenariosPedidosTests.test_analise_e_alternativas_incluem_recomendacao_impacto_e_indeterminacao) ... ok
+test_aplicacao_preserva_origem_identidade_e_atributos (test_pedidos_alteracao.CenariosPedidosTests.test_aplicacao_preserva_origem_identidade_e_atributos) ... ok
+test_aplicacao_rejeita_sala_indeterminada_ou_revalidacao_anterior_a_decisao (test_pedidos_alteracao.CenariosPedidosTests.test_aplicacao_rejeita_sala_indeterminada_ou_revalidacao_anterior_a_decisao) ... ok
+test_desatualizacao_e_base_da_aplicacao (test_pedidos_alteracao.CenariosPedidosTests.test_desatualizacao_e_base_da_aplicacao) ... ok
+test_matriz_de_diagnosticos_dos_cenarios_invalidos (test_pedidos_alteracao.CenariosPedidosTests.test_matriz_de_diagnosticos_dos_cenarios_invalidos) ... ok
+test_ocorrencia_resultante_nao_pode_ser_substituida (test_pedidos_alteracao.CenariosPedidosTests.test_ocorrencia_resultante_nao_pode_ser_substituida) ... ok
+test_oito_cenarios_validos_e_compativeis_com_as_fases_anteriores (test_pedidos_alteracao.CenariosPedidosTests.test_oito_cenarios_validos_e_compativeis_com_as_fases_anteriores) ... ok
+test_pedido_exige_ocorrencia_e_origem_coerentes (test_pedidos_alteracao.CenariosPedidosTests.test_pedido_exige_ocorrencia_e_origem_coerentes) ... ok
+test_pedido_pendente_sem_sala_com_solicitante_que_e_pessoa (test_pedidos_alteracao.CenariosPedidosTests.test_pedido_pendente_sem_sala_com_solicitante_que_e_pessoa) ... ok
+test_rejeicao_e_cancelamento_preservam_historico_sem_resultado (test_pedidos_alteracao.CenariosPedidosTests.test_rejeicao_e_cancelamento_preservam_historico_sem_resultado) ... ok
+test_resultado_exige_nova_versao_derivada_no_mesmo_horario (test_pedidos_alteracao.CenariosPedidosTests.test_resultado_exige_nova_versao_derivada_no_mesmo_horario) ... ok
+test_dominios_contradominios_inversas_e_cardinalidades (test_pedidos_alteracao.ModeloPedidosTests.test_dominios_contradominios_inversas_e_cardinalidades) ... ok
+test_subclasse_e_migracao_sem_colisao_de_propriedades (test_pedidos_alteracao.ModeloPedidosTests.test_subclasse_e_migracao_sem_colisao_de_propriedades) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.932s
+
+OK
+=== test_comparar_qualidade.py ===
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/graph.py:1721: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  query_graph = self.default_context.identifier
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:173: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  IRIREF.setParseAction(lambda x: rdflib.URIRef(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:129: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+  self.setName(name)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:130: PyparsingDeprecationWarning: 'addParseAction' deprecated - use 'add_parse_action'
+  self.addParseAction(self.postParse2)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:212: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  PNAME_NS = Optional(Param("prefix", PN_PREFIX)) + Suppress(":").leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:245: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  PNAME_LN = PNAME_NS + Param("localname", PN_LOCAL.leaveWhitespace())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:252: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BLANK_NODE_LABEL.setParseAction(lambda x: rdflib.BNode(x[0][2:]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:273: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.integer))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:281: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DECIMAL.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.decimal))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:286: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DOUBLE.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.double))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:290: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  INTEGER_POSITIVE = Suppress("+") + INTEGER.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:291: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER_POSITIVE.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:296: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DECIMAL_POSITIVE = Suppress("+") + DECIMAL.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:299: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DOUBLE_POSITIVE = Suppress("+") + DOUBLE.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:302: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  INTEGER_NEGATIVE = Suppress("-") + INTEGER.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:303: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:306: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DECIMAL_NEGATIVE = Suppress("-") + DECIMAL.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:307: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DECIMAL_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:310: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DOUBLE_NEGATIVE = Suppress("-") + DOUBLE.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:311: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DOUBLE_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:321: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL_LONG1.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:329: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL_LONG2.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:338: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL1.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:347: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL2.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:353: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  NIL.setParseAction(lambda x: rdflib.RDF.nil)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:360: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  ANON.setParseAction(lambda x: rdflib.BNode())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:364: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  A.setParseAction(lambda x: rdflib.RDF.type)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:239: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+  self.setName(name)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:380: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  Var.setParseAction(lambda x: rdflib.term.Variable(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:397: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  Param("lang", LANGTAG.leaveWhitespace())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:398: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  | Literal("^^").leaveWhitespace() + Param("datatype", iri).leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:417: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BooleanLiteral = Keyword("true").setParseAction(lambda: rdflib.Literal(True)) | Keyword(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:419: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  ).setParseAction(lambda: rdflib.Literal(False))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:505: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  Param("part", PathPrimary) + Optional(Param("mod", PathMod.leaveWhitespace())),
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:545: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  Collection.setParseAction(expandCollection)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:549: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  CollectionPath.setParseAction(expandCollection)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:576: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BlankNodePropertyList.setParseAction(expandBNodeTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:582: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BlankNodePropertyListPath.setParseAction(expandBNodeTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:592: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  TriplesSameSubject.setParseAction(expandTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:632: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  TriplesSameSubjectPath.setParseAction(expandTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:657: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+  ExpressionList = NIL | Group(Suppress("(") + delimitedList(Expression) + Suppress(")"))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:1018: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+  + delimitedList(ParamList("expr", Expression))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:1553: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  return Query.parseString(q, parseAll=True)
+/opt/pyvenv/lib/python3.13/site-packages/pyparsing/util.py:466: PyparsingDeprecationWarning: 'parseAll' argument is deprecated, use 'parse_all'
+  return fn(self, *args, **kwargs)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/graph.py:2329: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  context = self.default_context
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/evaluate.py:233: DeprecationWarning: Dataset.contexts is deprecated, use Dataset.graphs instead.
+  for graph in ctx.dataset.contexts():
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/evaluate.py:235: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  if graph == ctx.dataset.default_context:
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/graph.py:1781: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  query_graph = self.default_context.identifier
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:1564: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  return UpdateUnit.parseString(q, parseAll=True)[0]
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/update.py:186: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  dg = ctx.graph if type(ctx.graph) is Graph else ctx.dataset.default_context
+Grafo reservado: urn:ads:4f:publicacao:dados:1f8a73f02a1a47eea3650a838fcb4038
+Grafo reservado: urn:ads:4f:publicacao:dados:b3a6fcf9acc944488cee4adec2c46657
+test_current_reference_divergence (test_comparar_qualidade.RankingTests.test_current_reference_divergence) ... ok
+test_demo_and_nonempty_guard (test_comparar_qualidade.RankingTests.test_demo_and_nonempty_guard) ... Grafo reservado: urn:ads:4f:publicacao:dados:116303b53fb34f629ae331284492cd8a
+Grafo reservado: urn:ads:4f:publicacao:dados:4b8a90d0972b4c04b18f46fb40f30f2e
+ok
+test_distinct_projection_and_exclusive_reference (test_comparar_qualidade.RankingTests.test_distinct_projection_and_exclusive_reference) ... ok
+test_exact_tie_no_arbitrary_winner (test_comparar_qualidade.RankingTests.test_exact_tie_no_arbitrary_winner) ... ok
+test_excluded_violation_visible (test_comparar_qualidade.RankingTests.test_excluded_violation_visible) ... ok
+test_incompatible_revisions_engines_and_catalogues (test_comparar_qualidade.RankingTests.test_incompatible_revisions_engines_and_catalogues) ... ok
+test_integral_and_three_way_tie (test_comparar_qualidade.RankingTests.test_integral_and_three_way_tie) ... ok
+test_integration_partial_and_strict (test_comparar_qualidade.RankingTests.test_integration_partial_and_strict) ... ok
+test_missing_criterion_no_reweighting (test_comparar_qualidade.RankingTests.test_missing_criterion_no_reweighting) ... ok
+test_policy_and_input_guards (test_comparar_qualidade.RankingTests.test_policy_and_input_guards) ... ok
+test_population_and_unknown_scope (test_comparar_qualidade.RankingTests.test_population_and_unknown_scope) ... ok
+test_report_exclusive_and_tamper (test_comparar_qualidade.RankingTests.test_report_exclusive_and_tamper) ... ok
+test_same_version_and_execution (test_comparar_qualidade.RankingTests.test_same_version_and_execution) ... ok
+test_shared_reference_divergence (test_comparar_qualidade.RankingTests.test_shared_reference_divergence) ... ok
+test_unsubmitted_state (test_comparar_qualidade.RankingTests.test_unsubmitted_state) ... ok
+test_unverified_publication (test_comparar_qualidade.RankingTests.test_unverified_publication) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 40.244s
+
+OK
+
+
+=== test_avaliacoes_variantes.py ===
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/graph.py:1721: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  query_graph = self.default_context.identifier
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:173: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  IRIREF.setParseAction(lambda x: rdflib.URIRef(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:129: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+  self.setName(name)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:130: PyparsingDeprecationWarning: 'addParseAction' deprecated - use 'add_parse_action'
+  self.addParseAction(self.postParse2)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:212: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  PNAME_NS = Optional(Param("prefix", PN_PREFIX)) + Suppress(":").leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:245: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  PNAME_LN = PNAME_NS + Param("localname", PN_LOCAL.leaveWhitespace())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:252: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BLANK_NODE_LABEL.setParseAction(lambda x: rdflib.BNode(x[0][2:]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:273: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.integer))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:281: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DECIMAL.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.decimal))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:286: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DOUBLE.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.double))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:290: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  INTEGER_POSITIVE = Suppress("+") + INTEGER.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:291: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER_POSITIVE.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:296: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DECIMAL_POSITIVE = Suppress("+") + DECIMAL.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:299: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DOUBLE_POSITIVE = Suppress("+") + DOUBLE.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:302: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  INTEGER_NEGATIVE = Suppress("-") + INTEGER.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:303: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:306: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DECIMAL_NEGATIVE = Suppress("-") + DECIMAL.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:307: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DECIMAL_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:310: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DOUBLE_NEGATIVE = Suppress("-") + DOUBLE.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:311: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DOUBLE_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:321: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL_LONG1.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:329: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL_LONG2.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:338: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL1.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:347: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL2.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:353: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  NIL.setParseAction(lambda x: rdflib.RDF.nil)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:360: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  ANON.setParseAction(lambda x: rdflib.BNode())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:364: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  A.setParseAction(lambda x: rdflib.RDF.type)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:239: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+  self.setName(name)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:380: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  Var.setParseAction(lambda x: rdflib.term.Variable(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:397: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  Param("lang", LANGTAG.leaveWhitespace())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:398: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  | Literal("^^").leaveWhitespace() + Param("datatype", iri).leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:417: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BooleanLiteral = Keyword("true").setParseAction(lambda: rdflib.Literal(True)) | Keyword(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:419: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  ).setParseAction(lambda: rdflib.Literal(False))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:505: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  Param("part", PathPrimary) + Optional(Param("mod", PathMod.leaveWhitespace())),
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:545: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  Collection.setParseAction(expandCollection)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:549: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  CollectionPath.setParseAction(expandCollection)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:576: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BlankNodePropertyList.setParseAction(expandBNodeTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:582: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BlankNodePropertyListPath.setParseAction(expandBNodeTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:592: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  TriplesSameSubject.setParseAction(expandTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:632: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  TriplesSameSubjectPath.setParseAction(expandTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:657: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+  ExpressionList = NIL | Group(Suppress("(") + delimitedList(Expression) + Suppress(")"))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:1018: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+  + delimitedList(ParamList("expr", Expression))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:1553: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  return Query.parseString(q, parseAll=True)
+/opt/pyvenv/lib/python3.13/site-packages/pyparsing/util.py:466: PyparsingDeprecationWarning: 'parseAll' argument is deprecated, use 'parse_all'
+  return fn(self, *args, **kwargs)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/graph.py:2329: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  context = self.default_context
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/evaluate.py:233: DeprecationWarning: Dataset.contexts is deprecated, use Dataset.graphs instead.
+  for graph in ctx.dataset.contexts():
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/evaluate.py:235: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  if graph == ctx.dataset.default_context:
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/graph.py:1781: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  query_graph = self.default_context.identifier
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:1564: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  return UpdateUnit.parseString(q, parseAll=True)[0]
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/update.py:186: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  dg = ctx.graph if type(ctx.graph) is Graph else ctx.dataset.default_context
+test_ambiguous_state (test_avaliacoes_variantes.VariantEvaluationTests.test_ambiguous_state) ... ok
+test_changed_after_export (test_avaliacoes_variantes.VariantEvaluationTests.test_changed_after_export) ... ok
+test_changed_frozen_content (test_avaliacoes_variantes.VariantEvaluationTests.test_changed_frozen_content) ... ok
+test_demo_and_nonempty_guard (test_avaliacoes_variantes.VariantEvaluationTests.test_demo_and_nonempty_guard) ... Grafo reservado: urn:ads:4f:publicacao:dados:4ac989a5e2d5434db54b68afcc65cef7
+Grafo reservado: urn:ads:4f:publicacao:dados:53a7be16b7fc439489b52d69c48126f5
+ok
+test_denial_and_draft (test_avaliacoes_variantes.VariantEvaluationTests.test_denial_and_draft) ... ok
+test_missing_submission (test_avaliacoes_variantes.VariantEvaluationTests.test_missing_submission) ... ok
+test_proposal_and_later_states (test_avaliacoes_variantes.VariantEvaluationTests.test_proposal_and_later_states) ... Grafo reservado: urn:ads:4f:publicacao:dados:79df120193644ad59ce9a195aed4aa0f
+Grafo reservado: urn:ads:4f:publicacao:dados:a02b334d08cb412a974023080afc3a99
+Grafo reservado: urn:ads:4f:publicacao:dados:668e4d746ae0441a9f76a7d0e3ebd3ac
+ok
+test_shared_reference_changed_after_export (test_avaliacoes_variantes.VariantEvaluationTests.test_shared_reference_changed_after_export) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 17.677s
+
+OK
+=== test_servicos_avaliacoes.py ===
+test_audit_failure_after_publication (test_servicos_avaliacoes.EvaluationServiceTests.test_audit_failure_after_publication) ... /opt/pyvenv/lib/python3.13/site-packages/rdflib/graph.py:1721: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  query_graph = self.default_context.identifier
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:173: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  IRIREF.setParseAction(lambda x: rdflib.URIRef(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:129: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+  self.setName(name)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:130: PyparsingDeprecationWarning: 'addParseAction' deprecated - use 'add_parse_action'
+  self.addParseAction(self.postParse2)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:212: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  PNAME_NS = Optional(Param("prefix", PN_PREFIX)) + Suppress(":").leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:245: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  PNAME_LN = PNAME_NS + Param("localname", PN_LOCAL.leaveWhitespace())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:252: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BLANK_NODE_LABEL.setParseAction(lambda x: rdflib.BNode(x[0][2:]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:273: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.integer))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:281: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DECIMAL.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.decimal))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:286: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DOUBLE.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.double))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:290: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  INTEGER_POSITIVE = Suppress("+") + INTEGER.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:291: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER_POSITIVE.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:296: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DECIMAL_POSITIVE = Suppress("+") + DECIMAL.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:299: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DOUBLE_POSITIVE = Suppress("+") + DOUBLE.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:302: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  INTEGER_NEGATIVE = Suppress("-") + INTEGER.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:303: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  INTEGER_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:306: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DECIMAL_NEGATIVE = Suppress("-") + DECIMAL.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:307: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DECIMAL_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:310: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  DOUBLE_NEGATIVE = Suppress("-") + DOUBLE.copy().leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:311: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  DOUBLE_NEGATIVE.setParseAction(lambda x: neg(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:321: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL_LONG1.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:329: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL_LONG2.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:338: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL1.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:347: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  STRING_LITERAL2.setParseAction(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:353: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  NIL.setParseAction(lambda x: rdflib.RDF.nil)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:360: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  ANON.setParseAction(lambda x: rdflib.BNode())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:364: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  A.setParseAction(lambda x: rdflib.RDF.type)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parserutils.py:239: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+  self.setName(name)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:380: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  Var.setParseAction(lambda x: rdflib.term.Variable(x[0]))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:397: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  Param("lang", LANGTAG.leaveWhitespace())
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:398: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  | Literal("^^").leaveWhitespace() + Param("datatype", iri).leaveWhitespace()
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:417: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BooleanLiteral = Keyword("true").setParseAction(lambda: rdflib.Literal(True)) | Keyword(
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:419: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  ).setParseAction(lambda: rdflib.Literal(False))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:505: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+  Param("part", PathPrimary) + Optional(Param("mod", PathMod.leaveWhitespace())),
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:545: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  Collection.setParseAction(expandCollection)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:549: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  CollectionPath.setParseAction(expandCollection)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:576: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BlankNodePropertyList.setParseAction(expandBNodeTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:582: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  BlankNodePropertyListPath.setParseAction(expandBNodeTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:592: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  TriplesSameSubject.setParseAction(expandTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:632: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  TriplesSameSubjectPath.setParseAction(expandTriples)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:657: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+  ExpressionList = NIL | Group(Suppress("(") + delimitedList(Expression) + Suppress(")"))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:1018: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+  + delimitedList(ParamList("expr", Expression))
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:1553: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  return Query.parseString(q, parseAll=True)
+/opt/pyvenv/lib/python3.13/site-packages/pyparsing/util.py:466: PyparsingDeprecationWarning: 'parseAll' argument is deprecated, use 'parse_all'
+  return fn(self, *args, **kwargs)
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/evaluate.py:233: DeprecationWarning: Dataset.contexts is deprecated, use Dataset.graphs instead.
+  for graph in ctx.dataset.contexts():
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/evaluate.py:235: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  if graph == ctx.dataset.default_context:
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/graph.py:2329: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  context = self.default_context
+Grafo reservado: urn:ads:4f:publicacao:dados:de2bf29debf744db81441c738d3e575a
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/graph.py:1781: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  query_graph = self.default_context.identifier
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/parser.py:1564: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  return UpdateUnit.parseString(q, parseAll=True)[0]
+/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/sparql/update.py:186: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  dg = ctx.graph if type(ctx.graph) is Graph else ctx.dataset.default_context
+ok
+test_denial_before_source_or_files (test_servicos_avaliacoes.EvaluationServiceTests.test_denial_before_source_or_files) ... ok
+test_draft_rejected_and_missing_revision (test_servicos_avaliacoes.EvaluationServiceTests.test_draft_rejected_and_missing_revision) ... ok
+test_evolution_publication_and_audit (test_servicos_avaliacoes.EvaluationServiceTests.test_evolution_publication_and_audit) ... Grafo reservado: urn:ads:4f:publicacao:dados:e559a9f0347b4b3a8f0008da8030dac9
+Grafo reservado: urn:ads:4f:publicacao:dados:58e06a123c104219887930ece833600d
+ok
+test_failed_publication_no_retry (test_servicos_avaliacoes.EvaluationServiceTests.test_failed_publication_no_retry) ... Grafo reservado: urn:ads:4f:publicacao:dados:2a95232b44f94c1baa15583f3723412b
+ok
+test_incompatible_local_history (test_servicos_avaliacoes.EvaluationServiceTests.test_incompatible_local_history) ... Grafo reservado: urn:ads:4f:publicacao:dados:bcfb729eb089440f8470a4c8012fd069
+ok
+test_input_guards_and_no_client_paths (test_servicos_avaliacoes.EvaluationServiceTests.test_input_guards_and_no_client_paths) ... ok
+test_published_prefix_without_local_files (test_servicos_avaliacoes.EvaluationServiceTests.test_published_prefix_without_local_files) ... Grafo reservado: urn:ads:4f:publicacao:dados:016da2b2418846718d48359998991e29
+ok
+test_read_only_backend_not_publicable (test_servicos_avaliacoes.EvaluationServiceTests.test_read_only_backend_not_publicable) ... ok
+test_revision_creation_cas_and_pending (test_servicos_avaliacoes.EvaluationServiceTests.test_revision_creation_cas_and_pending) ... ok
+test_session_rechecked_after_export (test_servicos_avaliacoes.EvaluationServiceTests.test_session_rechecked_after_export) ... ok
+test_violation_pagination_and_scope (test_servicos_avaliacoes.EvaluationServiceTests.test_violation_pagination_and_scope) ... Grafo reservado: urn:ads:4f:publicacao:dados:568271ce5cc7403aae86ac2f35e12320
+ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 5.845s
+
+OK

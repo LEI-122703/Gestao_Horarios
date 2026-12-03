@@ -660,3 +660,32 @@ A prova de escala utiliza duas regras (R01/R07) e um critério ponderado;
 não constitui certificação de viabilidade integral. A Fase 8 trata os
 pedidos de mudança de sala; a Fase 9 integra a interface. O desempenho,
 a segurança web e a recuperação de falhas permanecem pontos de atenção.
+
+## Gestão operacional dos pedidos de mudança de sala (Fase 8)
+
+Fase 8 concluída e validada localmente em 03-12-2026: 491 testes aprovados
+(1727,754 s), dos quais 47 novos nesta fase. Submissão, consulta, cancelamento,
+análise de disponibilidade, capacidade e adequação, aprovação/rejeição e
+aplicação autenticada com revalidação e criação de versão descendente.
+
+A auditoria em TDB2 isolado utilizou o segundo semestre completo (33 aulas),
+com contas e pedido sintéticos. Uma aula com 31 inscritos passou da sala D1.01
+para a sala identificada pelo IRI `sala-1-00e-02` (50 lugares), adequada ao
+requisito `Sala de Aulas normal`. Uma ocorrência alterada e 32 iguais;
+26019 ocorrências permanentes, 26085 representações, cinco versões,
+640266 triplos no grafo padrão da cópia final, três análises e quatro eventos.
+Uma avaliação R01/R05/R07 foi publicada na cópia. Zero diagnósticos de pedidos
+ou versões; referência histórica de 636365 triplos e duas avaliações 4F
+preservadas, sem escritas em `/ads`. Auditoria: 324,093 s.
+
+Referências: [pedidos](docs/arquitetura/gestao_operacional_pedidos.md),
+[desempenho](docs/arquitetura/desempenho.md),
+[execução final](docs/arquitetura/evidencias/fase-8c/execucao-local.txt).
+Reprodução opcional: Fuseki histórico 3030 e destino TDB2 novo e vazio 3031
+(`/ads-test-6b`), como na Fase 6; `python -m scripts.verificar_fase_8`.
+Não repetir num destino não vazio, não apagar dados históricos, nem guardar
+contas, tokens ou pacotes de execução no Git. A prova de aplicação real
+abrange s2, não s1, e disponibilidade no horário registado, não reservas externas.
+A avaliação da versão resultante ainda apresenta uma violação R05 e dados
+indeterminados; não equivale a uma certificação integral do horário.
+A interface web e a sua segurança serão tratadas na Fase 9.

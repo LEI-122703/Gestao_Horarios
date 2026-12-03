@@ -265,7 +265,11 @@ class RequestIntegrity(Integrity):
             for identity in sorted(difference):
                 self.issue(code, request, f'a aplicação alterou a presença de {identity}')
         for identity in sorted(before.keys() & after.keys()):
-            properties = LESSON_CONTENT if identity == occurrence else (*LESSON_CONTENT, ROOM_LINK)
+            properties = tuple(p for p in LESSON_CONTENT if p[0] not in ('lotacaoReportada','caracteristicaReal')) if identity == occurrence else (*LESSON_CONTENT, ROOM_LINK)
+            if identity == occurrence:
+                for field in ('lotacaoReportada','caracteristicaReal'):
+                    if self.values(after[identity], field):
+                        self.issue('evidencia-sala-antiga', request, f'a aplicação não pode transportar {field} da sala anterior')
             for prop, inverse in properties:
                 if self.values(before[identity], prop, inverse) != self.values(after[identity], prop, inverse):
                     self.issue('atributo-alterado', request, f'a aplicação alterou {prop} na ocorrência {identity}')

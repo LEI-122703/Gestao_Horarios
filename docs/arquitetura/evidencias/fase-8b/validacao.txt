@@ -1,0 +1,7 @@
+Ambiente de desenvolvimento: Python 3.13, RDFLib 7.5.0.
+19 testes novos aprovados (103.259 s); 131 testes anteriores aprovados durante a implementação.
+56 testes repetidos após a evolução da leitura e provas de análise.
+10 testes direcionados aprovados após reforço das guardas finais (25.667 s).
+Demonstração reexecutada após contagem dinâmica dos resultados: OK (11.604 s).
+Total descoberto: 485 testes. Regressão integral e Fuseki real por validar.
+311 dos 323 ficheiros da base 8A preservados byte a byte; sem alterações a datasets, ontologia, motor, produtor e publicador.
