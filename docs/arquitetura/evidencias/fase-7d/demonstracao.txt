@@ -1,0 +1,31 @@
+Demonstração de desenvolvimento em Dataset RDFLib; repetida com sucesso no teste integrado da versão final (test_demo_and_nonempty_guard).
+Grafo reservado: urn:ads:4f:publicacao:dados:92748c5d09c14fabad83ad779f0505be
+Grafo reservado: urn:ads:4f:publicacao:dados:a48e798ffb2b4c4c9cd0c59a17826c71
+{
+  "dados": "EXCLUSIVAMENTE SINTETICOS",
+  "variantes": 2,
+  "autores_distintos": 2,
+  "ocorrencias": 10,
+  "politica_estrita": "recusada",
+  "politica_parcial": "aceite",
+  "cobertura_comum_R01_percentagem": 90,
+  "cobertura_comum_R02_percentagem": 100,
+  "classificacao": [
+    {
+      "variante": "B",
+      "posicao": 1,
+      "pontuacao": 100.0,
+      "viabilidade": "informacao-incompleta"
+    },
+    {
+      "variante": "A",
+      "posicao": 2,
+      "pontuacao": 89.444444,
+      "viabilidade": "violacoes-observadas"
+    }
+  ],
+  "avaliacoes_publicadas": 2,
+  "escritas_durante_comparacao": 0,
+  "original": "preservado",
+  "relatorio_sha256": "8e94af51c1cf99f0e952c717329166ba5ff878a716d648993924bb3103c70f25"
+}

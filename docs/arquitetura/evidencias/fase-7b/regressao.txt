@@ -1,0 +1,60 @@
+test_all_rules_export (test_avaliacoes_versionadas.VersionedTests.test_all_rules_export) ... ok
+test_capacity_violation_typed (test_avaliacoes_versionadas.VersionedTests.test_capacity_violation_typed) ... ok
+test_duplicate_json_key (test_avaliacoes_versionadas.VersionedTests.test_duplicate_json_key) ... ok
+test_evolution_and_rdf_links (test_avaliacoes_versionadas.VersionedTests.test_evolution_and_rdf_links) ... ok
+test_export_verify_and_no_overwrite (test_avaliacoes_versionadas.VersionedTests.test_export_verify_and_no_overwrite) ... ok
+test_gap_and_invalid_config (test_avaliacoes_versionadas.VersionedTests.test_gap_and_invalid_config) ... ok
+test_remote_and_scope (test_avaliacoes_versionadas.VersionedTests.test_remote_and_scope) ... ok
+test_replay_preserves_noncanonical_lexical_form (test_avaliacoes_versionadas.VersionedTests.test_replay_preserves_noncanonical_lexical_form) ... ok
+test_replay_rejects_modified_summary (test_avaliacoes_versionadas.VersionedTests.test_replay_rejects_modified_summary) ... ok
+test_revision_history (test_avaliacoes_versionadas.VersionedTests.test_revision_history) ... ok
+test_revision_tampering (test_avaliacoes_versionadas.VersionedTests.test_revision_tampering) ... ok
+test_rules_and_catalog_guards (test_avaliacoes_versionadas.VersionedTests.test_rules_and_catalog_guards) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.331s
+
+OK
+test_absence_not_inferred (test_criterios_qualidade.QualityContractTests.test_absence_not_inferred) ... ok
+test_actual_motor (test_criterios_qualidade.QualityContractTests.test_actual_motor) ... ok
+test_catalogue (test_criterios_qualidade.QualityContractTests.test_catalogue) ... ok
+test_coverage_guard (test_criterios_qualidade.QualityContractTests.test_coverage_guard) ... ok
+test_deduplicate_and_precedence (test_criterios_qualidade.QualityContractTests.test_deduplicate_and_precedence) ... ok
+test_duplicate_identity (test_criterios_qualidade.QualityContractTests.test_duplicate_identity) ... ok
+test_fraction_and_nonapplicability (test_criterios_qualidade.QualityContractTests.test_fraction_and_nonapplicability) ... ok
+test_invalid_result (test_criterios_qualidade.QualityContractTests.test_invalid_result) ... ok
+test_missing_and_no_data (test_criterios_qualidade.QualityContractTests.test_missing_and_no_data) ... ok
+test_same_coverage_different_unknown (test_criterios_qualidade.QualityContractTests.test_same_coverage_different_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.097s
+
+OK
+test_atomic_conflicting_revision (test_publicar_avaliacoes_fuseki.PublicationTests.test_atomic_conflicting_revision) ... Grafo reservado: urn:ads:4f:publicacao:dados:514aff8083b64b5ab751c25f99058fb2
+ok
+test_conditional_register_no_overwrite (test_publicar_avaliacoes_fuseki.PublicationTests.test_conditional_register_no_overwrite) ... Grafo reservado: urn:ads:4f:publicacao:dados:75093dd47cce4aae8af9cdcc97f0599e
+ok
+test_duplicate_and_branch (test_publicar_avaliacoes_fuseki.PublicationTests.test_duplicate_and_branch) ... Grafo reservado: urn:ads:4f:publicacao:dados:4bcbd5430fd24c238fb13afff541fc13
+ok
+test_evolution_and_history (test_publicar_avaliacoes_fuseki.PublicationTests.test_evolution_and_history) ... Grafo reservado: urn:ads:4f:publicacao:dados:70047525b0514b7b9b26303589d6cbb1
+Grafo reservado: urn:ads:4f:publicacao:dados:eee71c42157e44eeab85f4eda4b89731
+ok
+test_failure_leaves_graph_without_registration (test_publicar_avaliacoes_fuseki.PublicationTests.test_failure_leaves_graph_without_registration) ... Grafo reservado: urn:ads:4f:publicacao:dados:db0ead96aa6e4cce820a325de385078d
+ok
+test_fingerprint_types_order_and_lexical (test_publicar_avaliacoes_fuseki.PublicationTests.test_fingerprint_types_order_and_lexical) ... ok
+test_http_graph_store_protocol (test_publicar_avaliacoes_fuseki.PublicationTests.test_http_graph_store_protocol) ... ok
+test_invalid_package (test_publicar_avaliacoes_fuseki.PublicationTests.test_invalid_package) ... ok
+test_modified_snapshot_refuses (test_publicar_avaliacoes_fuseki.PublicationTests.test_modified_snapshot_refuses) ... ok
+test_old_revision_after_new (test_publicar_avaliacoes_fuseki.PublicationTests.test_old_revision_after_new) ... Grafo reservado: urn:ads:4f:publicacao:dados:fd6cc7be712f4860b7d0fc95154e4b40
+Grafo reservado: urn:ads:4f:publicacao:dados:101de0da1a7e4fc199efb7e398ec1236
+ok
+test_orphan_blocks_new_publication (test_publicar_avaliacoes_fuseki.PublicationTests.test_orphan_blocks_new_publication) ... ok
+test_query_violation_evidence (test_publicar_avaliacoes_fuseki.PublicationTests.test_query_violation_evidence) ... Grafo reservado: urn:ads:4f:publicacao:dados:e57d6d6516d04181a2516bc4e459080f
+ok
+test_remote_tamper_detected (test_publicar_avaliacoes_fuseki.PublicationTests.test_remote_tamper_detected) ... Grafo reservado: urn:ads:4f:publicacao:dados:caa6c29c0a09405183575e110c9ae91d
+ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 7.392s
+
+OK

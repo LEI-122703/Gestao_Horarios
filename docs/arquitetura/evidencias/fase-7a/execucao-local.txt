@@ -1,0 +1,6 @@
+Validação local comunicada pelo utilizador — Fase 7A
+Comando: python -m unittest discover -s tests -p test_criterios_qualidade.py -v
+Ran 10 tests in 0.122s
+OK
+Git status: documentação de encerramento 6 reintegrada; novos ficheiros 7A presentes.
+Sem necessidade de Fuseki nesta etapa.

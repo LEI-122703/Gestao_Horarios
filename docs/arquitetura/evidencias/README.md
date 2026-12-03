@@ -83,3 +83,20 @@ disponíveis na sua localização original.
 - Fase 6F.1 — [medição offline da escala s1](fase-6f1/dimensao-pedidos.txt): subtotal de 247581704 bytes para uma criação; não enviado. [Testes da auditoria](fase-6f1/testes.txt); ciclo completo de s2 no Fuseki isolado pendente. Otimização s1 e regressão geral pendentes.
 - Fase 6F.1 — [validação local](fase-6f1/execucao-local.txt): ciclo completo de s2 no Fuseki isolado, sete testes aprovados, referência histórica integral e avaliações preservadas.
 - Fase 6F.2 — [testes da preparação](fase-6f2/testes.txt), [regressão direcionada](fase-6f2/regressao.txt), [medição offline](fase-6f2/dimensao-pedidos.txt): validação à escala s1 no Fuseki e regressão integral pendentes.
+- Fase 6F.2 — [execução local final](fase-6f2/execucao-local.txt): nove testes de preparação, ciclo completo s1 em TDB2 isolado (25849 aulas; 2205,532 s), originais e avaliações preservados, zero escritas em `/ads`, regressão integral 375/375 (1037,984 s).
+
+- Fase 7A — [contrato de qualidade](../comparacao_qualidade.md), [testes](fase-7a/testes.txt), [regressão do motor](fase-7a/regressao.txt): 10 novos testes e 9 de regressão aprovados em RDFLib; validação local pendente. Documentação final da Fase 6 reintegrada do ZIP de encerramento, que não constava da base recebida.
+
+- Fase 7A — [validação local](fase-7a/execucao-local.txt): dez testes aprovados (0,122 s).
+- Fase 7B — [testes](fase-7b/testes.txt), [regressão](fase-7b/regressao.txt): 12 novos + 35 de regressão aprovados; indicadores derivados de pacotes 4F reproduzidos, confirmação de publicação em Dataset RDFLib sem escritas. Validação de leitura dos dois pacotes históricos no Fuseki real pendente.
+
+- Fase 7B — [validação local](fase-7b/execucao-local.txt): 12 testes aprovados, duas reexecuções e publicações históricas equivalentes em leitura; 1809/1236 ocorrências em violação R02, cobertura 99,740802%.
+- Fase 7C — [testes](fase-7c/testes.txt), [regressão](fase-7c/regressao.txt), [demonstração de políticas](fase-7c/politicas.txt): 12 novos + 22 de regressão aprovados, histórico local e interseção comum; validação pelo operador pendente.
+- Fase 7C — [validação local](fase-7c/execucao-local.txt): 12 testes aprovados, duas políticas e cadeia SHA-256 confirmadas.
+- Fase 7D — [testes](fase-7d/testes.txt), [regressão](fase-7d/regressao.txt), [demonstração](fase-7d/demonstracao.txt): classificação parcial de duas propostas em Dataset RDFLib; validação Fuseki de teste pendente.
+- Fase 7D — [validação local](fase-7d/execucao-local.txt): 16 testes aprovados e classificação confirmada no Fuseki isolado, sem escritas durante comparação.
+- Fase 7E — [testes](fase-7e/testes.txt), [regressão](fase-7e/regressao.txt): integração autenticada, revisões locais e relatórios SQLite; demonstração no Fuseki real pendente.
+- Fase 7E — [validação local](fase-7e/execucao-local.txt): 12 testes aprovados, duas comparações persistidas e recuperadas, zero escritas RDF durante qualidade.
+- Fase 7F — [testes da auditoria](fase-7f/testes.txt), [regressão dirigida](fase-7f/regressao.txt), [reconciliação histórica offline](fase-7f/reconciliacao.txt): preparação da auditoria de duas propostas completas; execução Fuseki real e regressão integral pendentes.
+
+- Fase 7F — [execução local final](fase-7f/execucao-local.txt): sete testes específicos (33,835 s), comparação de duas propostas completas no Fuseki isolado (2847,123 s), cobertura comum R01 de 91,415529%, pontuações A 85,873889/B 85,878121, originais e avaliações históricas preservados, zero escritas em `/ads`; regressão integral 444/444 (1431,101 s).

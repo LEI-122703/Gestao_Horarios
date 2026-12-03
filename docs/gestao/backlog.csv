@@ -11,11 +11,11 @@ F4-01,Generalizar auditoria de capacidade,R2,F3-01,"Resultados conforme, violaç
 F4-02,Implementar duração consecutiva parametrizável,R2,F4-01,"Testes no limite, acima do limite e dados incompletos",Concluído e publicado (d277f688),Por atribuir
 F4-03,Implementar restantes regras validadas,R2,F4-01,Conflitos e adequação com testes de duplicados e aulas partilhadas,Concluído e publicado (d277f688),Por atribuir
 F4-04,Configurar e versionar regras,R2,F4-02;F4-03,Parâmetros e resultados reproduzíveis,Concluído e publicado (d277f688),Por atribuir
-F5-01,Serviços de consulta e atualização,R2,F3-01,Filtros e atualizações persistentes autorizadas,Implementado e validado (Fase 5F); escrita positiva no Fuseki pendente (Fase 6),Por atribuir
-F5-02,Definir perfis e autorização,R2/R5/R7,F5-01,Ações proibidas bloqueadas e ações válidas registadas,Concluído e validado localmente (Fase 5F); segurança web e concorrência pendentes,Por atribuir
-F6-01,Criar versões e diferenças por aula,R5/R7,F2-01;F3-01;F5-02,Original preservado; variantes isoladas com autoria,Por fazer,Por atribuir
-F7-01,Calcular métricas de qualidade,R5,F4-04;F6-01,Métricas por versão e cobertura explícita,Por fazer,Por atribuir
-F7-02,Comparar versões com pesos e critérios comuns,R5,F7-01,Comparação de pelo menos duas variantes do mesmo semestre,Por fazer,Por atribuir
+F5-01,Serviços de consulta e atualização,R2,F3-01,Filtros e atualizações persistentes autorizadas,Concluído e publicado (eae3b92); escrita positiva em Fuseki isolado validada na Fase 6,Por atribuir
+F5-02,Definir perfis e autorização,R2/R5/R7,F5-01,Ações proibidas bloqueadas e ações válidas registadas,Concluído e publicado (eae3b92); permissões de versões atualizadas na Fase 6; segurança web pendente,Por atribuir
+F6-01,Criar versões e diferenças por aula,R5/R7,F2-01;F3-01;F5-02,Original preservado; variantes isoladas com autoria,Concluído e validado localmente (6F.2); publicação Git pendente,Por atribuir
+F7-01,Calcular métricas de qualidade,R5,F4-04;F6-01,Métricas por versão e cobertura explícita,Concluído e validado localmente; publicação pendente,Por atribuir
+F7-02,Comparar versões com pesos e critérios comuns,R5,F7-01,Comparação de pelo menos duas variantes do mesmo semestre,Concluído e validado localmente; publicação pendente,Por atribuir
 F8-01,Submeter e consultar pedidos,R7,F6-01;F5-02,"Pedido persistido com aula, motivo, estado e autor",Por fazer,Por atribuir
 F8-02,Verificar salas e impacto,R7,F7-01;F8-01,Alternativa livre e adequada ou motivo de bloqueio,Por fazer,Por atribuir
 F8-03,Decidir e aplicar pedidos,R7,F8-02,Revalidação e aplicação consistente; rejeição sem alterações,Por fazer,Por atribuir

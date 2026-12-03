@@ -436,9 +436,9 @@ representações, 26019 ocorrências permanentes, uma diferença e 25848 iguais.
 A auditoria verifica de novo a referência integral histórica e as duas
 avaliações da Fase 4. A guarda conservadora de 32 MiB para SPARQL mantém-se;
 a dimensão máxima do carregamento N-Triples é medida separadamente.
-O teste à escala s1 no Fuseki real e a regressão integral ainda estão
-pendentes; a medição de dimensão é offline e não prova latência ou consumo
-de memória do Jena. Não escrever no /ads persistente nesta etapa.
+Na entrega inicial, o teste à escala s1 no Fuseki real e a regressão integral
+estavam pendentes; a medição de dimensão era offline e não provava latência
+ou consumo de memória do Jena. Ambos foram posteriormente executados (ver encerramento). Não escrever no /ads persistente nesta etapa.
 
 Resultados locais: nove testes novos (13,008 s) e 50 testes de regressão
 (17 criação, 8 diferenças, 10 ciclo, 8 avaliação e 7 auditoria) aprovados.
@@ -450,3 +450,61 @@ snapshot de duas versões para a transição: 6984 bytes. O tamanho do pedido
 não mede a complexidade do processamento SPARQL no servidor. A medição
 utilizou as funções reais de construção do pedido, com transporte simulado;
 não constitui execução à escala s1.
+
+
+## Encerramento da Fase 6 (03-12-2026)
+
+Validação no Windows, Python 3.14 e Fuseki 6.3.0/TDB2, conforme a execução
+fornecida pelo operador ([registo integral](evidencias/fase-6f2/execucao-local.txt)).
+Nove testes da preparação aprovados em 18,614 s; regressão integral de
+375/375 testes em 1037,984 s, incluindo 70 novos testes na Fase 6.
+O `git diff HEAD -- data/ ontology/` não apresentou alterações. O `git diff --check`
+apresentou apenas avisos LF/CRLF em ficheiros rastreados (repetir após staging).
+
+| Indicador | s2 (6F.1) | s1 (6F.2) |
+|---|---:|---:|
+| Aulas da variante | 33 | 25849 |
+| Ocorrências alteradas | 1 | 1 |
+| Ocorrências iguais | 32 | 25848 |
+| Representações totais | 26052 | 51868 |
+| Ocorrências permanentes | 26019 | 26019 |
+| Triplos do grafo padrão da cópia final | 636897 | 1095122 |
+| Criação (s) | 1,873 | 204,203 |
+| Comparação inicial (s) | 0,301 | 49,783 |
+| Edição e comparação (s) | 0,546 | 51,801 |
+| Ciclo e avaliação (s) | 7,562 | 1608,591 |
+| Auditoria total (s) | 185,790 | 2205,532 |
+
+Ambas as variantes terminaram em vigor nas respetivas cópias isoladas.
+Em s1, R01 devolveu 20292 conformes, 3338 violações e 2219 indeterminados;
+R07 devolveu 25849 conformes. Em s2, R01 devolveu 8 conformes, zero
+violações e 25 indeterminados; R07 devolveu 33 conformes. A alteração
+intencional não demonstrou melhoria de qualidade. Só R01 e R07 foram
+avaliadas no ciclo integral à escala real; as nove regras têm validação
+anterior na Fase 4. A demonstração de duas variantes com autores distintos
+foi realizada no dataset sintético da Fase 6B–6E, não em duas variantes
+completas de s1 simultâneas.
+
+Maior SELECT/CONSTRUCT observado: 15333 bytes; maior SPARQL Update: 23849
+bytes; maior preparação N-Triples: 101274396 bytes. São máximos observados
+na auditoria, não apenas a instrução de criação medida offline. A conclusão
+bem-sucedida confirma a ausência de grafos de preparação residuais pela
+verificação no script. O ciclo e avaliação representam cerca de 73% da
+duração total; o desempenho não é interativo e será considerado no desenho
+da interface. Não se mediu o pico de memória nem se estabeleceu um SLA.
+
+A referência de 636365 triplos foi preservada, incluindo 786 triplos com
+nós anónimos. SHA-256 dos triplos sem nós anónimos:
+`18822144ca490ecc5b5e214b650a5752ee93323789d3c6207532e1577bf01871`.
+Digest dos nós anónimos:
+`44277853407189524610084243661321424183991730209392895169666691117969882321011802`.
+As duas avaliações 4F foram verificadas na origem antes e depois;
+nenhuma escrita em `/ads`. A cópia não é um horário oficial e as contas
+usadas são sintéticas. Os avisos RDFLib, de conversão LF/CRLF, IRI inválido
+intencional e ResourceWarning HTTP simulado não impediram a aprovação.
+
+A fase operacional de versões fica validada. Mantêm-se o acesso exclusivo
+controlado ao Fuseki, a falta de transação distribuída com SQLite, a gestão
+de falhas de preparação e a necessidade de segurança web e backup/restauro.
+A comparação de qualidade (Fase 7), os pedidos (Fase 8) e a interface
+(Fase 9) continuam pendentes; não há seleção automática do melhor horário.

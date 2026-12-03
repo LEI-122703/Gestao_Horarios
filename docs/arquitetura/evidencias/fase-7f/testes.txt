@@ -1,0 +1,32 @@
+test_no_discriminating_room (test_verificar_fase_7.Phase7AuditTests.test_no_discriminating_room) ... ok
+test_nonempty_guard (test_verificar_fase_7.Phase7AuditTests.test_nonempty_guard) ... ok
+test_policy (test_verificar_fase_7.Phase7AuditTests.test_policy) ... ok
+test_refusal_low_coverage (test_verificar_fase_7.Phase7AuditTests.test_refusal_low_coverage) ... Selecionar alteração controlada de capacidade R01.
+Criar proposta A: 10 aulas
+Submeter proposta A.
+Criar proposta B: 10 aulas
+Submeter proposta B.
+Avaliar e publicar proposta A (R01/R07).
+Grafo reservado: urn:ads:4f:publicacao:dados:0afd0b058c09402b96590f2512f5ac1d
+Avaliar e publicar proposta B (R01/R07).
+Grafo reservado: urn:ads:4f:publicacao:dados:69f1b96ef5ab4af0aedf33371533ae08
+Comparar as duas avaliações publicadas, exclusivamente em leitura RDF.
+ok
+test_select_deliberate_violation (test_verificar_fase_7.Phase7AuditTests.test_select_deliberate_violation) ... ok
+test_select_repair (test_verificar_fase_7.Phase7AuditTests.test_select_repair) ... ok
+test_workflow_complete (test_verificar_fase_7.Phase7AuditTests.test_workflow_complete) ... Selecionar alteração controlada de capacidade R01.
+Criar proposta A: 10 aulas
+Submeter proposta A.
+Criar proposta B: 10 aulas
+Submeter proposta B.
+Avaliar e publicar proposta A (R01/R07).
+Grafo reservado: urn:ads:4f:publicacao:dados:9e1c36e6ac8745b38ce4d937e1426b57
+Avaliar e publicar proposta B (R01/R07).
+Grafo reservado: urn:ads:4f:publicacao:dados:ce8b64e65e5a47888a0975dfa9c2d5e9
+Comparar as duas avaliações publicadas, exclusivamente em leitura RDF.
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 29.390s
+
+OK

@@ -169,3 +169,44 @@ e a recusa de rascunhos. Exige coerência estrutural com a origem e com o evento
 de submissão 6D, e revalida o conteúdo antes da publicação. Ver
 [gestão operacional](gestao_operacional_versoes.md#6e--avaliação-de-variantes-submetidas).
 A publicação de resultados não altera o estado operacional da variante.
+
+
+## Encerramento da integração de versões (Fase 6)
+
+A validação positiva de escrita anteriormente pendente na Fase 5 foi
+realizada no Fuseki de teste: criação, edição, submissão, avaliação e entrada
+em vigor. A demonstração sintética de dois autores confirmou isolamento e
+permissões; as auditorias 6F.1/6F.2 confirmaram o ciclo integral com 33 e
+25849 aulas reais em cópias TDB2 separadas. A atribuição docente explícita
+foi demonstrada no cenário sintético; não se inventaram atribuições no
+horário histórico. Nenhuma escrita em `/ads`. Regressão integral: 375/375.
+Ver [gestão operacional](gestao_operacional_versoes.md) e
+[execução final](evidencias/fase-6f2/execucao-local.txt).
+A autorização da aplicação continua distinta da segurança do endpoint
+SPARQL; o acesso direto deve permanecer restrito. A integração não oferece
+transações distribuídas com SQLite nem garantias de latência interativa.
+
+### Integração 7E — Comparação da qualidade
+
+A fachada autenticada acrescenta operações de consulta das políticas,
+indicadores, comparação e histórico/detalhe de relatórios com `CONSULTAR`;
+registar uma política exige `CONFIGURAR`. Não foram acrescentados perfis
+ou alteradas as permissões anteriores. A qualidade não dá autorização
+para publicar uma versão. A comparação recebe IRI de execuções publicadas,
+resolve pacotes exclusivamente no servidor e usa um adaptador RDF de
+leitura. O histórico partilhado entre perfis de consulta é guardado em
+SQLite; a autoria da comparação provém da sessão e a gravação do relatório
+e da auditoria ocorre na mesma transação. As políticas continuam em
+ficheiros versionados e têm auditoria separada. Ver [especificação 7E](comparacao_qualidade.md).
+
+### Encerramento da integração de qualidade (Fase 7)
+
+Os 12 testes do serviço 7E e a demonstração em Fuseki isolado confirmaram
+permissões, persistência de dois relatórios, recuperação após reabertura
+SQLite e ausência de escritas RDF durante qualidade. A auditoria 7F
+validou duas propostas de 25849 aulas por autores distintos e uma
+comparação persistida, preservando a referência histórica e avaliações
+4F. Regressão integral: 444/444. Ver [execução final](evidencias/fase-7f/execucao-local.txt).
+A autorização para comparar não concede autorização para publicar.
+Continuam a aplicar-se os limites de concorrência, proteção de ficheiros
+e segurança do endpoint descritos em 7E.

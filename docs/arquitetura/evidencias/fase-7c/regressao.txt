@@ -1,0 +1,33 @@
+test_absence_not_inferred (test_criterios_qualidade.QualityContractTests.test_absence_not_inferred) ... ok
+test_actual_motor (test_criterios_qualidade.QualityContractTests.test_actual_motor) ... ok
+test_catalogue (test_criterios_qualidade.QualityContractTests.test_catalogue) ... ok
+test_coverage_guard (test_criterios_qualidade.QualityContractTests.test_coverage_guard) ... ok
+test_deduplicate_and_precedence (test_criterios_qualidade.QualityContractTests.test_deduplicate_and_precedence) ... ok
+test_duplicate_identity (test_criterios_qualidade.QualityContractTests.test_duplicate_identity) ... ok
+test_fraction_and_nonapplicability (test_criterios_qualidade.QualityContractTests.test_fraction_and_nonapplicability) ... ok
+test_invalid_result (test_criterios_qualidade.QualityContractTests.test_invalid_result) ... ok
+test_missing_and_no_data (test_criterios_qualidade.QualityContractTests.test_missing_and_no_data) ... ok
+test_same_coverage_different_unknown (test_criterios_qualidade.QualityContractTests.test_same_coverage_different_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.117s
+
+OK
+test_all_nine_rules (test_indicadores_qualidade.IndicatorTests.test_all_nine_rules) ... ok
+test_immutable_files_and_serial (test_indicadores_qualidade.IndicatorTests.test_immutable_files_and_serial) ... ok
+test_occurrences_not_blocks (test_indicadores_qualidade.IndicatorTests.test_occurrences_not_blocks) ... ok
+test_partial_and_unknown_scope (test_indicadores_qualidade.IndicatorTests.test_partial_and_unknown_scope) ... ok
+test_published_read_only_and_tamper (test_indicadores_qualidade.IndicatorTests.test_published_read_only_and_tamper) ... Grafo reservado: urn:ads:4f:publicacao:dados:68fadc17e0234503bb8e713b924b2bfe
+ok
+test_reference_hash_changes_with_capacity_not_hours (test_indicadores_qualidade.IndicatorTests.test_reference_hash_changes_with_capacity_not_hours) ... ok
+test_reference_hash_independent_of_representation (test_indicadores_qualidade.IndicatorTests.test_reference_hash_independent_of_representation) ... ok
+test_replay_required (test_indicadores_qualidade.IndicatorTests.test_replay_required) ... ok
+test_revisions_and_reference (test_indicadores_qualidade.IndicatorTests.test_revisions_and_reference) ... ok
+test_tampering (test_indicadores_qualidade.IndicatorTests.test_tampering) ... ok
+test_transport_read_only (test_indicadores_qualidade.IndicatorTests.test_transport_read_only) ... ok
+test_unpublished_refused (test_indicadores_qualidade.IndicatorTests.test_unpublished_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 4.698s
+
+OK

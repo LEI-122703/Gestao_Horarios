@@ -17,7 +17,7 @@ else:
     from servicos_ciclo_versoes import CicloVersoes
 
 class ServicosAutorizados:
-    def __init__(self,contas,source,*,avaliacoes_root=None,catalogo=None):
+    def __init__(self,contas,source,*,avaliacoes_root=None,catalogo=None,politicas_root=None):
         # Ambos são dependências de confiança construídas no servidor.
         self.contas=contas
         self.source=source
@@ -26,6 +26,8 @@ class ServicosAutorizados:
         self._ciclo=CicloVersoes(contas,source)
         self._atualizacoes=Atualizacoes(contas,source)
         self._avaliacoes=Avaliacoes(contas,source,root=avaliacoes_root,catalog=catalogo)
+        self._quality_roots=(avaliacoes_root,politicas_root)
+        self._qualidade=None
 
     def consultar(self,token,kind,*,filtros=None,pagina=1,limite=50,total=False):
         self.contas.exigir(token,Acao.CONSULTAR)
@@ -69,3 +71,31 @@ class ServicosAutorizados:
 
     def publicar_versao(self,token,versao,*,etag):
         return self._ciclo.publicar(token,versao,etag=etag)
+
+    def _quality(self):
+        # Import tardio para não introduzir ciclos nos serviços anteriores.
+        if self._qualidade is None:
+            if not __package__:
+                raise RuntimeError("Os serviços de qualidade devem ser importados pelo pacote scripts.")
+            from .servicos_qualidade import Qualidade
+            a,p=self._quality_roots
+            self._qualidade=Qualidade(self.contas,self.source,avaliacoes_root=a,politicas_root=p)
+        return self._qualidade
+
+    def politicas_qualidade(self,token,*,pagina=1,limite=50):
+        return self._quality().politicas(token,pagina=pagina,limite=limite)
+
+    def registar_politica_qualidade(self,token,config,*,revisao_esperada,anterior_sha256):
+        return self._quality().registar_politica(token,config,revisao_esperada=revisao_esperada,anterior_sha256=anterior_sha256)
+
+    def indicadores_qualidade(self,token,execucao):
+        return self._quality().indicadores(token,execucao)
+
+    def comparar_qualidade(self,token,execucoes,*,revisao):
+        return self._quality().comparar(token,execucoes,revisao=revisao)
+
+    def historico_qualidade(self,token,*,pagina=1,limite=50):
+        return self._quality().historico(token,pagina=pagina,limite=limite)
+
+    def relatorio_qualidade(self,token,ident):
+        return self._quality().relatorio(token,ident)

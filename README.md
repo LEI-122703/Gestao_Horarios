@@ -576,3 +576,87 @@ A criação de variantes, validação positiva de escrita real, adaptação dos
 controlos da referência histórica e coordenação de edição/publicação são
 tarefas da Fase 6. A publicação autenticada ainda se restringe a versões
 originais arquivadas. Comparação, pedidos e interface permanecem pendentes.
+
+
+## Gestão operacional de versões (Fase 6)
+
+Fase 6 concluída e validada localmente em 03-12-2026: 375 testes aprovados
+(1037,984 s), dos quais 70 novos nesta fase. Criação autenticada com autoria,
+identidades permanentes, edição independente, diferenças estruturais,
+submissão, entrada em vigor e arquivo da versão substituída. Avaliações
+persistentes de variantes submetidas preservam as revisões e o histórico.
+O âmbito de semestre indeterminado não permite criar variantes.
+
+A auditoria real percorreu o ciclo completo de uma variante de 33 aulas
+(s2) e outra de 25849 aulas (s1), em cópias isoladas TDB2, com contas
+sintéticas e avaliação R01/R07. Em s1: 51868 representações, 26019
+ocorrências permanentes, uma ocorrência alterada e 25848 iguais. A base
+histórica de 636365 triplos e as duas avaliações 4F foram preservadas;
+nenhuma escrita no dataset histórico `/ads`. O teste s1 demorou 2205,532 s;
+a criação demorou 204,203 s. O maior pedido SPARQL Update foi de 23849
+bytes e a maior preparação N-Triples de 101274396 bytes. As operações
+pesadas não são instantâneas.
+
+Reprodução (opcional; não repetir para fechar esta fase): manter o Fuseki
+original em 3030, exclusivamente para leitura pela auditoria, e criar
+um dataset TDB2 vazio separado em 3031, com diretórios temporários próprios:
+
+```powershell
+cd "$env:USERPROFILE\Tools\apache-jena-fuseki-6.3.0"
+$testRoot = Join-Path $env:TEMP ("ADS-Fuseki-6F-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $testRoot | Out-Null
+New-Item -ItemType Directory -Path "$testRoot\tdb2" | Out-Null
+$env:FUSEKI_BASE = Join-Path $testRoot "run"
+.\fuseki-server.bat --localhost --port=3031 --tdb2 --update "--loc=$testRoot\tdb2" /ads-test-6b
+```
+
+No terminal do projeto, com ambiente virtual ativo:
+
+```powershell
+python scripts\verificar_fase_6.py --ambito s1 --ciclo
+python -m unittest discover -s tests -v
+```
+
+Usar uma nova cópia vazia para cada execução; não apagar o TDB2 histórico,
+não repetir automaticamente uma escrita incerta e não adicionar bases TDB2,
+contas, tokens ou pacotes gerados ao Git. A cópia de teste contém dados
+académicos reais. Não expor os servidores à rede.
+
+Referências: [gestão operacional](docs/arquitetura/gestao_operacional_versoes.md),
+[execução s2](docs/arquitetura/evidencias/fase-6f1/execucao-local.txt),
+[execução s1 e regressão](docs/arquitetura/evidencias/fase-6f2/execucao-local.txt).
+A comparação de qualidade com critérios e pesos comuns é a Fase 7;
+a gestão de pedidos é a Fase 8. Permanecem pendentes a interface web,
+coordenação entre subsistemas, recuperação de falhas de disco e proteção
+contra escritores externos ao serviço. A validação positiva foi feita
+em cópias isoladas, não em alterações oficiais à base histórica.
+
+## Comparação da qualidade dos horários (Fase 7)
+
+Fase 7 concluída e validada localmente em 03-12-2026: 444 testes aprovados
+(1431,101 s), dos quais 69 novos nesta fase. O serviço de qualidade calcula
+indicadores por ocorrência permanente a partir de avaliações versionadas e
+verificadas, aplica políticas de pesos e cobertura estrita ou interseção
+comum, compara propostas e preserva relatórios e autoria em SQLite. A
+comparação não altera os horários nem publica automaticamente propostas.
+
+Na auditoria real em TDB2 isolado, duas variantes de 25849 aulas tiveram
+uma alteração controlada de sala na B (63 inscritos; capacidade de 38 para
+498). R01: 3338/3337 violações, 2219 indeterminadas em cada variante;
+cobertura comum 91,415529%; pontuações A 85,873889 e B 85,878121. Ambas
+permaneceram propostas com violações observadas. A auditoria demorou
+2847,123 s; a comparação 554,786 s. Foram preservadas 26019 ocorrências,
+a referência histórica de 636365 triplos e as duas avaliações 4F, sem
+escritas em `/ads`. A cópia final tinha 77717 representações.
+
+Referências: [comparação da qualidade](docs/arquitetura/comparacao_qualidade.md),
+[serviços e permissões](docs/arquitetura/servicos_e_permissoes.md),
+[execução final](docs/arquitetura/evidencias/fase-7f/execucao-local.txt).
+A reprodução opcional usa o Fuseki histórico em 3030 e um destino TDB2
+vazio em 3031 (`/ads-test-6b`), preparado como na Fase 6, e o comando
+`python -m scripts.verificar_fase_7 --ambito s1`. Não repetir escritas
+num destino não vazio. Os pacotes e contas da auditoria são temporários.
+A prova de escala utiliza duas regras (R01/R07) e um critério ponderado;
+não constitui certificação de viabilidade integral. A Fase 8 trata os
+pedidos de mudança de sala; a Fase 9 integra a interface. O desempenho,
+a segurança web e a recuperação de falhas permanecem pontos de atenção.

@@ -1,0 +1,15 @@
+test_absence_not_inferred (test_criterios_qualidade.QualityContractTests.test_absence_not_inferred) ... ok
+test_actual_motor (test_criterios_qualidade.QualityContractTests.test_actual_motor) ... ok
+test_catalogue (test_criterios_qualidade.QualityContractTests.test_catalogue) ... ok
+test_coverage_guard (test_criterios_qualidade.QualityContractTests.test_coverage_guard) ... ok
+test_deduplicate_and_precedence (test_criterios_qualidade.QualityContractTests.test_deduplicate_and_precedence) ... ok
+test_duplicate_identity (test_criterios_qualidade.QualityContractTests.test_duplicate_identity) ... ok
+test_fraction_and_nonapplicability (test_criterios_qualidade.QualityContractTests.test_fraction_and_nonapplicability) ... ok
+test_invalid_result (test_criterios_qualidade.QualityContractTests.test_invalid_result) ... ok
+test_missing_and_no_data (test_criterios_qualidade.QualityContractTests.test_missing_and_no_data) ... ok
+test_same_coverage_different_unknown (test_criterios_qualidade.QualityContractTests.test_same_coverage_different_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.108s
+
+OK
