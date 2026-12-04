@@ -1,0 +1,28 @@
+{% from "components/ui.html" import icon %}
+{% from "components/picker.html" import picker with context %}
+{% macro filters(catalog, criteria, options, view, chosen=none) %}
+<form method="get" class="filters">
+  <input type="hidden" name="vista" value="{{ view }}">
+  {% if chosen %}<input type="hidden" name="semana" value="{{ chosen.isoformat() }}">{% endif %}
+  {% for key, value in catalog.params.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+  <div class="filter-grid">
+    {% for key, title, type in [('pesquisa','Pesquisar aulas','search'),('turma','Turma','text'),
+                                 ('data_de','Desde','date'),('data_ate','Até','date')] %}
+    <div><label for="{{ key }}">{{ title }}</label><input id="{{ key }}" name="{{ key }}" type="{{ type }}" value="{{ criteria.get(key,'') }}"{% if type != 'date' %} maxlength="200"{% endif %}{% if key=='turma' %} data-class-catalog="{{ url_for('calendar.catalog',kind='turmas') }}" list="turmas-sugeridas"{% endif %}>
+    {% if key=='turma' %}<datalist id="turmas-sugeridas"></datalist>{% endif %}</div>
+    {% endfor %}
+  </div>
+  <details class="advanced"{% if options.values() | select | list %} open{% endif %}>
+    <summary>Mais filtros</summary>
+    <div class="filter-grid">
+    {% for key, kind, title in [('uc','ucs','Unidade curricular'),('curso','cursos','Curso'),('turno','turnos','Turno'),
+                                 ('sala','salas','Sala'),('docente','docentes','Docente atribuído')] %}
+      {{ picker(key, kind, title, options[key]) }}
+    {% endfor %}
+    </div>
+  </details>
+  <div class="form-actions"><button class="button primary">{{ icon('search') }} Filtrar</button>
+    <a class="button secondary" href="{{ url_for('web.lessons', vista=view, **catalog.params) }}">Limpar</a>
+  </div>
+</form>
+{% endmacro %}

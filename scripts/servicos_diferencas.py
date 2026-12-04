@@ -73,9 +73,8 @@ def project(source,v,base,*,rows=None):
     return result
 
 
-def compare(source, left, right, *, pagina=1, limite=50):
-    if type(pagina) is not int or pagina<1 or type(limite) is not int or not 1<=limite<=200:
-        raise ValueError('Paginação inválida.')
+def compare_snapshot(source, left, right):
+    """Calcula e identifica uma única observação estrutural verificada."""
     a,b=iri(left),iri(right); require(a!=b,'Seleciona duas versões diferentes.')
     ar,ah=root(source,a); br,bh=root(source,b)
     require(ar==br and ah==bh,'Versões de origens ou horários diferentes.')
@@ -95,15 +94,27 @@ def compare(source, left, right, *, pagina=1, limite=50):
         if fields:
             for k in fields: counts[k]+=1
             changes.append({'ocorrencia':o,'aula_esquerda':l['aula'],'aula_direita':r['aula'],'campos':fields})
-    offset=(pagina-1)*limite
     return {'esquerda':str(a),'direita':str(b),'origem':str(ar),'horario':str(ah),
             'semestre':base.numero_semestre,'ano_letivo':base.codigo_ano,'ocorrencias':len(original),
             'alteradas':len(changes),'iguais':len(original)-len(changes),'por_campo':dict(sorted(counts.items())),
-            'sha256_esquerda':digest(one),'sha256_direita':digest(two),'pagina':pagina,'limite':limite,
-            'tem_seguinte':offset+limite<len(changes),'diferencas':changes[offset:offset+limite]}
+            'sha256_esquerda':digest(one),'sha256_direita':digest(two),'diferencas':changes}
+
+
+def compare(source, left, right, *, pagina=1, limite=50):
+    if type(pagina) is not int or pagina<1 or type(limite) is not int or not 1<=limite<=200:
+        raise ValueError('Paginação inválida.')
+    result = compare_snapshot(source, left, right)
+    offset = (pagina-1)*limite
+    result.update(pagina=pagina, limite=limite, tem_seguinte=offset+limite<result['alteradas'],
+                  diferencas=result['diferencas'][offset:offset+limite])
+    return result
 
 class Diferencas:
     def __init__(self,contas,source): self.contas=contas; self.source=source
     def comparar(self,token,esquerda,direita,*,pagina=1,limite=50):
         self.contas.exigir(token,Acao.CONSULTAR)
         return compare(self.source,esquerda,direita,pagina=pagina,limite=limite)
+
+    def capturar(self, token, esquerda, direita):
+        self.contas.exigir(token, Acao.CONSULTAR)
+        return compare_snapshot(self.source, esquerda, direita)

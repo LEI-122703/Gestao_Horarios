@@ -245,6 +245,17 @@ class Pedidos:
             raise NaoAutorizado('Sessão ou autoria alterada.')
         return {'pagina':pagina,'limite':limite,'tem_seguinte':len(ids)>limite,'itens':items}
 
+    def contar(self, token):
+        principal = self.contas.exigir(token, Acao.CONSULTAR)
+        restriction = '' if Perfil.RESPONSAVEL in principal.perfis else (
+            f'?r {prop("solicitadaPor","solicitaAlteracao")} {term(iri(principal.pessoa))} .'
+        )
+        query = f'SELECT (COUNT(DISTINCT ?r) AS ?total) WHERE {{ ?r a {term(ADS.PedidoMudancaSala)} . {restriction} }}'
+        row, = self.source.select(query)
+        if self.contas.exigir(token, Acao.CONSULTAR) != principal:
+            raise NaoAutorizado('Sessão ou perfis alterados.')
+        return int(row.total)
+
     def cancelar(self,token,pedido,*,etag,motivo):
         principal=self.contas.exigir(token,Acao.CONSULTAR); r=iri(pedido); why=reason(motivo)
         if not isinstance(etag,str) or not re.fullmatch('[0-9a-f]{64}',etag): raise ValueError('ETag inválido.')

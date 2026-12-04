@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import cell, list_header, pager, empty, icon with context %}
+{% from "components/search.html" import search_form with context %}
+{% block content %}
+<header class="page-heading"><h1>Docentes</h1><p>Consulte as atividades curriculares e as atribuições confirmadas a aulas.</p></header>
+<section class="panel">
+  {{ list_header('Catálogo de docentes', data) }}
+  {{ search_form(search, 'Pesquisar por nome de docente') }}
+  {% if data.itens %}
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Catálogo de docentes"><table>
+    <thead><tr><th scope="col">Docente</th><th scope="col">Identificador</th><th scope="col">Atividade</th></tr></thead>
+    <tbody>{% for item in data.itens %}<tr>
+      <th scope="row">{{ cell(item, 'nome') }}</th><td>{{ cell(item, 'identificador') }}</td>
+      <td><a class="row-link" href="{{ url_for('web.teachers', pesquisa=search, pagina=data.pagina, docente=item.id) }}#atividades">Ver atividades {{ icon('next') }}</a></td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}{{ empty('Nenhum docente encontrado', 'Experimente outro termo de pesquisa.') }}{% endif %}
+  {{ pager(data, params) }}
+</section>
+{% if teacher %}
+<section class="panel activity" id="atividades">
+  <header class="panel-heading"><div><h2>Atividades · {{ label(teacher) }}</h2><p>As associações curriculares não estabelecem atribuição a uma aula.</p></div>
+    <a class="row-link" href="{{ url_for('web.lessons', docente=teacher.id) }}">Ver aulas atribuídas {{ icon('next') }}</a>
+  </header>
+  {% if activities.itens %}
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Atividades curriculares"><table>
+    <thead><tr>{% for header in ['UC na origem', 'UC reconciliada', 'Ano letivo', 'Semestre', 'Correspondência', 'Coordenação'] %}<th scope="col">{{ header }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for item in activities.itens %}<tr>
+      {% for field in ('uc_origem','uc_reconciliada','ano','semestre','estado','indicacao_coordenacao') %}
+      <td>{{ cell(item, field) }}</td>{% endfor %}
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}{{ empty('Sem atividades registadas', 'O catálogo não tem atividades curriculares para este docente.') }}{% endif %}
+  {{ pager(activities, activity_params, 'atividade') }}
+</section>
+{% endif %}
+{% endblock %}

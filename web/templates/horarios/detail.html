@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import cell, technical with context %}
+{% from "components/picker.html" import picker with context %}
+{% from "operations/forms.html" import guard with context %}
+{% block content %}
+<header class="page-heading detail-heading"><div><h1>{{ title }}</h1>
+<p>{{ label(version) }}{% if schedule %} · {{ scope_label(schedule) }}{% endif %}</p></div>
+{% if back %}<a class="button secondary" href="{{ url_for('web.lessons', **back) }}">Voltar ao horário</a>
+{% elif schedule %}<a class="button secondary" href="{{ url_for('web.lessons', horario=schedule.id, versao=version.id, vista='lista') }}">Voltar ao horário</a>{% endif %}</header>
+<div class="detail-grid">
+<section class="panel"><header class="panel-heading"><h2>Horário e contexto</h2></header>
+<dl class="facts">
+{% for key, title in [('data','Data'),('inicio','Início'),('fim','Fim'),('curso','Curso'),('turma','Turma'),('turno','Turno')] %}
+<div><dt>{{ title }}</dt><dd>{{ cell(lesson,key) }}</dd></div>{% endfor %}
+</dl></section>
+<section class="panel"><header class="panel-heading"><h2>Sala e requisitos</h2></header><dl class="facts">
+<div><dt>Sala disponível no registo</dt><dd>{% for room in rooms %}{{ label(room) }}{% if not loop.last %} · {% endif %}{% else %}Sem dados{% endfor %}</dd></div>
+<div><dt>Capacidade normal</dt><dd>{% for room in rooms %}{{ cell(room,'capacidade_normal') }}{% else %}Sem dados{% endfor %}</dd></div>
+<div><dt>Inscritos</dt><dd>{{ cell(lesson,'inscritos') }}</dd></div>
+<div><dt>Características pedidas</dt><dd>{{ cell(lesson,'requisito') }}</dd></div>
+</dl></section>
+<section class="panel"><header class="panel-heading"><h2>Docentes atribuídos</h2></header>
+<div class="panel-body">{{ cell(lesson,'docentes_atribuidos') }}</div></section>
+<section class="panel"><header class="panel-heading"><h2>Versão e origem</h2></header>
+<dl class="facts"><div><dt>Estado</dt><dd>{{ cell(version,'estado') }}</dd></div>
+<div><dt>Versão de origem</dt><dd>{{ cell(version,'origem') }}</dd></div></dl></section>
+</div>
+{{ technical([('Representação da aula',lesson.id),('Ocorrência permanente',lesson.campos.ocorrencia | map(attribute='valor') | join(' · ')),('Versão',version.id)]) }}
+{% if editing and (editable or assignable) %}
+<section class="panel section-gap"><header class="panel-heading"><h2>Editar rascunho</h2></header>
+{% if editable %}<form class="filters" method="post" action="{{ url_for('ops.edit_lesson', versao=version_slug, aula=lesson_slug) }}">
+  {{ guard() }}<input type="hidden" name="modo" value="aula"><input type="hidden" name="etag" value="{{ editing.etag }}">
+  <input type="hidden" name="retorno" value="{{ retorno }}">
+  <p class="form-help">Sala atual {% for room in rooms %}{{ label(room) }}{% if not loop.last %} · {% endif %}{% else %}sem dados{% endfor %} · intervalo atual {{ (lesson | values('inicio')) | join(' · ') or '—' }}–{{ (lesson | values('fim')) | join(' · ') or '—' }}. Preencha apenas o que pretende alterar.</p>
+  <div class="filter-grid">{{ picker('sala','salas','Nova sala') }}
+    <div><label for="inicio-edicao">Novo início</label><input id="inicio-edicao" type="time" name="inicio" step="1"></div>
+    <div><label for="fim-edicao">Novo fim</label><input id="fim-edicao" type="time" name="fim" step="1"></div>
+  </div><button class="button primary" type="submit">Guardar alterações</button>
+</form>{% endif %}
+{% if assignable %}<form class="filters" method="post" action="{{ url_for('ops.edit_lesson', versao=version_slug, aula=lesson_slug) }}">
+  {{ guard() }}<input type="hidden" name="modo" value="docentes"><input type="hidden" name="etag" value="{{ editing.etag }}">
+  <input type="hidden" name="retorno" value="{{ retorno }}">
+  {{ picker('docentes','docentes','Docentes atribuídos',lesson.campos.docentes_atribuidos,multiple=true) }}
+  <p class="muted">A seleção substitui o conjunto atual de docentes. Uma seleção vazia remove as atribuições.</p>
+  <button class="button primary" type="submit">Guardar atribuições</button>
+</form>{% endif %}
+</section>
+{% endif %}
+{% if requestable %}
+<section class="panel section-gap"><header class="panel-heading"><h2>Pedir mudança de sala</h2></header>
+<form class="filters" method="post" action="{{ url_for('ops.submit_request') }}">
+  {{ guard() }}<input type="hidden" name="versao" value="{{ version.id }}"><input type="hidden" name="aula" value="{{ lesson.id }}">
+  {{ picker('sala','salas','Sala pretendida (opcional)') }}
+  <label for="motivo">Motivo</label><textarea id="motivo" name="motivo" maxlength="1000" required></textarea>
+  <button class="button primary" type="submit">Submeter pedido</button>
+</form></section>
+{% endif %}
+<section class="panel section-gap"><header class="panel-heading"><h2>Violações publicadas</h2></header>
+{% if history is none %}<p class="panel-body"><a href="{{ url_for('calendar.lesson', versao=version_slug, aula=lesson_slug, avaliacoes=1, retorno=retorno) }}">Consultar violações desta aula</a></p>
+{% else %}<div class="panel-body">
+  {% set nav = {'versao':version_slug,'aula':lesson_slug,'avaliacoes':1,'retorno':retorno} %}
+  {% if history.itens %}<ul class="inline-list">{% for run in history.itens %}
+    <li><a href="{{ url_for('calendar.lesson', execucao=run.execucao, janela=history.pagina, **nav) }}"{% if run == selection %} aria-current="true"{% endif %}>Revisão {{ run.revisao }} · avaliação {{ (history.pagina - 1) * 20 + loop.index }}</a></li>{% endfor %}</ul>
+  {% else %}<p>Sem avaliações compatíveis nesta página.</p>{% endif %}
+  <nav class="form-actions" aria-label="Páginas de avaliações">
+    {% if history.pagina > 1 %}<a href="{{ url_for('calendar.lesson', janela=history.pagina-1, **nav) }}">Avaliações anteriores</a>{% endif %}
+    {% if history.tem_seguinte %}<a href="{{ url_for('calendar.lesson', janela=history.pagina+1, **nav) }}">Mais avaliações</a>{% endif %}
+  </nav>
+  {% if violations %}<ul>{% for record in violations.itens %}<li>{{ record.motivo }}</li>{% else %}<li>Sem violações nesta página para esta aula.</li>{% endfor %}</ul>
+  <nav class="form-actions" aria-label="Páginas de violações">
+    {% if violations.pagina > 1 %}<a href="{{ url_for('calendar.lesson', janela=history.pagina, execucao=selection.execucao, pviolacoes=violations.pagina-1, **nav) }}">Violações anteriores</a>{% endif %}
+    {% if violations.tem_seguinte %}<a href="{{ url_for('calendar.lesson', janela=history.pagina, execucao=selection.execucao, pviolacoes=violations.pagina+1, **nav) }}">Mais violações</a>{% endif %}
+  </nav>{% endif %}
+</div>{% endif %}</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-heading"><h1>Tarefas</h1><p>Consulte as últimas operações submetidas pela sua conta.</p></header>
+<section class="panel panel-body">
+{% for job in tasks %}<article class="record-row"><div><a href="{{ url_for('ops.task', ident=job.id) }}">{{ job_names[job.operation] }}</a><small>{{ job.created | data_hora }}</small></div>
+<span class="tag {{ 'online' if job.status == 'concluida' else ('warning' if job.status in ('falhou','incerta') else 'neutral') }}">{{ job_states[job.status] }}</span></article>
+{% else %}<p>Sem tarefas registadas.</p>{% endfor %}
+</section>
+{% endblock %}

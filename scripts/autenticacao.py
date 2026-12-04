@@ -191,6 +191,20 @@ class Contas:
                      'perfis':[p[0] for p in c.execute('SELECT perfil FROM perfis WHERE utilizador=? ORDER BY perfil',(r['utilizador'],))]}
                     for r in c.execute('SELECT utilizador,pessoa,ativo FROM contas ORDER BY utilizador')]
 
+    def designacoes(self, token, pessoas):
+        """Resolve só as identidades que uma página autorizada já contém."""
+        pessoas = tuple(dict.fromkeys(pessoas))
+        if len(pessoas) > 200:
+            raise ValueError('Pedido de designações demasiado extenso.')
+        with self.db() as c:
+            principal = self._principal(c, token)
+            if not permitido(principal, Acao.CONSULTAR):
+                raise NaoAutorizado('Operação não autorizada.')
+            if not pessoas:
+                return {}
+            marks = ','.join('?' for _ in pessoas)
+            return dict(c.execute(f'SELECT pessoa, utilizador FROM contas WHERE pessoa IN ({marks})', pessoas))
+
     def atualizar(self,token,username,*,perfis=None,ativo=None,password=None):
         with self.db(write=True) as c:
             p=self._admin(c,token); username=nome_conta(username)

@@ -1,0 +1,166 @@
+ADS — Fase 9C — Registo de validação
+
+Identificação
+Branch goncalo · base ed41e441257f80dab8471688d69d5c9ebcb82e65.
+main mantém a referência 9ee75f9. Trabalho local, sem commit, push ou merge.
+As contas utilizadas no Chromium são de ensaio. As aulas provêm da exportação de 2022/2023.
+As variantes, as avaliações demonstrativas e o pedido são do cenário de ensaio s2.
+
+Ambientes de teste
+Dataset ads-operacional-9c
+Inicializado em 3031 com 636367 triplos e 26019 aulas (completo).
+Dataset ads-operacional-9cs1
+Inicializado em 3031 com 633176 triplos e 25849 aulas (s1).
+Dataset ads-operacional-9cs2
+Inicializado em 3031 com 64123 triplos e 33 aulas (s2).
+ads-operacional-9c: completo, aulas = ocorrências originais {'s1': 25849, 's2': 33, 'indeterminado': 137}.
+ads-operacional-9cs1: s1, aulas = ocorrências originais {'s1': 25849}.
+ads-operacional-9cs2: s2, aulas = ocorrências originais {'s2': 33}.
+ads-operacional-validacao: s2, aulas = ocorrências originais {'s2': 33}.
+Reinicialização de dataset não vazio recusada antes da importação.
+SELECT/ASK, CONSTRUCT, UPDATE e Graph Store GET/POST verificados em 3031; grafo temporário removido e ausência de grafos nomeados confirmada.
+Histórico 3030, hash verificado por leitura: 52190e7d21d24d3467a59169e71cd27c59036ba37d6ac5aae4d15e787cc8ad5e (434993 triplos).
+Histórico 3030, hash verificado por leitura: 3043c742b89f0e5585aedc8c40023eeff41d8d331b25379a4dd45ca8f972f72a (433087 triplos).
+Histórico: 2 publicações e 2 revisões verificadas.
+
+Preservação dos ficheiros
+Comparação SHA-256 antes e depois concluída para os nove ficheiros listados.
+O registo das publicações, revisões e grafos históricos foi comparado antes e depois da demonstração.
+Os dois hashes RDF publicados foram confirmados por leitura Graph Store em 3030 e coincidem com o registo da Fase 9B.
+A conferência final de git diff --check terminou com código zero.
+7EC3E6A523679A42CA521929B2E402028DDB101D37F51EC9F434C04A1EBFAC80  data\sample\horarios.csv
+6D9227691D4DFF5491762EF2432BFDC977C06CE72AB62FF559C7BEE1430FA921  data\sample\salas.csv
+E1EEF16D860D14689A485E61A9CFABF8488DC2D569E467E69831D5F837F438B5  data\scraped\docentes_uc_parcial.csv
+164AE3435AA5492A613017817617E05DF2BB4747D4BDFE50E92E20C2CDD5A7DA  ontology\horarios.owl
+365DBDAB89B85332D991D5B6C71A49846CF746DB0E3387B0EC47B5406ADF9A84  ontology\modelo.owl
+FD3FD1A26F6A249D322679844F760647C9E0D0A2E6D7EAA6BB91ACF1EDD1B8FE  requirements.txt
+25F7077CD0EEB723723DC4E2DA72E0D3CB2F6203C95307153319FBEB4CBAFF7B  scripts\avaliacoes_versionadas.py
+DEF400CCD620DCFF1D7E49181822ADCFF3FC63E4FBB5CD190DAC50282A596DFD  scripts\motor_regras.py
+A8214D89B01C4B6124CD105CD0C0045EC084F5F681971D4634238C6081D07ADD  scripts\publicar_avaliacoes_fuseki.py
+
+Testes direcionados
+124 testes distintos concluídos, incluindo 111 existentes e 13 novos.
+A regressão integral e a campanha de avaliação e comparação no primeiro semestre ficam para a Fase 10.
+
+Suítes de regressão selecionadas
+== test_interface_web.py ==
+Ran 12 tests in 8.882s
+OK
+== test_interface_operacional.py ==
+Ran 12 tests in 23.475s
+OK
+== test_autenticacao.py ==
+Ran 14 tests in 18.518s
+OK
+== test_servicos_consulta.py ==
+Ran 12 tests in 1.774s
+OK
+== test_servicos_diferencas.py ==
+Ran 8 tests in 14.092s
+OK
+== test_servicos_avaliacoes.py ==
+Ran 12 tests in 7.029s
+OK
+== test_servicos_qualidade.py ==
+Ran 12 tests in 63.241s
+OK
+== test_servicos_pedidos.py ==
+Ran 20 tests in 27.196s
+OK
+== test_preparacao_variantes.py ==
+Ran 9 tests in 18.120s
+OK
+Total: 187,25 s
+
+Repetição após as últimas alterações
+== test_aperfeicoamento_web.py ==
+Ran 13 tests in 5.653s
+OK
+== test_interface_web.py ==
+Ran 12 tests in 8.925s
+OK
+== test_interface_operacional.py ==
+Ran 12 tests in 21.746s
+OK
+== test_servicos_consulta.py ==
+Ran 12 tests in 2.017s
+OK
+Total: 40,93 s
+
+Ficheiros da Fase 9C
+Documentação: README.md, docs/arquitetura/interface_web.md,
+docs/arquitetura/arranque_operacional.md e docs/arquitetura/desempenho.md.
+Teste criado: tests/test_aperfeicoamento_web.py.
+Serviços: scripts/autenticacao.py e scripts/servicos_{autorizados,avaliacoes,consulta,diferencas,pedidos}.py.
+Python da aplicação: web/{__init__,__main__,calendar,environment,jobs,operations,presentation,routes}.py.
+Apresentação: web/static/css/app.css, web/static/js/app.js, web/templates/base.html,
+web/templates/auth/{accounts,login}.html, web/templates/components/ui.html,
+web/templates/dashboard/index.html, web/templates/errors/status.html,
+web/templates/horarios/{detail,filters,index,week}.html e
+web/templates/operations/{assessment,comparison,report,request,requests,rules,task,tasks,variant,variants}.html.
+Evidências locais: tmp/9c-web/.
+
+Demonstração de integração e verificação visual
+Chromium 145.0.7632.6 · dados s2 e contas de ensaio
+R2: duas variantes de 33 aulas; edição só em rascunho e uma diferença estrutural.
+Foi preservada a recusa da política estrita por cobertura comum insuficiente.
+Chromium: seleção mantida ao navegar em duas páginas de avaliações (paginação simulada).
+R5: duas avaliações publicadas, política registada e relatório comparável persistido; cobertura comum=24.242424%.
+R7: pedido submetido, analisado, aprovado e aplicado; quatro eventos e uma ocorrência alterada.
+Demonstração total: 41.38 s. Páginas verificadas a 1440, 820 e 390 px.
+Transportes observados: {'query': 571, 'update': 2, 'data': 0}
+Todos os transportes da demonstração passaram exclusivamente por 3031.
+Registo, revisões e grafos de avaliações históricas iguais antes e depois.
+Chromium em s2: visão geral com uma avaliação real publicada, capacidades visíveis, análises recentes e anteriores e painéis de contas, incluindo abertura pelo teclado.
+Chromium no dataset completo: duas páginas de 20 aulas (25 849 na versão s1) e aviso do limite semanal de 200.
+Resoluções verificadas em Chromium: 1440 × 1000, 820 × 1000 e 390 × 1000.
+As páginas capturadas foram verificadas sem deslocamento horizontal da página.
+Listas e tabelas podem usar deslocamento local. Login, foco visível e expansão pelo teclado tiveram verificação dirigida.
+As duas avaliações do ensaio foram efetivamente publicadas. Para exercitar o seletor entre páginas,
+a resposta de pesquisa foi repartida em duas páginas no Chromium.
+Os 24,24% de cobertura correspondem a 8 de 33 ocorrências elegíveis sob uma política demonstrativa.
+O contador de transportes da demonstração mede o processo web. A prova de isolamento dos restantes transportes consta da secção de ambientes.
+As capturas de pedidos e administração foram atualizadas na passagem final, por leitura do mesmo cenário.
+
+Capturas
+login.png, dashboard.png, calendario.png, detalhe-aula.png, editar-aula.png, variantes.png,
+regras-iniciais.png, violacoes.png, comparacao-estrutural.png, comparacao.png, qualidade.png,
+lista-pedidos.png, analisar-pedido.png, pedido-aplicado.png, administracao.png, tarefas.png,
+mobile.png e tablet.png.
+
+Desempenho
+Unidade por linha: rota | chamadas ao Fuseki | duração do pedido web.
+Cada valor é uma observação local. O dataset de comparação 9B/9C é o mesmo.
+
+Antes (9B)
+Dataset: ads-operacional-validacao
+/visao-geral | 17 | 394 ms
+/horarios?vista=semana | 12 | 318 ms
+/horarios?vista=lista | 9 | 182 ms
+/salas | 3 | 84 ms
+/docentes | 3 | 88 ms
+/aulas/detalhe | 7 | 127 ms
+/pedidos | 4 | 116 ms
+
+Depois (9C)
+Dataset: ads-operacional-validacao
+/visao-geral | 9 | 80 ms
+/horarios?vista=semana | 10 | 182 ms
+/horarios?vista=lista | 9 | 147 ms
+/salas | 3 | 69 ms
+/docentes | 3 | 63 ms
+/aulas/detalhe | 7 | 91 ms
+/pedidos | 8 | 176 ms
+Dataset: ads-operacional-9c
+/visao-geral | 9 | 606 ms
+/horarios?vista=semana | 10 | 2709 ms
+/horarios?vista=lista | 9 | 1132 ms
+/salas | 3 | 79 ms
+/docentes | 3 | 50 ms
+/aulas/detalhe | 7 | 52 ms
+/pedidos | 1 | 15 ms
+
+A lista no dataset completo conserva a paginação. A semana densa avisa sobre o limite de 200.
+O aumento na lista de pedidos de s2 corresponde à resolução de rótulos de aulas e salas em lotes.
+A paginação da comparação estrutural lê a captura persistida, protegida pelo proprietário e sem reexecutar a comparação.
+Comparações guardadas antes desta fase só contêm a janela que foi persistida nessa execução.

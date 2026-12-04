@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import technical with context %}
+{% block content %}
+<header class="page-heading"><h1>{{ title }}</h1><p><a href="{{ url_for('ops.tasks') }}">Histórico de tarefas</a></p></header>
+<section class="panel panel-body" {% if job.status in ('pendente','execucao') %}data-job-status="{{ url_for('ops.task_status', ident=job.id) }}"{% endif %}>
+  <div class="section-title"><h2 data-job-label role="status">{{ job_states[job.status] }}</h2><p>{{ job.created | data_hora }}</p></div>
+  {% if resource_context %}<p>Recurso associado · <a href="{{ resource_context[1] }}">{{ resource_context[0] }}</a></p>{% endif %}
+  {% if job.message %}<p class="notice warning" role="alert">{{ job.message }}</p>{% endif %}
+  {% if job.reconciled %}<p>Reconciliação registada em {{ job.reconciled | data_hora }}.</p>{% endif %}
+  {% if job.status in ('pendente','execucao') %}<p>Pode sair desta página e consultar o resultado mais tarde.</p><a href="{{ url_for('ops.task', ident=job.id) }}">Atualizar estado</a>{% endif %}
+  {% if result %}
+  {% if job.operation == 'comparar_variantes' %}
+    <dl class="aside-metrics"><div><dt>Iguais</dt><dd>{{ number(result.iguais) }}</dd></div><div><dt>Alteradas</dt><dd>{{ number(result.alteradas) }}</dd></div><div><dt>Comparadas</dt><dd>{{ number(result.ocorrencias) }}</dd></div></dl>
+    {% if result.captura %}<p class="muted">Comparação de {{ result.captura | data_hora }}. Para comparar o estado atual, inicie uma nova comparação.</p>
+    {% else %}<p class="muted">Registo anterior à paginação persistente. Inicie uma nova comparação para consultar outras páginas.</p>{% endif %}
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Diferenças estruturais"><table><thead>
+      <tr><th>Unidade curricular</th><th>Campo</th>{% for side in sides %}<th>{{ metadata.get(side,{}).get('name','Versão sem designação') }}<small>{{ metadata.get(side,{}).get('authors') or 'Origem importada' }}</small></th>{% endfor %}</tr></thead>
+    <tbody>{% for diff in result.diferencas %}{% for key, change in diff.campos.items() %}
+      <tr><td>{% if diff.aula_esquerda in lessons %}{{ lessons[diff.aula_esquerda] | lesson_name }}{% else %}Aula comparada{% endif %}</td><th scope="row">{{ field_names.get(key,'Atributo da aula') }}</th>
+      {% for name in ('esquerda','direita') %}<td>{% for term in change[name] %}{% if term[0]=='iri' %}{{ labels.get(term[1], 'Recurso sem designação') }}{% else %}{{ term[-1] }}{% endif %}{% if not loop.last %} · {% endif %}{% else %}Sem dados{% endfor %}</td>{% endfor %}</tr>
+    {% endfor %}{% else %}<tr><td colspan="4">Sem diferenças nesta página.</td></tr>{% endfor %}</tbody></table></div>
+    {% if result.captura %}<nav class="form-actions" aria-label="Páginas de diferenças">{% for page, title in [(result.pagina - 1,'Anterior'),(result.pagina + 1,'Seguinte')] %}
+      {% if page > 0 and (page < result.pagina or result.tem_seguinte) %}
+      <a class="button secondary" href="{{ url_for('ops.task', ident=job.id, pagina=page) }}">{{ title }}</a>{% endif %}
+    {% endfor %}</nav>{% endif %}
+    {{ technical([('Versão esquerda',result.esquerda),('SHA-256 esquerdo',result.sha256_esquerda),('Versão direita',result.direita),('SHA-256 direito',result.sha256_direita)]) }}
+  {% elif job.operation == 'comparar_qualidade' and result.id %}<a href="{{ url_for('ops.report', ident=result.id) }}">Abrir relatório de qualidade</a>
+  {% elif result.pedido %}<a href="{{ url_for('ops.room_request', ident=result.pedido | short) }}">Abrir pedido</a>
+  {% elif result.execucao %}<a href="{{ url_for('ops.assessment', ident=result.execucao | short) }}">Abrir avaliação</a>
+  {% elif result.versao %}<a href="{{ url_for('ops.variant', ident=result.versao | short) }}">Abrir versão</a>{% endif %}
+  {% endif %}
+  {{ technical([('Tarefa',job.id),('Recurso de origem',job.resource)]) }}
+</section>
+{% endblock %}

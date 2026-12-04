@@ -26,7 +26,8 @@ FIELDS = {
     'horarios': ('Horario', {'nome':'rdfs:label', 'ano':'ads:referenteAAnoLetivo/ads:codigoAnoLetivo',
         'semestre':'ads:referenteASemestre/ads:numeroSemestre'}),
     'versoes': ('VersaoHorario', {'nome':'rdfs:label','identificador':'ads:identificadorVersao',
-        'horario':path('versaoDe'),'tipo':'ads:tipoVersao','estado':'ads:estadoVersao','autor':'ads:criadaPor'}),
+        'horario':path('versaoDe'),'tipo':'ads:tipoVersao','estado':'ads:estadoVersao','autor':'ads:criadaPor',
+        'origem':path('derivaDeVersao'),'criada':'ads:dataCriacaoVersao'}),
     'aulas': ('Aula', {'nome':'rdfs:label','ocorrencia':path('representaOcorrencia'), 'versao':path('pertenceAVersao'),
         'turno':path('temTurno'),'uc':path('temTurno')+'/'+path('eDeUnidade'),
         'curso':path('temTurno')+'/'+path('pertenceACurso'),'turma':'ads:temTurma','sala':path('ocorreEm'),
@@ -35,6 +36,11 @@ FIELDS = {
     'salas': ('Sala', {'nome':'rdfs:label','edificio':'ads:localizadaEm','capacidade_normal':'ads:capacidadeNormal',
         'capacidade_exame':'ads:capacidadeExame','caracteristicas':path('temCaracteristica')}),
     'docentes': ('Professor', {'nome':'ads:nomePessoa','identificador':'ads:identificadorPessoa'}),
+    'ucs': ('UnidadeCurricular', {'nome':'rdfs:label'}),
+    'cursos': ('Curso', {'nome':'rdfs:label'}),
+    'turnos': ('Turno', {'nome':'rdfs:label'}),
+    'turmas': ('Turma', {'nome':'rdfs:label'}),
+    'regras': ('Regra', {'nome':'rdfs:label','codigo':'ads:codigoRegra','finalidade':'ads:finalidadeRegra'}),
     'atividades': ('AtividadeDocente', {'docente':'ads:docenteDaAtividade','uc_reconciliada':'ads:ucReconciliadaAtividade',
         'uc_origem':'ads:nomeUCOrigemAtividade','ano':'ads:anoLetivoAtividade','semestre':'ads:semestreAtividade',
         'estado':'ads:estadoCorrespondenciaAtividade','motivo':'ads:motivoCorrespondenciaAtividade',
@@ -44,6 +50,12 @@ IRI_FILTERS = {'horario':'versaoDe','uc':None,'curso':None,'turno':'temTurno','s
 ALLOWED = {'horarios':{'pesquisa'},'versoes':{'horario','pesquisa'},
     'aulas':{'versao','uc','curso','turno','turma','sala','docente','data_de','data_ate','pesquisa'},
     'salas':{'pesquisa'},'docentes':{'pesquisa'},'atividades':{'docente','pesquisa'}}
+for kind in ('ucs', 'cursos', 'turnos', 'turmas', 'regras'):
+    ALLOWED[kind] = {'pesquisa'}
+for kind in ('horarios', 'versoes', 'aulas', 'salas', 'docentes', 'ucs', 'cursos', 'turnos'):
+    ALLOWED[kind].add('id')
+ALLOWED['aulas'].add('sem_data')
+ALLOWED['turmas'].add('curso')
 
 
 def local_iri(value):
@@ -78,7 +90,13 @@ def conditions(kind, filters):
     cls, fields=FIELDS[kind]
     clauses=[f'?id a ads:{cls} . FILTER(isIRI(?id))']
     for key, value in sorted(filters.items()):
-        if key=='pesquisa':
+        if key == 'id':
+            clauses.append(f'FILTER(?id = {local_iri(value)})')
+        elif key == 'sem_data':
+            if value != '1':
+                raise ValueError('Filtro de data inválido.')
+            clauses.append('FILTER NOT EXISTS { ?id ads:dataAula ?d . FILTER(DATATYPE(?d)=xsd:date) }')
+        elif key=='pesquisa':
             target = 'ads:nomePessoa' if kind=='docentes' else ('ads:nomeUCOrigemAtividade' if kind=='atividades' else 'rdfs:label')
             clauses.append(f'FILTER EXISTS {{ ?id {target} ?pesq . FILTER(CONTAINS(LCASE(STR(?pesq)), LCASE({text(value)}))) }}')
         elif key=='turma':
@@ -97,6 +115,8 @@ def conditions(kind, filters):
             if key=='versao': pred=path('pertenceAVersao')
             elif key=='docente' and kind=='atividades': pred='ads:docenteDaAtividade'
             elif key=='uc': pred=path('temTurno')+'/'+path('eDeUnidade')
+            elif key=='curso' and kind == 'turmas':
+                pred='^ads:temTurma/'+path('temTurno')+'/'+path('pertenceACurso')
             elif key=='curso': pred=path('temTurno')+'/'+path('pertenceACurso')
             else: pred=path(IRI_FILTERS[key])
             clauses.append(f'?id {pred} {term} .')
@@ -140,10 +160,12 @@ def describe(source, kind, ids):
     return list(items.values())
 
 
-def consultar(source, kind, *, filtros=None, pagina=1, limite=50, total=False):
+def consultar(source, kind, *, filtros=None, pagina=1, limite=50, total=False, detalhes_limiar=None):
     if type(pagina) is not int or not 1<=pagina<=100000 or type(limite) is not int or not 1<=limite<=200 or type(total) is not bool:
         raise ValueError('Página 1–100000; limite 1–200; total booleano.')
     if filtros is not None and not isinstance(filtros,dict): raise ValueError('Filtros inválidos.')
+    if detalhes_limiar is not None and (type(detalhes_limiar) is not int or not 1<=detalhes_limiar<=limite):
+        raise ValueError('Limite de detalhes inválido.')
     filters={} if filtros is None else filtros
     where=conditions(kind,filters)
     if kind=='aulas':
@@ -153,13 +175,58 @@ def consultar(source, kind, *, filtros=None, pagina=1, limite=50, total=False):
     q=PREFIX+'SELECT DISTINCT ?id WHERE { '+where+f' }} ORDER BY STR(?id) LIMIT {limite+1} OFFSET {(pagina-1)*limite}'
     ids=[str(row.id) for row in select(source,q)]
     if len(ids)>limite+1 or len(ids)!=len(set(ids)) or ids!=sorted(ids): raise ValueError('Página RDF inválida.')
+    dense = detalhes_limiar is not None and len(ids) > detalhes_limiar
     result={'consulta':kind,'pagina':pagina,'limite':limite,'tem_anterior':pagina>1,'tem_seguinte':len(ids)>limite,
-        'itens':describe(source,kind,ids[:limite])}
+        'itens':[] if dense else describe(source,kind,ids[:limite])}
+    if detalhes_limiar is not None:
+        result['detalhes_omitidos'] = dense
     if total:
         rows=list(select(source,PREFIX+'SELECT (COUNT(DISTINCT ?id) AS ?total) WHERE { '+where+' }'))
         if len(rows)!=1: raise ValueError('Contagem inválida.')
         result['total']=int(rows[0].total)
     return result
+
+
+def primeira_data(source, versao, *, filtros=None):
+    params = dict(filtros or {}, versao=versao)
+    where = conditions('aulas', params)
+    bounds = ['DATATYPE(?d)=xsd:date']
+    for key, op in (('data_de', '>='), ('data_ate', '<=')):
+        if key in params:
+            bounds.append(f'?d {op} {date_literal(params[key])}')
+    rows = list(select(source, PREFIX + 'SELECT (MIN(?d) AS ?inicio) WHERE { ' + where
+                       + ' ?id ads:dataAula ?d . FILTER(' + ' && '.join(bounds) + ') }'))
+    return str(rows[0].inicio) if len(rows) == 1 and rows[0].inicio is not None else None
+
+
+def contar_catalogo(source, versao=None):
+    """Agrega os indicadores independentes em uma consulta, sem recuperar aulas."""
+    groups = {'salas': conditions('salas', {}), 'docentes': conditions('docentes', {})}
+    if versao is not None:
+        groups['aulas'] = conditions('aulas', {'versao': versao})
+    query = PREFIX + 'SELECT * WHERE { ' + ' '.join(
+        f'{{ SELECT (COUNT(DISTINCT ?id) AS ?{name}) WHERE {{ {where} }} }}'
+        for name, where in groups.items()
+    ) + ' }'
+    row, = select(source, query)
+    return {name: int(row[name]) for name in groups}
+
+
+def contar_aulas(source, filtros):
+    where = conditions('aulas', filtros)
+    row, = select(source, PREFIX + f'SELECT (COUNT(DISTINCT ?id) AS ?total) WHERE {{ {where} }}')
+    return int(row.total)
+
+
+def detalhes(source, kind, ids):
+    if kind not in FIELDS or len(ids) > 200:
+        raise ValueError('Consulta de catálogo inválida.')
+    terms = ' '.join(local_iri(ident) for ident in sorted(set(ids)))
+    if not terms:
+        return []
+    cls = FIELDS[kind][0]
+    query = PREFIX + f'SELECT DISTINCT ?id WHERE {{ VALUES ?id {{ {terms} }} ?id a ads:{cls} }}'
+    return describe(source, kind, sorted(str(row.id) for row in select(source, query)))
 
 
 def main():

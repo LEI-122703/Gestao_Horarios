@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% from "operations/forms.html" import guard with context %}
+{% from "components/ui.html" import cell, technical with context %}
+{% macro header(action, ident, info) %}
+{{ guard() }}<input type="hidden" name="etag" value="{{ info.etag }}">
+{% endmacro %}
+{% block content %}
+<header class="page-heading detail-heading"><div><p class="eyebrow">Pedido de mudança de sala</p><h1>{{ title }}</h1>
+<p>{{ info.data_submissao | data_hora }} · {{ people.get(info.autor,'Autor sem designação') }}</p></div>
+<span class="tag {{ 'online' if info.estado in ('aplicado','aprovado') else 'warning' }}">{{ info.estado | replace('-', ' ') | capitalize }}</span></header>
+<p class="back-link"><a href="{{ url_for('ops.requests') }}">Voltar aos pedidos</a></p>
+<section class="panel">
+  <header class="panel-heading"><h2>Detalhe do pedido</h2><a href="{{ url_for('calendar.lesson', versao=info.versao | short, aula=info.aula | short) }}">Ver aula de origem</a></header>
+  <dl class="facts">{% for key, title in [('sala_original','Sala na submissão'),('sala_pretendida','Sala pretendida'),('sala_aprovada','Sala aprovada')] %}
+    {% set room = info.get(key) %}
+    <div><dt>{{ title }}</dt><dd>{{ room_names.get(room,'Sem indicação') }}
+    {% if room_capacities.get(room) %}<small>Capacidade normal {{ room_capacities[room] }}</small>{% endif %}</dd></div>{% endfor %}
+    {% if lesson %}<div><dt>Inscritos</dt><dd>{{ cell(lesson,'inscritos') }}</dd></div>
+    <div><dt>Curso, turma e turno</dt><dd>{{ cell(lesson,'curso') }} · {{ cell(lesson,'turma') }} · {{ cell(lesson,'turno') }}</dd></div>{% endif %}
+    <div><dt>Motivo</dt><dd>{{ info.motivo }}</dd></div>
+    {% if info.justificacao_decisao %}<div><dt>Fundamentação</dt><dd>{{ info.justificacao_decisao }}</dd></div>{% endif %}
+    {% if info.versao_resultante %}<div><dt>Versão resultante</dt><dd><a href="{{ url_for('ops.variant', ident=info.versao_resultante | short) }}">{{ version_names.get(info.versao_resultante,{}).get('name','Consultar versão resultante') }}</a></dd></div>{% endif %}
+  </dl>
+</section>
+<section class="panel section-gap"><header class="panel-heading"><h2>Histórico</h2></header><ol class="timeline panel-body">
+  {% for event in info.historico %}<li><strong>{{ event.estado | replace('-', ' ') | capitalize }}</strong><small>{{ event.data | data_hora }} · {{ people.get(event.autor,'Autor sem designação') }}</small></li>{% endfor %}
+</ol></section>
+{% if analysis %}
+<section class="panel section-gap"><header class="panel-heading">
+  <div><h2>{{ 'Revalidação de aplicação' if info.analise_aplicacao == analysis.iri else 'Análise de alternativas' }}</h2>
+    <p>{{ analysis.data | data_hora }} · {{ version_names.get(analysis.versao,{}).get('name','Versão analisada') }}{{ ' · Mais recente' if analysis_index == analyses | length else '' }}</p></div>
+  {% if analysis.recomendada %}<span class="tag online">Recomendada · {{ room_names.get(analysis.recomendada,'Sala sem designação') }}</span>{% endif %}
+</header>
+<div class="table-wrap" role="region" aria-label="Alternativas de sala" tabindex="0"><table>
+<thead><tr><th>Sala</th><th>Disponibilidade</th><th>Capacidade</th><th>Adequação</th><th>Fundamentação</th></tr></thead>
+<tbody>{% for alt in rows %}<tr><th scope="row">{{ room_names.get(alt.sala,'Sala sem designação') }}
+{% if alt.sala == analysis.recomendada %}<small>Recomendada</small>{% endif %}</th>
+{% for field in ('disponibilidade','capacidade','adequacao') %}<td><span class="tag {{ 'online' if alt[field]=='Conforme' else ('warning' if alt[field]=='Indeterminado' else ('danger' if alt[field]=='Violação' else 'neutral')) }}">{{ alt[field] }}</span>
+{% if field == 'capacidade' and alt.evidencia_capacidade.get('capacidade_normal') is not none %}<small>{{ alt.evidencia_capacidade.capacidade_normal }} lugares</small>{% endif %}</td>{% endfor %}
+<td><details><summary>Ver evidência</summary><p>{{ alt.motivo_adequacao }}</p><p>Capacidade normal {{ alt.evidencia_capacidade.get('capacidade_normal','—') }} · {{ alt.conflitos | length }} conflitos e {{ alt.incertos | length }} casos por confirmar.</p>
+<details class="technical"><summary>Referências da análise</summary><pre>{{ alt | tojson(indent=2) }}</pre></details></details></td></tr>{% endfor %}</tbody></table></div>
+<nav class="panel-body form-actions" aria-label="Páginas de alternativas">
+{% if page > 1 %}<a href="{{ url_for('ops.room_request', ident=ident, analise=analysis_index, palt=page-1) }}">Alternativas anteriores</a>{% endif %}
+{% if has_next %}<a href="{{ url_for('ops.room_request', ident=ident, analise=analysis_index, palt=page+1) }}">Mais alternativas</a>{% endif %}
+</nav>
+{% if analyses | length > 1 %}<details class="panel-body"><summary>Histórico de análises</summary><ul>
+{% for previous in analyses %}<li><a href="{{ url_for('ops.room_request', ident=ident, analise=loop.index) }}">{{ previous.data | data_hora }}{{ ' · Mais recente' if loop.last else '' }}</a></li>{% endfor %}
+</ul></details>{% endif %}
+</section>
+{% endif %}
+{% if can_cancel or can_decide or can_apply %}
+<section class="panel section-gap"><header class="panel-heading"><h2>Ações disponíveis</h2></header>
+{% if can_decide %}<form class="filters" method="post" action="{{ url_for('ops.request_action', ident=ident, action='analisar') }}">
+  {{ header('analisar', ident, info) }}<button class="button secondary">Analisar alternativas</button>
+</form>{% endif %}
+{% if can_decide and alternatives %}<form class="filters" method="post" action="{{ url_for('ops.request_action', ident=ident, action='aprovar') }}" data-confirm="Confirma a aprovação desta sala? A mudança só é efetuada na aplicação.">
+  {{ header('aprovar', ident, info) }}<label for="sala-aprovar">Alternativa favorável</label><select id="sala-aprovar" name="sala" required>
+    {% for alt in alternatives %}<option value="{{ alt.sala }}">{{ room_names.get(alt.sala, alt.sala | short) }}</option>{% endfor %}
+  </select><label for="motivo-aprovar">Fundamentação da aprovação</label><textarea id="motivo-aprovar" name="motivo" maxlength="1000" required></textarea>
+  <button class="button primary">Aprovar sala</button>
+</form>{% endif %}
+{% for allowed, action, title in [(can_cancel,'cancelar','Cancelar pedido'),(can_decide,'rejeitar','Rejeitar pedido'),(can_apply,'aplicar','Aplicar decisão')] if allowed %}
+<form class="filters" method="post" action="{{ url_for('ops.request_action', ident=ident, action=action) }}" data-confirm="{{ 'Aplicar revalida o pedido e cria uma nova versão se as verificações passarem. Pretende continuar?' if action == 'aplicar' else 'Confirma esta decisão? O motivo ficará no histórico.' }}">
+  {{ header(action, ident, info) }}
+  {% if action != 'aplicar' %}<label for="motivo-{{ action }}">Motivo para {{ action }}</label><textarea id="motivo-{{ action }}" name="motivo" maxlength="1000" required></textarea>{% endif %}
+  <button class="button {{ 'primary' if action=='aplicar' else 'secondary' }}">{{ title }}</button>
+</form>{% endfor %}
+</section>{% endif %}
+{{ technical([('Pedido',info.pedido),('Identificador', info.identificador),('Aula de origem',info.aula)]) }}
+{% endblock %}

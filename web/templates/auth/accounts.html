@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import empty %}
+{% from "operations/forms.html" import guard, profiles with context %}
+{% block content %}
+<header class="page-heading"><h1>Gestão de contas</h1><p>{{ 'Administre as contas do ambiente operacional.' if config.OPERACIONAL else 'Consulte os estados e perfis. As alterações são feitas através da ferramenta local de administração.' }}</p></header>
+<section class="panel">
+  <header class="panel-heading"><h2>Contas registadas</h2>{% if not config.OPERACIONAL %}<span class="tag neutral">Só leitura</span>{% endif %}</header>
+  {% if accounts %}<div class="table-wrap" tabindex="0" role="region" aria-label="Contas registadas"><table>
+    <thead><tr><th scope="col">Utilizador</th><th scope="col">Perfis</th><th scope="col">Estado</th></tr></thead>
+    <tbody>{% for account in accounts %}<tr><th scope="row">{{ account.utilizador }}</th><td>{% for role in account.perfis %}{{ role_labels[role] }}{{ ' · ' if not loop.last }}{% endfor %}</td><td><span class="tag {{ 'online' if account.ativo else 'neutral' }}">{{ 'Ativa' if account.ativo else 'Inativa' }}</span></td></tr>{% endfor %}</tbody>
+  </table></div>{% else %}{{ empty('Sem contas registadas', 'Crie contas através da ferramenta de administração local.') }}{% endif %}
+</section>
+{% if config.OPERACIONAL %}<section class="panel section-gap"><header class="panel-heading"><h2>Criar conta</h2></header>
+  <form class="filters" method="post" action="{{ url_for('ops.manage_accounts', action='criar') }}">
+    {{ guard() }}
+    <label for="nova-conta">Utilizador</label><input id="nova-conta" name="utilizador" minlength="3" maxlength="64" required autocomplete="off">
+    <label for="nova-password">Palavra-passe</label><input id="nova-password" type="password" name="password" minlength="15" maxlength="256" required autocomplete="new-password">
+    {{ profiles() }}<button class="button primary">Criar conta</button>
+  </form>
+</section>
+<section class="panel section-gap"><header class="panel-heading"><h2>Gerir contas existentes</h2></header>
+  {% for account in accounts %}<details class="panel-body"><summary>{{ account.utilizador }}</summary>
+    <details class="advanced"><summary>Editar perfis</summary>
+    <form class="filters" method="post" action="{{ url_for('ops.manage_accounts', action='perfis') }}">
+      {{ guard() }}<input type="hidden" name="utilizador" value="{{ account.utilizador }}">
+      {{ profiles(account.perfis) }}<button class="button secondary">Atualizar perfis</button>
+    </form>
+    </details>
+    <details class="advanced"><summary>{{ 'Desativar' if account.ativo else 'Ativar' }} conta</summary>
+    <form class="filters" method="post" action="{{ url_for('ops.manage_accounts', action='estado') }}" data-confirm="{{ 'Confirma a desativação desta conta?' if account.ativo else 'Confirma a ativação desta conta?' }}">
+      {{ guard() }}<input type="hidden" name="utilizador" value="{{ account.utilizador }}">
+      <input type="hidden" name="estado" value="{{ 'inativo' if account.ativo else 'ativo' }}">
+      <button class="button secondary">{{ 'Desativar' if account.ativo else 'Ativar' }} conta</button>
+    </form>
+    </details>
+    <details class="advanced"><summary>Repor palavra-passe</summary>
+    <form class="filters" method="post" action="{{ url_for('ops.manage_accounts', action='repor') }}">
+      {{ guard() }}<input type="hidden" name="utilizador" value="{{ account.utilizador }}">
+      <label for="repor-{{ account.utilizador }}">Nova palavra-passe</label><input id="repor-{{ account.utilizador }}" type="password" name="password" minlength="15" maxlength="256" required autocomplete="new-password">
+      <button class="button secondary">Repor palavra-passe</button>
+    </form>
+    </details>
+  </details>{% endfor %}
+</section>{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon %}
+{% block content %}
+<div class="login-layout">
+  <section class="login-identity">
+    <div class="brand"><span class="brand-mark">{{ icon('calendar') }}</span><span><strong>Horários</strong><small>Gestão académica</small></span></div>
+    <p>Consulte horários, salas e atividade docente num só lugar.</p>
+    <small>Projeto académico · Análise e Desenho de Sistemas</small>
+  </section>
+  <section class="login-card">
+    {% if config.OPERACIONAL %}<span class="tag warning">Operacional{% if config.LOADED_SCOPE %} · {{ config.LOADED_SCOPE }}{% endif %}</span>
+    {% elif config.DEMONSTRACAO %}<span class="tag warning">Demonstração sintética</span>{% endif %}
+    <h1>Iniciar sessão</h1>
+    <p>Introduza as credenciais da sua conta.</p>
+    {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="{{ url_for('auth.login') }}">
+      <input type="hidden" name="csrf" value="{{ g.csrf }}">
+      <label for="utilizador">Utilizador</label>
+      <input id="utilizador" name="utilizador" autocomplete="username" required minlength="3" maxlength="64">
+      <label for="password">Palavra-passe</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+      <button class="button primary" type="submit">Entrar {{ icon('next') }}</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

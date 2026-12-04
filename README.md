@@ -688,4 +688,66 @@ contas, tokens ou pacotes de execução no Git. A prova de aplicação real
 abrange s2, não s1, e disponibilidade no horário registado, não reservas externas.
 A avaliação da versão resultante ainda apresenta uma violação R05 e dados
 indeterminados; não equivale a uma certificação integral do horário.
-A interface web e a sua segurança serão tratadas na Fase 9.
+A fundação da interface web foi implementada na [Fase 9A](#interface-web-fase-9a).
+
+## Interface web (Fase 9A)
+
+A aplicação **Horários — Gestão académica** disponibiliza autenticação,
+dashboard, horários, salas, docentes e listagem de contas por perfil.
+Usa a base Fuseki histórica em `127.0.0.1:3030/ads` para consultas e o
+SQLite local de contas. Consulte a [arquitetura da interface](docs/arquitetura/interface_web.md).
+
+**Servidor Fuseki, numa janela independente.** Se ainda não estiver a
+correr, inicie o servidor local com a configuração TDB2 existente da
+[Fase 3](docs/arquitetura/base_dados_rdf.md#instalação-local).
+
+**Terminal do PyCharm, na raiz do projeto.** As duas linhas comentadas
+são exemplos de configuração inicial, para executar apenas quando a
+conta ainda não existe. O bootstrap cria um administrador exclusivamente
+administrativo. A segunda linha cria uma conta de consulta. O programa
+pede as palavras-passe localmente.
+
+```powershell
+& {
+    function Invoke-AdsPython {
+        & .\.venv\Scripts\python.exe @args
+        if ($LASTEXITCODE -ne 0) { throw "Falhou o comando Python: $args" }
+    }
+
+    Invoke-AdsPython -m pip install -r requirements.txt
+    # Invoke-AdsPython -m scripts.autenticacao bootstrap admin_local
+    # Invoke-AdsPython -m scripts.autenticacao criar admin_local consulta_local --perfil utilizador
+    foreach ($suite in 'test_interface_web.py', 'test_autenticacao.py', 'test_permissoes.py', 'test_servicos_consulta.py', 'test_cliente_fuseki.py') {
+        Invoke-AdsPython -m unittest discover -s tests -p $suite -v
+    }
+    Invoke-AdsPython -m web
+}
+
+```
+
+Abra `http://127.0.0.1:8000`. Use `Ctrl+C` para parar o servidor.
+
+## Interface operacional (Fase 9B)
+
+A interface operacional acrescenta calendário semanal e detalhe de
+aulas, ciclo de variantes, regras e avaliações, comparação estrutural
+e de qualidade, pedidos de mudança de sala e administração de contas.
+Os trabalhos de longa duração usam um trabalhador independente e
+estados persistentes. Para preparar um dataset separado na porta 3031,
+carregar a amostra histórica do segundo semestre, iniciar o trabalhador
+e abrir a interface, siga o [arranque operacional](docs/arquitetura/arranque_operacional.md).
+O modo histórico permanece a opção de arranque por omissão.
+
+## Interface final (Fase 9C)
+
+A interface final melhora a leitura do calendário, a edição de aulas,
+as revisões de regras, as comparações e a decisão de pedidos. O modo
+operacional pode ser inicializado com `--inicializar completo`,
+`--inicializar s1` ou `--inicializar s2`. Cada ambiente usa uma
+cópia própria em 3031 e o histórico mantém o arranque de leitura em
+3030. Consulte o [arranque, recuperação e testes](docs/arquitetura/arranque_operacional.md)
+e a [arquitetura da interface](docs/arquitetura/interface_web.md).
+
+### Encerramento da implementação da interface (Fase 9)
+
+A interface dos requisitos 2, 5 e 7 está implementada e foi demonstrada localmente pelo Codex em s2. Foram acrescentados 37 métodos de teste web (528 identificados por inspeção estática no projeto). O histórico permanece em leitura; o ambiente operacional suporta s1, s2 e o âmbito completo. As evidências estão em [Fase 9](docs/arquitetura/evidencias/fase-9/validacao-codex.txt) e a [revisão independente](docs/arquitetura/evidencias/fase-9/revisao-independente.txt) explicita os limites da validação. A regressão integral, a campanha operacional s1 e a verificação de recuperação ficam para a Fase 10. Não interpretar a comparação demonstrativa de 24,24% de cobertura como uma avaliação global de qualidade.

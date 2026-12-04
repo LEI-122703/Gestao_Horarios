@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import cell, icon, scope, empty with context %}
+{% from "horarios/filters.html" import filters with context %}
+{% macro lesson_link(item, catalog, retorno) %}
+<a href="{{ url_for('calendar.lesson', versao=catalog.version.id | short, aula=item.id | short, retorno=retorno) }}">{{ item | lesson_name }}</a>
+{% endmacro %}
+{% block content %}
+<header class="page-heading"><h1>Horários</h1><p>Consulte as aulas de uma versão do horário letivo.</p></header>
+{{ scope(catalog, label, scope_label, 'semana') }}
+<section class="panel">
+  <header class="panel-heading week-toolbar"><div class="view-tabs">
+    <a class="button primary" aria-current="page" href="{{ url_for('web.lessons', vista='semana', **params) }}">Semana</a>
+    <a class="button secondary" href="{{ url_for('web.lessons', vista='lista', **params) }}">Lista</a>
+  </div>
+  {% if week.days %}
+  <div class="week-nav">
+    <a class="button secondary" href="{{ url_for('web.lessons', semana=week.previous.isoformat(), **week.context) }}">Anterior</a>
+    <strong>{{ week.start.strftime('%d/%m/%Y') }} – {{ week.end.strftime('%d/%m/%Y') }}</strong>
+    <a class="button secondary" href="{{ url_for('web.lessons', semana=week.following.isoformat(), **week.context) }}">Seguinte</a>
+  </div>
+  {% endif %}</header>
+  {{ filters(catalog, criteria, options, 'semana', week.start) }}
+  {% if criteria %}<p class="panel-body muted">{{ criteria | length }} {{ 'filtro ativo' if criteria | length == 1 else 'filtros ativos' }}</p>{% endif %}
+  <form method="get" class="filters date-jump">
+    {% for key, value in week.context.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+    <div><label for="semana">Data da semana</label><input type="date" name="semana" id="semana"{% if week.days %} value="{{ week.start.isoformat() }}"{% endif %} required></div>
+    <button class="button secondary" type="submit">Ir para a semana</button>
+  </form>
+  {% if week.partial %}<p class="notice warning" role="alert">Semana incompleta. Há mais de 200 aulas no intervalo. Filtre por turma, sala ou UC, ou utilize a lista paginada.</p>
+  {% elif week.dense %}<p class="notice warning" role="status">Há mais de 100 aulas nesta semana. Refine o âmbito para abrir a grelha ou use a lista paginada.</p>{% endif %}
+  {% if week.days %}
+  {% if not week.dense %}
+  <p class="calendar-legend"><span>Cor por unidade curricular</span><strong>Limite pontilhado</strong> Sobreposição temporal na grelha</p>
+  <div class="week" data-first="{{ week.hours[0] }}" data-last="{{ week.hours[-1] }}">
+    <div class="time-axis" aria-hidden="true">{% for hour in week.hours %}<span>{{ '%02d:00' | format(hour) }}</span>{% endfor %}</div>
+    {% for day in week.days %}
+    <section class="day" data-lanes="{{ day.lanes }}" aria-label="{{ day.title }} {{ day.date.strftime('%d/%m') }}">
+      <h2>{{ day.title }} <span>{{ day.date.strftime('%d/%m') }}</span></h2>
+      <div class="day-slots">
+        {% for block in day['items'] %}
+        {% set item = block.row %}
+        <article class="lesson-block{{ ' overlap' if block.overlap }}" data-begin="{{ block.begin }}" data-end="{{ block.end }}" data-lane="{{ block.lane }}"
+                 data-colour="{{ ((item | values('uc')) or [label(item)]) | first }}">
+          {{ lesson_link(item, catalog, retorno) }}
+          <span>{{ (item | values('inicio')) | join(' / ') }}–{{ (item | values('fim')) | join(' / ') }}</span>
+          <span>{{ (item | values('turno')) | join(' / ') or 'Turno sem dados' }} · {{ (item | values('sala')) | join(' / ') or 'Sala sem dados' }}</span>
+          {% if block.overlap %}<span class="overlap-label">Sobreposição temporal</span>{% endif %}
+        </article>
+        {% else %}<p class="day-empty">Sem aulas</p>{% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% else %}{{ empty('Sem datas no âmbito selecionado', 'Use a lista para consultar as aulas ou escolha outra versão.') }}{% endif %}
+  {% if week.unknown or week.without_date %}
+  <div class="panel-body"><h2>Aulas sem data ou intervalo utilizável</h2>
+    {% if week.without_date %}<p>{{ number(week.without_date) }} sem data confirmada no âmbito filtrado.</p>
+    <a href="{{ url_for('web.lessons', vista='lista', **params) }}">Ver lista de aulas</a>{% endif %}
+    {% if week.unknown %}<ul>{% for item in week.unknown %}<li>{{ lesson_link(item, catalog, retorno) }}</li>{% endfor %}</ul>{% endif %}
+  </div>{% endif %}
+</section>
+{% endblock %}

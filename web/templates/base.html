@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · Horários</title>
+  <link rel="icon" href="{{ url_for('static', filename='icons/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+{% from "components/ui.html" import icon %}
+<body class="{{ 'application' if g.user else 'public' }}">
+<a href="#conteudo" class="skip">Saltar para o conteúdo</a>
+<div class="loading-indicator" role="status">A carregar…</div>
+{% if g.user %}
+<div class="shell">
+  <aside class="sidebar" id="menu">
+    <a class="brand" href="{{ url_for('web.index') }}">
+      <span class="brand-mark">{{ icon('calendar') }}</span>
+      <span><strong>Horários</strong><small>Gestão académica</small></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      {% if academic_nav %}
+      <h2>Plataforma</h2>
+      {% for name, endpoint, glyph in academic_nav %}
+      <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ icon(glyph) }} {{ name }}</a>
+      {% endfor %}
+      {% endif %}
+      {% if management %}
+      <h2>Gestão {% if not config.OPERACIONAL %}<span class="nav-phase" title="Modo de leitura">Fase 9B</span>{% endif %}</h2>
+      {% for name, glyph, endpoint in management %}
+      {% if config.OPERACIONAL %}
+      <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ icon(glyph) }} {{ name }}</a>
+      {% else %}
+      <span class="nav-pending" aria-disabled="true">{{ icon(glyph) }} <span>{{ name }}</span>{{ icon('lock', 'nav-lock') }}</span>
+      {% endif %}
+      {% endfor %}
+      {% if config.OPERACIONAL %}<a href="{{ url_for('ops.tasks') }}">{{ icon('archive') }} Tarefas</a>{% endif %}
+      {% endif %}
+      {% if can_admin %}
+      <h2>Administração</h2>
+      <a href="{{ url_for('web.accounts') }}"{% if request.endpoint == 'web.accounts' %} aria-current="page"{% endif %}>{{ icon('shield') }} Gestão de contas</a>
+      {% endif %}
+    </nav>
+    <div class="profile">
+      <span class="profile-mark">{{ icon('user') }}</span>
+      <div><p>{{ roles | join(' · ') }}</p>
+        <form action="{{ url_for('auth.logout') }}" method="post">
+          <input type="hidden" name="csrf" value="{{ g.csrf }}">
+          <button type="submit" class="logout">Terminar sessão {{ icon('exit') }}</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu" aria-label="Abrir navegação">{{ icon('menu') }}</button>
+      <nav class="crumbs" aria-label="Localização"><span>{{ 'Administração' if request.endpoint == 'web.accounts' else ('Gestão' if request.blueprint == 'ops' else 'Plataforma') }}</span>{{ icon('next') }}<strong>{{ title }}</strong></nav>
+      {% if config.OPERACIONAL %}<span class="tag warning environment" title="{{ config.ENVIRONMENT_LABEL }}">Operacional{% if config.LOADED_SCOPE %} · {{ config.LOADED_SCOPE }}{% endif %}</span>
+      {% elif config.DEMONSTRACAO %}<span class="tag warning">Demonstração sintética</span>
+      {% elif academic_nav and request.endpoint != 'web.accounts' %}<span class="tag historical">{{ icon('archive') }} <span>{{ historical_year }} · Histórico</span></span>{% endif %}
+    </header>
+{% endif %}
+<main id="conteudo" tabindex="-1">
+{% if g.notice %}<p class="notice online" role="status">{{ g.notice }}</p>{% endif %}
+{% block content %}{% endblock %}
+</main>
+{% if g.user %}</div></div>{% endif %}
+</body>
+</html>

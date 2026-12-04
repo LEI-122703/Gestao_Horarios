@@ -1,7 +1,7 @@
 """Fronteira de aplicação para consultas autenticadas; não recebe Principal do cliente."""
 if __package__:
     from .permissoes import Acao
-    from .servicos_consulta import consultar
+    from .servicos_consulta import consultar, contar_aulas, contar_catalogo, detalhes, primeira_data
     from .servicos_atualizacao import Atualizacoes
     from .servicos_avaliacoes import Avaliacoes
     from .servicos_variantes import Variantes
@@ -9,7 +9,7 @@ if __package__:
     from .servicos_ciclo_versoes import CicloVersoes
 else:
     from permissoes import Acao
-    from servicos_consulta import consultar
+    from servicos_consulta import consultar, contar_aulas, contar_catalogo, detalhes, primeira_data
     from servicos_atualizacao import Atualizacoes
     from servicos_avaliacoes import Avaliacoes
     from servicos_variantes import Variantes
@@ -31,12 +31,29 @@ class ServicosAutorizados:
         self._pedidos=None
         self._catalogo_pedidos=catalogo
 
-    def consultar(self,token,kind,*,filtros=None,pagina=1,limite=50,total=False):
+    def consultar(self,token,kind,*,filtros=None,pagina=1,limite=50,total=False,detalhes_limiar=None):
         self.contas.exigir(token,Acao.CONSULTAR)
-        return consultar(self.source,kind,filtros=filtros,pagina=pagina,limite=limite,total=total)
+        return consultar(self.source,kind,filtros=filtros,pagina=pagina,limite=limite,total=total,
+                         detalhes_limiar=detalhes_limiar)
 
     def estado_edicao(self,token,versao,aula):
         return self._atualizacoes.estado(token,versao,aula)
+
+    def primeira_data(self, token, versao, *, filtros=None):
+        self.contas.exigir(token, Acao.CONSULTAR)
+        return primeira_data(self.source, versao, filtros=filtros)
+
+    def metricas_catalogo(self, token, versao=None):
+        self.contas.exigir(token, Acao.CONSULTAR)
+        return contar_catalogo(self.source, versao)
+
+    def contar_aulas(self, token, filtros):
+        self.contas.exigir(token, Acao.CONSULTAR)
+        return contar_aulas(self.source, filtros)
+
+    def detalhes(self, token, kind, ids):
+        self.contas.exigir(token, Acao.CONSULTAR)
+        return detalhes(self.source, kind, ids)
 
     def atualizar_aula(self,token,versao,aula,*,etag,alteracoes):
         return self._atualizacoes.atualizar(token,versao,aula,etag=etag,alteracoes=alteracoes)
@@ -47,14 +64,14 @@ class ServicosAutorizados:
     def registar_configuracao(self,token,config,*,anterior_sha256):
         return self._avaliacoes.registar_configuracao(token,config,anterior_sha256=anterior_sha256)
 
-    def historico_avaliacoes(self,token,*,pagina=1,limite=50):
-        return self._avaliacoes.historico_avaliacoes(token,pagina=pagina,limite=limite)
+    def historico_avaliacoes(self,token,*,pagina=1,limite=50,versao=None,pesquisa=None):
+        return self._avaliacoes.historico_avaliacoes(token,pagina=pagina,limite=limite,versao=versao,pesquisa=pesquisa)
 
     def resultados_avaliacao(self,token,execucao):
         return self._avaliacoes.resultados_avaliacao(token,execucao)
 
-    def violacoes_avaliacao(self,token,execucao,*,pagina=1,limite=50):
-        return self._avaliacoes.violacoes_avaliacao(token,execucao,pagina=pagina,limite=limite)
+    def violacoes_avaliacao(self,token,execucao,*,pagina=1,limite=50,aula=None,regra=None):
+        return self._avaliacoes.violacoes_avaliacao(token,execucao,pagina=pagina,limite=limite,aula=aula,regra=regra)
 
     def avaliar_publicar(self,token,versao,*,revisao):
         return self._avaliacoes.avaliar_publicar(token,versao,revisao=revisao)
@@ -64,6 +81,9 @@ class ServicosAutorizados:
 
     def comparar_variantes(self,token,esquerda,direita,*,pagina=1,limite=50):
         return self._diferencas.comparar(token,esquerda,direita,pagina=pagina,limite=limite)
+
+    def capturar_comparacao(self, token, esquerda, direita):
+        return self._diferencas.capturar(token, esquerda, direita)
 
     def estado_variante(self,token,versao):
         return self._ciclo.estado(token,versao)
@@ -117,6 +137,9 @@ class ServicosAutorizados:
 
     def listar_pedidos(self,token,*,estado=None,meus=False,pagina=1,limite=50):
         return self._requests().listar(token,estado=estado,meus=meus,pagina=pagina,limite=limite)
+
+    def contar_pedidos(self, token):
+        return self._requests().contar(token)
 
     def cancelar_pedido(self,token,pedido,*,etag,motivo):
         return self._requests().cancelar(token,pedido,etag=etag,motivo=motivo)

@@ -1,0 +1,9 @@
+{% macro guard() %}
+<input type="hidden" name="csrf" value="{{ g.csrf }}"><input type="hidden" name="nonce" value="{{ nonce() }}">
+{% endmacro %}
+
+{% macro profiles(current=()) %}
+<fieldset><legend>Perfis</legend>{% for key, name in role_labels.items() %}
+<label class="check"><input type="checkbox" name="perfis" value="{{ key }}"{% if key in current %} checked{% endif %}> {{ name }}</label>{% endfor %}
+</fieldset>
+{% endmacro %}

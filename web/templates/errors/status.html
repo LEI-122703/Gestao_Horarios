@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon %}
+{% block content %}
+<section class="status-page panel">
+  <span class="tag neutral">{{ code }}</span>
+  <h1>{{ title }}</h1><p>{{ detail }}</p>
+  {% if g.incident %}<p><a href="{{ url_for('ops.task', ident=g.incident) }}">Consultar resultado por confirmar</a></p>{% endif %}
+  <a class="button primary" href="{{ url_for('web.index') }}">{{ 'Voltar à página inicial' if g.user else 'Ir para o início de sessão' }} {{ icon('next') }}</a>
+</section>
+{% endblock %}

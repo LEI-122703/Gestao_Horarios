@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import scope, pager, cell with context %}
+{% from "operations/forms.html" import guard with context %}
+{% from "components/picker.html" import picker with context %}
+{% macro equivalence(requirement='', options='') %}
+<div class="parameter-row" data-row>
+  <label>Característica requerida<input name="caracteristica" maxlength="160" value="{{ requirement }}"></label>
+  <label>Características equivalentes<input name="equivalentes" maxlength="250" value="{{ options }}" placeholder="Ex. Projetor | Ecrã"></label>
+  <button type="button" class="button secondary" data-remove-row>Remover</button>
+</div>
+{% endmacro %}
+{% macro interval(day='', start='', end='') %}
+<div class="parameter-row" data-row>
+  <label>Dia da semana<select name="dia">{% for name in ['Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado','Domingo'] %}
+  <option value="{{ loop.index }}"{% if day | int == loop.index %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+  <label>Início<input type="time" step="1" name="janela_inicio" value="{{ start }}"></label>
+  <label>Fim<input type="time" step="1" name="janela_fim" value="{{ end }}"></label>
+  <button type="button" class="button secondary" data-remove-row>Remover</button>
+</div>
+{% endmacro %}
+{% block content %}
+<header class="page-heading"><h1>Regras e violações</h1><p>Configure regras do projeto e consulte os resultados publicados. As configurações de demonstração são académicas.</p></header>
+<section class="panel"><header class="panel-heading"><h2>Catálogo de regras</h2><span class="tag neutral">R01–R09</span></header>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Catálogo de regras"><table>
+<thead><tr><th>Código</th><th>Nome</th><th>Configuração atual</th></tr></thead>
+<tbody>{% for key,name in rules.items() %}<tr><th scope="row">{{ key }}</th><td>{{ name }}
+{% for detail in definitions.get(key,[]) %}<small>{{ detail }}</small>{% endfor %}</td>
+<td>{{ selected_config.configuracao.regras.get(key, 'Inativa') if selected_config else 'Sem revisão' }}</td></tr>{% endfor %}</tbody>
+</table></div></section>
+{% if can_config %}<section class="panel section-gap"><header class="panel-heading"><h2>Registar revisão das regras</h2></header>
+<form class="filters" method="post" action="{{ url_for('ops.configure_rules') }}">
+  {{ guard() }}<input type="hidden" name="anterior" value="{{ selected_config.sha256 if selected_config else '' }}">
+  <div class="filter-grid">{% for key,name in rules.items() %}
+    {% set current = selected_config.configuracao.regras.get(key) if selected_config else none %}
+    <div><label for="{{ key }}">{{ key }} · {{ name }}</label><select name="{{ key }}" id="{{ key }}">
+      <option value="">Inativa</option><option value="obrigatoria" {% if current=='obrigatoria' %}selected{% endif %}>Obrigatória</option>
+      <option value="preferencial" {% if current=='preferencial' %}selected{% endif %}>Preferencial</option>
+    </select></div>
+  {% endfor %}</div>
+  <label for="limite">Limite de duração em minutos</label><input id="limite" type="number" name="limite" min="1" value="{{ selected_config.configuracao.limite_duracao if selected_config else 180 }}" required>
+  <details class="parameter-settings"><summary>Equivalências de características de sala · R05</summary>
+    <p class="form-help">Separe alternativas com |. Deixe os campos vazios para usar as características originais.</p>
+    <div data-repeatable><div data-rows>
+    {% set equivalences = selected_config.configuracao.equivalencias if selected_config else {} %}
+    {% for key, names in equivalences.items() %}{{ equivalence(key, names | join(' | ')) }}
+    {% else %}{{ equivalence() }}{% endfor %}
+    </div><template>{{ equivalence() }}</template><button type="button" class="button secondary" data-add-row>Adicionar equivalência</button></div>
+  </details>
+  <details class="parameter-settings"><summary>Mancha horária por dia · R09</summary>
+    <p class="form-help">Uma mancha aplica-se à versão selecionada e pode ter vários intervalos por dia.</p>
+    <label for="mancha-nome">Nome da mancha</label><input id="mancha-nome" name="mancha_nome" maxlength="150" value="{{ window.identificador if window else '' }}">
+    {{ picker('mancha_versao','versoes','Versão da mancha',window_version) }}
+    <div data-repeatable><div data-rows>
+    {% set days = window.dias if window else {} %}
+    {% for day, entries in days.items() %}{% for entry in entries %}{{ interval(day,entry[0],entry[1]) }}{% endfor %}
+    {% else %}{{ interval() }}{% endfor %}
+    </div><template>{{ interval() }}</template><button type="button" class="button secondary" data-add-row>Adicionar intervalo</button></div>
+  </details><button class="button primary">Registar nova revisão</button>
+</form></section>{% endif %}
+<section class="panel section-gap"><header class="panel-heading"><h2>Revisões das regras</h2></header>
+<div class="panel-body">{% for row in configs.itens %}<details><summary>Revisão {{ row.revisao }} · {{ 'Publicada' if row.publicada else 'Registada localmente' }}</summary>
+<p>Limite de duração {{ row.configuracao.limite_duracao }} min</p><ul>{% for key, kind in row.configuracao.regras.items() %}
+<li>{{ rules.get(key,key) }} · {{ 'Obrigatória' if kind == 'obrigatoria' else 'Preferencial' }}</li>{% endfor %}</ul>
+<details class="technical"><summary>Configuração técnica</summary><pre>{{ row.configuracao | tojson(indent=2) }}</pre></details></details>
+{% else %}<p>Sem configurações registadas.</p>{% endfor %}</div>
+{{ pager(configs, {}, 'revisoes') }}
+</section>
+{% if can_evaluate and configs.itens %}
+<section class="panel section-gap"><header class="panel-heading"><h2>Publicar avaliação</h2></header>
+<div class="panel-body">{{ scope(catalogue, label, scope_label) }}
+{% if catalogue.version and (catalogue.version | values('estado')) %}
+<form class="filters" method="post" action="{{ url_for('ops.evaluate') }}">
+  {{ guard() }}<input type="hidden" name="versao" value="{{ catalogue.version.id }}">
+  <label for="revisao">Revisão das regras a executar</label><select id="revisao" name="revisao" required>
+    {% for row in configs.itens %}<option value="{{ row.revisao }}">{{ row.revisao }} · {{ row.configuracao.regras.keys() | join(', ') }}</option>{% endfor %}
+  </select><button class="button primary">Publicar avaliação</button>
+</form>{% endif %}</div></section>
+{% endif %}
+<section class="panel section-gap"><header class="panel-heading"><h2>Histórico de avaliações</h2></header><div class="panel-body">
+{% for run in history.itens %}<p class="record-row"><a href="{{ url_for('ops.assessment', ident=run.execucao | short) }}">{{ publication_names.get(run.referencia.versao,{}).get('name','Ver avaliação') }}</a> <span>Revisão {{ run.revisao }} · {{ run.resumo.regras.keys() | join(', ') }}</span></p>
+{% else %}<p>Sem avaliações publicadas.</p>{% endfor %}</div>{{ pager(history,{}) }}</section>
+{% endblock %}

@@ -85,31 +85,67 @@ class Avaliacoes:
                 raise AuditoriaIncerta(f'Revisão {row["sha256"]} registada; auditoria final não confirmada. Consultar histórico, não repetir.') from exc
             return row
 
-    def historico_avaliacoes(self, token, *, pagina=1, limite=50):
+    def historico_avaliacoes(self, token, *, pagina=1, limite=50, versao=None, pesquisa=None):
         self.contas.exigir(token,Acao.CONSULTAR); bounds(pagina,limite)
         with LOCK:
-            return page(p.listing(self.source)['execucoes'],pagina,limite)
+            items = p.listing(self.source)['execucoes']
+            if versao is not None:
+                scope = str(a.m.version_iri(versao))
+                items = [item for item in items if item['referencia']['versao'] == scope]
+            if pesquisa:
+                from .servicos_consulta import PREFIX, local_iri, select, text
+                term = text(pesquisa)
+                versions = sorted({item['referencia']['versao'] for item in items})
+                matches = set()
+                for start in range(0, len(versions), 200):
+                    iris = ' '.join(map(local_iri, versions[start:start+200]))
+                    query = PREFIX + f'''SELECT DISTINCT ?v WHERE {{
+                        VALUES ?v {{ {iris} }} ?v rdfs:label ?nome .
+                        FILTER(CONTAINS(LCASE(STR(?nome)), LCASE({term}))) }}'''
+                    matches.update(str(row.v) for row in select(self.source, query))
+                items = [item for item in items if item['referencia']['versao'] in matches]
+            return page(items, pagina, limite)
 
     def resultados_avaliacao(self, token, execucao):
         self.contas.exigir(token,Acao.CONSULTAR)
         with LOCK: return p.results(self.source,execucao)
 
-    def violacoes_avaliacao(self, token, execucao, *, pagina=1, limite=50):
+    def violacoes_avaliacao(self, token, execucao, *, pagina=1, limite=50, aula=None, regra=None):
         self.contas.exigir(token,Acao.CONSULTAR); offset=bounds(pagina,limite)
         run=p.run_iri(execucao); ads=a.ADS
         with LOCK:
             entries,_=p.read_registry(self.source); p.check_graphs(self.source,entries)
             if str(run) not in entries: raise ValueError('Execução não publicada.')
             graph=p.graph_iri(entries[str(run)]['grafo'])
+            lesson_filter = ''
+            if aula is not None:
+                lesson = a.m.version_iri(aula).n3()
+                lesson_filter = f'?violacao ({ads.violacaoDaAula.n3()}|^{ads.temViolacao.n3()}) {lesson} .'
+            rule_filter = ''
+            if regra is not None:
+                if regra not in a.m.RULES:
+                    raise ValueError('Regra desconhecida.')
+                ids = ' '.join(str(node.n3()) for node in self._rule_ids(regra))
+                rule_filter = (f'VALUES ?regra {{ {ids} }} ?resultado {ads.resultadoDaConfiguracaoRegra.n3()} ?conf . '
+                               f'?conf {ads.configuracaoDaRegra.n3()} ?regra .')
             q=f'''SELECT DISTINCT ?resultado ?violacao ?motivo ?evidencia WHERE {{ GRAPH {graph.n3()} {{
                 ?resultado a {ads.ResultadoValidacao.n3()}; {ads.resultadoDaExecucao.n3()} {run.n3()};
                 {ads.estadoResultado.n3()} {ads['validacao-violacao'].n3()}; {ads.registaViolacao.n3()} ?violacao;
                 {ads.justificacaoResultado.n3()} ?motivo; {ads.referenciaEvidencia.n3()} ?evidencia .
+                {lesson_filter} {rule_filter}
             }} }} ORDER BY ?resultado ?violacao ?motivo ?evidencia LIMIT {limite+1} OFFSET {offset}'''
             items=[{'resultado':str(r.resultado),'violacao':str(r.violacao),'motivo':str(r.motivo),
                     'evidencia':json.loads(str(r.evidencia))} for r in self.source.select(q)]
             if len({r['resultado'] for r in items})!=len(items): raise ValueError('Resultados ambíguos.')
-            return {'execucao':str(run),'pagina':pagina,'limite':limite,'tem_seguinte':len(items)>limite,'itens':items[:limite]}
+            return {'execucao':str(run),'pagina':pagina,'limite':limite,'tem_seguinte':len(items)>limite,
+                    'versao': entries[str(run)]['manifesto']['referencia']['versao'], 'itens':items[:limite]}
+
+    def _rule_ids(self, code):
+        from rdflib import Literal, URIRef
+        term = Literal(code).n3()
+        predicate = a.ADS.codigoRegra.n3()
+        rows = self.source.select(f'SELECT DISTINCT ?r WHERE {{ ?r {predicate} ?c . FILTER(STR(?c) = {term}) }}')
+        return [row.r for row in rows if isinstance(row.r, URIRef)]
 
     def _immutable(self,version):
         ads=a.ADS

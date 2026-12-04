@@ -111,3 +111,41 @@ sem remover verificações. Usar testes direcionados durante a implementação
 web e uma regressão integral na validação final. Não ativar paralelização
 ou aumentar heap sem medir a memória e verificar isolamento.
 Registo completo dos tempos: [execução 8C](evidencias/fase-8c/execucao-local.txt).
+
+## Interface web, Fase 9C
+
+Medições locais com Flask e Fuseki 3031, no mesmo dataset de validação
+`ads-operacional-validacao` antes e depois. Cada valor indica chamadas
+do pedido web ao Fuseki e a duração de uma leitura. A carga integral usa
+o dataset independente `ads-operacional-9c` e uma versão com 25 849 aulas.
+Os tempos incluem a renderização e variam com o estado do servidor e a
+população selecionada. São observações locais, sem teste de carga.
+
+- Visão geral passou de 17 chamadas e 394 ms para 9 chamadas e 80 ms.
+  Na carga integral foram 9 chamadas e 606 ms.
+- Semana passou de 12 chamadas e 318 ms para 10 chamadas e 182 ms.
+  Na carga integral foram 10 chamadas e 2709 ms.
+- Lista de aulas manteve 9 chamadas e passou de 182 ms para 147 ms.
+  Na carga integral foram 9 chamadas e 1132 ms.
+- Salas mantiveram 3 chamadas e passaram de 84 ms para 69 ms.
+  Na carga integral foram 3 chamadas e 79 ms.
+- Docentes mantiveram 3 chamadas e passaram de 88 ms para 63 ms.
+  Na carga integral foram 3 chamadas e 50 ms.
+- Detalhe da aula manteve 7 chamadas e passou de 127 ms para 91 ms.
+  Na carga integral foram 7 chamadas e 52 ms.
+- Pedidos passaram de 4 chamadas e 116 ms para 8 chamadas e 176 ms.
+  O aumento inclui a resolução em lote de aulas e salas. Na carga
+  integral, sem pedidos, foi 1 chamada e 15 ms.
+
+A visão geral agrega contagens num único pedido e os catálogos necessários
+são reutilizados durante o pedido HTTP. A grelha semanal só resolve os
+rótulos quando tem até 100 blocos visíveis. O serviço limita a recolha a
+200 aulas por semana e sinaliza resultados parciais. A lista normal mostra
+20 resultados por página. Os resultados de comparação estrutural são
+persistidos com o âmbito e as impressões digitais da execução. Paginar
+um resultado concluído lê a parcela autorizada do registo local.
+
+A demonstração das três áreas em s2 levou 41,38 s e o processo web
+registou 571 consultas e duas atualizações. O trabalhador correu num
+processo separado. Estes totais web incluem a leitura repetida de páginas
+para capturas e têm âmbito diferente dos números de cada rota.
