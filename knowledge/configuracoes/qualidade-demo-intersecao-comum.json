@@ -1,0 +1,14 @@
+{
+  "pesos": {
+    "aulas-sobrelotadas": 1,
+    "aulas-excesso-duracao": 1,
+    "aulas-conflito-sala": 0,
+    "aulas-conflito-turma": 0,
+    "aulas-salas-inadequadas": 0,
+    "aulas-conflito-turno": 0,
+    "aulas-sem-sala": 0,
+    "aulas-fora-mancha": 0
+  },
+  "modo": "intersecao-comum",
+  "cobertura_minima_percentagem": 90
+}

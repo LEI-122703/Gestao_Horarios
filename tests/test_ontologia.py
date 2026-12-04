@@ -659,17 +659,34 @@ class ModeloOWLTests(unittest.TestCase):
                 self.assertIsInstance(restriction, BNode)
                 self.assertIn((restriction, RDF.type, OWL.Restriction), graph)
                 prop = graph.value(restriction, OWL.onProperty)
-                for constructor in (OWL.someValuesFrom, OWL.allValuesFrom, OWL.maxQualifiedCardinality):
+                for constructor in (OWL.someValuesFrom, OWL.allValuesFrom,
+                                    OWL.maxQualifiedCardinality, OWL.qualifiedCardinality):
                     value = graph.value(restriction, constructor)
                     if value is not None:
                         observed.add((cls, prop, constructor, value))
-                if graph.value(restriction, OWL.maxQualifiedCardinality) is not None:
-                    self.assertEqual(graph.value(restriction, OWL.onClass), ADS.Sala)
+                expected_class = {
+                    ADS.ocorreEm: ADS.Sala,
+                    ADS.emSemestre: ADS.Semestre,
+                    ADS.representaOcorrencia: ADS.OcorrenciaAula,
+                    ADS.pertenceAHorario: ADS.Horario,
+                    ADS.pertenceAVersao: ADS.VersaoHorario,
+                }.get(prop)
+                if (graph.value(restriction, OWL.maxQualifiedCardinality) is not None or
+                        graph.value(restriction, OWL.qualifiedCardinality) is not None):
+                    self.assertIsNotNone(expected_class)
+                    self.assertEqual(graph.value(restriction, OWL.onClass), expected_class)
         self.assertEqual(observed, {
             (ADS.Aula, ADS.temTurno, OWL.someValuesFrom, ADS.Turno),
-            (ADS.Aula, ADS.pertenceAHorario, OWL.someValuesFrom, ADS.Horario),
+            (ADS.Aula, ADS.pertenceAHorario, OWL.qualifiedCardinality,
+             Literal(1, datatype=XSD.nonNegativeInteger)),
+            (ADS.Aula, ADS.pertenceAVersao, OWL.qualifiedCardinality,
+             Literal(1, datatype=XSD.nonNegativeInteger)),
             (ADS.Aula, ADS.ocorreEm, OWL.allValuesFrom, ADS.Sala),
             (ADS.Aula, ADS.ocorreEm, OWL.maxQualifiedCardinality,
+             Literal(1, datatype=XSD.nonNegativeInteger)),
+            (ADS.Aula, ADS.emSemestre, OWL.maxQualifiedCardinality,
+             Literal(1, datatype=XSD.nonNegativeInteger)),
+            (ADS.Aula, ADS.representaOcorrencia, OWL.qualifiedCardinality,
              Literal(1, datatype=XSD.nonNegativeInteger)),
             (ADS.Sala, ADS.localizadaEm, OWL.someValuesFrom, ADS.Edificio),
         })
@@ -716,13 +733,42 @@ class ExportacoesTests(unittest.TestCase):
             self.assertEqual(len(list(graph.subjects(RDF.type, OWL.Ontology))), 1)
 
     def test_modelo_nao_contem_individuos_csv_ou_cenarios(self):
-        self.assertEqual(set(self.modelo.subjects(RDF.type, OWL.NamedIndividual)), {RULE})
+        controlled = {
+            ADS.EstadoVersao: {ADS["estado-rascunho"], ADS["estado-proposta"],
+                              ADS["estado-em-vigor"], ADS["estado-arquivada"]},
+            ADS.TipoVersao: {ADS["tipo-original-importada"], ADS["tipo-variante-proposta"],
+                            ADS["tipo-alteracao-aprovada"]},
+            ADS.Regra: {RULE, *(ADS[f"regra-{name}"] for name in (
+                "duracao-consecutiva", "conflito-sala", "conflito-turma", "adequacao-sala", "conflito-turno",
+                "validade-intervalo", "conflito-professor", "mancha-horaria"))},
+            ADS.CriterioQualidade: {ADS[f"criterio-aulas-{name}"] for name in (
+                "sobrelotadas", "excesso-duracao", "conflito-sala", "conflito-turma", "salas-inadequadas",
+                "conflito-turno", "sem-sala", "fora-mancha")},
+            ADS.NaturezaRestricao: {ADS["natureza-obrigatoria"], ADS["natureza-preferencial"]},
+            ADS.EstadoValidacao: {ADS[f"validacao-{name}"] for name in (
+                "conforme", "violacao", "indeterminado", "nao-aplicavel")},
+            ADS.DirecaoOtimizacao: {ADS["direcao-minimizar"], ADS["direcao-maximizar"]},
+            ADS.EstadoMetrica: {ADS["metrica-calculada"], ADS["metrica-sem-dados"]},
+            ADS.EstadoMudancaSala: {ADS[f"pedido-{name}"] for name in (
+                "pendente", "em-analise", "aprovado", "rejeitado", "cancelado", "aplicado")},
+            ADS.DecisaoMudancaSala: {ADS[f"decisao-pedido-{name}"] for name in ("aprovar", "rejeitar", "cancelar")},
+        }
+        expected = set().union(*controlled.values())
+        self.assertEqual(set(self.modelo.subjects(RDF.type, OWL.NamedIndividual)), expected)
         for cls in self.modelo.subjects(RDF.type, OWL.Class):
-            if cls != ADS.Regra:
-                self.assertFalse(list(self.modelo.subjects(RDF.type, cls)))
+            self.assertEqual(set(self.modelo.subjects(RDF.type, cls)), controlled.get(cls, set()))
+        catalogue_fields = {
+            cls: {ADS[name] for name in names.split()} for cls, names in (
+                (ADS.Regra, "codigoRegra finalidadeRegra categoriaRegra fonteRegra estatutoRegra mecanismoRegra"),
+                (ADS.CriterioQualidade, "codigoCriterio unidadeMedidaCriterio metodoCalculoCriterio "
+                                      "normalizacaoCriterio direcaoOtimizacao regraRelacionadaCriterio"),
+            )
+        }
         for type_ in (OWL.ObjectProperty, OWL.DatatypeProperty):
             for prop in self.modelo.subjects(RDF.type, type_):
-                self.assertFalse(list(self.modelo.triples((None, prop, None))))
+                allowed = {subject for cls, fields in catalogue_fields.items() if prop in fields
+                           for subject in controlled[cls]}
+                self.assertLessEqual(set(self.modelo.subjects(prop, None)), allowed)
         self.assertFalse(any("demo-" in str(term) for triple in self.modelo for term in triple))
 
     def test_todos_os_tipos_e_predicados_do_dominio_estao_no_modelo(self):
@@ -784,8 +830,14 @@ class ExportacoesTests(unittest.TestCase):
         self.assertFalse(list(self.completo.objects(ADS["sala-0s08"], ADS.localizadaEm)))
         self.assertEqual(summary["resultados"], {"Conforme": 20369, "Violação": 3341, "Indeterminado": 2309})
         self.assertEqual(summary["violacoes"], 3341)
-        for cls in (ADS.Professor, ADS.ResponsavelHorario, ADS.PedidoAlteracao, ADS.AvaliacaoQualidade):
+        for cls in (ADS.ResponsavelHorario, ADS.PedidoAlteracao, ADS.AvaliacaoQualidade):
             self.assertFalse(list(self.completo.subjects(RDF.type, cls)))
+        professores = set(self.completo.subjects(RDF.type, ADS.Professor))
+        if professores:
+            from scripts.importar_docentes import professor_iri
+            from scripts.analisar_docentes import FIELDS, read_csv
+            fontes = read_csv(ROOT / "data/scraped/docentes_uc_parcial.csv", FIELDS)
+            self.assertEqual(professores, {professor_iri(r["docente_id"].strip()) for r in fontes})
         # Compara a exportação com uma nova importação de todas as linhas,
         # incluindo duplicados e as ligações/propriedades de cada aula.
         imported = load_model()

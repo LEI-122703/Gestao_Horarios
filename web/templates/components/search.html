@@ -1,0 +1,8 @@
+{% from "components/ui.html" import icon %}
+{% macro search_form(search, text) %}
+<form method="get" class="filters search-form">
+  <div><label for="pesquisa">{{ text }}</label><input id="pesquisa" name="pesquisa" type="search" maxlength="200" value="{{ search }}"></div>
+  <button type="submit" class="button primary">{{ icon('search') }} Pesquisar</button>
+  {% if search %}<a class="button secondary" href="{{ url_for(request.endpoint) }}">Limpar</a>{% endif %}
+</form>
+{% endmacro %}

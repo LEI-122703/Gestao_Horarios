@@ -1,0 +1,9 @@
+PREFIX ads: <https://example.org/ads/iscte#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?uc ?nomeUC ?curso ?nomeCurso ?ano ?semestre ?docente ?nome WHERE {
+ ?atividade a ads:AtividadeDocente ; ads:docenteDaAtividade ?docente ; ads:estadoCorrespondenciaAtividade "Confirmada"^^xsd:string ; ads:anoLetivoAtividade ?ano ; ads:semestreAtividade ?semestre ; ads:ucReconciliadaAtividade ?uc .
+ ?docente ads:nomePessoa ?nome . ?uc rdfs:label ?nomeUC .
+ ?curso ads:temUnidadeExecucao ?uc ; rdfs:label ?nomeCurso .
+} ORDER BY ?nomeUC ?curso ?ano ?semestre ?nome

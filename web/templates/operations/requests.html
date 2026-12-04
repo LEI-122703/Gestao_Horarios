@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import pager with context %}
+{% block content %}
+<header class="page-heading"><h1>Pedidos de sala</h1><p>Para submeter um pedido, abra o detalhe de uma aula da versão em vigor.</p></header>
+<section class="panel"><header class="panel-heading"><h2>{{ 'Pedidos autorizados' if manager else 'Os meus pedidos' }}</h2></header>
+<form class="filters search-form" method="get">
+  <div><label for="estado">Estado</label><select id="estado" name="estado"><option value="">Todos</option>
+    {% for state in states %}<option value="{{ state }}" {% if params.estado == state %}selected{% endif %}>{{ state | replace('-', ' ') | capitalize }}</option>{% endfor %}
+  </select></div>
+  {% if manager %}<label class="check"><input type="checkbox" name="meus" value="1"{% if params.meus %} checked{% endif %}> Só os meus pedidos</label>{% endif %}
+  <button class="button primary">Filtrar</button>
+</form>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Pedidos de mudança de sala"><table>
+<thead><tr><th>Unidade curricular</th><th>Sala na submissão</th><th>Sala pretendida</th><th>Submissão</th><th>Estado</th>{% if manager %}<th>Autor</th>{% endif %}</tr></thead>
+<tbody>{% for item in data.itens %}<tr><th scope="row"><a href="{{ url_for('ops.room_request', ident=item.pedido | short) }}">{% if item.aula in lessons %}{{ lessons[item.aula] | lesson_name }}{% else %}Consultar pedido{% endif %}</a></th>
+{% for key in ('sala_original','sala_pretendida') %}<td>{{ label(room_names[item[key]]) if item[key] in room_names else 'Sem indicação' }}</td>{% endfor %}
+<td>{{ item.data_submissao | data_hora }}</td><td><span class="tag {{ 'online' if item.estado in ('aplicado','aprovado') else ('warning' if item.estado in ('em-analise','pendente') else 'neutral') }}">{{ item.estado | replace('-', ' ') | capitalize }}</span></td>
+{% if manager %}<td>{{ people.get(item.autor,'Autor sem designação') }}</td>{% endif %}</tr>
+{% else %}<tr><td colspan="{{ 6 if manager else 5 }}">Sem pedidos neste âmbito.</td></tr>{% endfor %}</tbody></table></div>
+{{ pager(data,params) }}</section>
+{% endblock %}

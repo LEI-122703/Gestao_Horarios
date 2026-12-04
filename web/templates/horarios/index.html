@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, scope, cell, list_header, pager, empty with context %}
+{% from "horarios/filters.html" import filters with context %}
+{% block content %}
+<header class="page-heading"><h1>Horários</h1><p>Consulte as aulas de uma versão do horário letivo.</p></header>
+{{ scope(catalog, label, scope_label, 'lista') }}
+{% if data %}
+<section class="panel lessons">
+  <header class="panel-heading">
+    <div><h2>{{ label(catalog.version) }}</h2><p>{{ scope_label(catalog.schedule) }} · {{ data.total }} resultados</p></div>
+    <div class="tag neutral">{{ cell(catalog.version, 'estado') }}</div>
+  </header>
+  <div class="panel-body view-tabs">
+    <a class="button secondary" href="{{ url_for('web.lessons', **dict(params, vista='semana')) }}">Semana</a>
+    <a class="button primary" aria-current="page" href="{{ url_for('web.lessons', **params) }}">Lista</a>
+  </div>
+  {{ filters(catalog, criteria, options, 'lista') }}
+  {% if data.itens %}
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Aulas da versão selecionada"><table>
+    <thead><tr>{% for header in ['Data', 'Início', 'Fim', 'Unidade curricular', 'Turno', 'Turma', 'Sala', 'Inscritos', 'Docentes atribuídos', 'Detalhe'] %}<th scope="col">{{ header }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for item in data.itens %}<tr>
+      {% for field, column in [('data','Data'),('inicio','Início'),('fim','Fim'),('uc','Unidade curricular'),('turno','Turno'),
+        ('turma','Turma'),('sala','Sala'),('inscritos','Inscritos'),('docentes_atribuidos','Docentes atribuídos')] %}
+      <td data-label="{{ column }}">{{ cell(item, field) }}</td>{% endfor %}
+      <td><a class="row-link" href="{{ url_for('calendar.lesson', versao=catalog.version.id | short, aula=item.id | short, retorno=retorno) }}">Ver aula</a></td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}{{ empty('Nenhuma aula encontrada', 'Experimente alterar os filtros ou selecionar outra versão.') }}{% endif %}
+  {{ pager(data, params) }}
+</section>
+{% else %}<section class="panel">{{ empty('Sem versões disponíveis', 'Selecione outro horário para consultar as aulas.') }}</section>{% endif %}
+{% endblock %}

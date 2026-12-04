@@ -1,0 +1,27 @@
+ID,Título,Requisito,Dependências,Critério de aceitação,Estado,Responsável
+F0-01,Registar âmbito e referência de partida,RT,,Commit e requisitos identificados; evidência de reprodução registada,Âmbito e referência publicados (346032e); validação pelo grupo a confirmar,Por atribuir
+F0-02,Configurar quadro de gestão e responsabilidades,RT,F0-01,"Quadro real, processo, responsáveis e prazos confirmados",Backlog e publicação GitHub demonstrados; evidência da plataforma de coordenação e responsáveis por confirmar,Por atribuir
+F1-01,Auditar ontologia e axiomas atuais,R2,F0-01,Inventário e problemas documentados; validação no Protégé,Concluído e publicado,Por atribuir
+F1-02,Modelar semestre e identidade imutável da aula,R2/R5/R7,F1-01,Identidade independente de sala e hora; semestre explícito ou desconhecido; portabilidade LF/CRLF,Concluído e publicado,Por atribuir
+F1-03,"Modelar versões, regras, avaliações e pedidos",R2/R5/R7,F1-02,"Modelo conceptual revisto, consistente e documentado",Concluído e publicado (a853ad8),Por atribuir
+F2-01,Adaptar importação e preservar proveniência,R2,F1-03,Registos originais preservados; resultados reproduzidos e semestres validados,Concluído e publicado (96f4d7e),Por atribuir
+F2-02,Integrar associações docentes–UC confirmadas,R2,F2-01,Associações com proveniência; sem atribuição inventada a turnos,Concluído e publicado (96f4d7e),Por atribuir
+F3-01,Configurar armazenamento RDF persistente,R2,F2-01,"Consulta, escrita isolada, indisponibilidade controlada e persistência após reinício testadas; backup/restauro pendente",Concluído e publicado (a9fd906),Por atribuir
+F4-01,Generalizar auditoria de capacidade,R2,F3-01,"Resultados conforme, violação e indeterminado por versão",Concluído e publicado (d277f688),Por atribuir
+F4-02,Implementar duração consecutiva parametrizável,R2,F4-01,"Testes no limite, acima do limite e dados incompletos",Concluído e publicado (d277f688),Por atribuir
+F4-03,Implementar restantes regras validadas,R2,F4-01,Conflitos e adequação com testes de duplicados e aulas partilhadas,Concluído e publicado (d277f688),Por atribuir
+F4-04,Configurar e versionar regras,R2,F4-02;F4-03,Parâmetros e resultados reproduzíveis,Concluído e publicado (d277f688),Por atribuir
+F5-01,Serviços de consulta e atualização,R2,F3-01,Filtros e atualizações persistentes autorizadas,Concluído e publicado (eae3b92); escrita positiva em Fuseki isolado validada na Fase 6,Por atribuir
+F5-02,Definir perfis e autorização,R2/R5/R7,F5-01,Ações proibidas bloqueadas e ações válidas registadas,Concluído e publicado (eae3b92); permissões de versões atualizadas na Fase 6; segurança web implementada na Fase 9; auditoria final aprovada na Fase 10,Por atribuir
+F6-01,Criar versões e diferenças por aula,R5/R7,F2-01;F3-01;F5-02,Original preservado; variantes isoladas com autoria,Concluído e publicado (d7e8a56),Por atribuir
+F7-01,Calcular métricas de qualidade,R5,F4-04;F6-01,Métricas por versão e cobertura explícita,Concluído e publicado (2d4741e),Por atribuir
+F7-02,Comparar versões com pesos e critérios comuns,R5,F7-01,Comparação de pelo menos duas variantes do mesmo semestre,Concluído e publicado (2d4741e),Por atribuir
+F8-01,Submeter e consultar pedidos,R7,F6-01;F5-02,"Pedido persistido com aula, motivo, estado e autor",Concluído e publicado (ed41e441),Por atribuir
+F8-02,Verificar salas e impacto,R7,F7-01;F8-01,Alternativa livre e adequada ou motivo de bloqueio,Concluído e publicado (ed41e441),Por atribuir
+F8-03,Decidir e aplicar pedidos,R7,F8-02,Revalidação e aplicação consistente; rejeição sem alterações,Concluído e publicado (ed41e441),Por atribuir
+F9-01,Construir interface de dados e regras,R2,F5-01;F4-04,"Consulta, atualização e violações acessíveis pela interface",Implementado e publicado (e99cf14); regressão e demonstração web aprovadas na Fase 10,Por atribuir
+F9-02,Construir interface de versões e comparação,R5,F7-02,Demonstração de comparação pela interface,Implementado e publicado (e99cf14); regressão e demonstração web aprovadas na Fase 10,Por atribuir
+F9-03,Construir interface de pedidos,R7,F8-03,"Demonstração de submissão, decisão e histórico",Implementado e publicado (e99cf14); regressão e demonstração web aprovadas na Fase 10,Por atribuir
+F10-01,Executar regressão e testes ponta a ponta,R2/R5/R7,F9-01;F9-02;F9-03,Regressão integral e auditorias em TDB2 isolado; relatório e prova de publicação,Campanha integral aprovada (540/540; 11 etapas) e publicada em origin/goncalo (208bd92),Por atribuir
+F11-01,"Documentar requisitos, arquitetura e UML/BPMN",RT,F0-01,Diagramas correspondentes à implementação real,Documentação e fontes UML/BPMN revistas e publicadas (2962444),Por atribuir
+F11-02,"Finalizar README, demonstração e entrega",RT,F10-01;F11-01,README e manuais; instalação limpa; demonstração dos três requisitos e ZIP verificado,Reprodução limpa e revisão independente concluídas; documentação publicada (2962444); coordenação final do grupo pendente,Por atribuir

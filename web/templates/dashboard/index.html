@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, scope, empty, bars with context %}
+{% block content %}
+<header class="page-heading dashboard-heading">
+  <div><h1>Visão geral</h1><p>{{ 'Cópia da exportação histórica de 2022/2023, com alterações próprias deste ambiente.' if config.OPERACIONAL
+    else 'Consulte o horário selecionado e os catálogos académicos.' }}</p></div>
+  <span class="tag {{ 'online' if connected else 'warning' }}"><span class="status-dot"></span>{{ 'Base de dados ligada' if connected else 'Ligação indisponível' }}</span>
+</header>
+{% if not connected %}
+<section class="panel">{{ empty('Dados indisponíveis', 'A ligação à base de dados não respondeu. Volte a tentar dentro de instantes.') }}</section>
+{% else %}
+{{ scope(catalog, label, scope_label) }}
+<section class="metrics" aria-label="Indicadores">
+  {% for title, metric, glyph, context in [
+    ('Aulas', lessons, 'calendar', 'Representações da versão selecionada'),
+    ('Salas', room_total, 'room', 'Catálogo geral de salas'),
+    ('Docentes', teacher_total, 'people', 'Catálogo geral de docentes'),
+    ('Versões', catalog.versions.total if catalog.versions else none, 'layers', 'No horário selecionado')] %}
+  <article class="panel metric"><div class="metric-heading"><h2>{{ title }}</h2><span class="metric-icon">{{ icon(glyph) }}</span></div>
+    <p class="metric-value">{{ number(metric) }}</p><p class="metric-note">{{ context }}</p>
+  </article>
+  {% endfor %}
+</section>
+<div class="dashboard-panels">
+  <section class="panel assessment">
+    <header class="panel-heading"><div><h2>Avaliações publicadas</h2><p>Para a versão selecionada</p></div>{{ icon('rules', 'panel-icon') }}</header>
+    {% if runs and selected_summary %}
+    {% if runs | length > 1 %}
+    <form method="get" class="filters search-form">
+      {% for key,value in catalog.params.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+      <div><label for="avaliacao">Avaliação</label><select id="avaliacao" name="avaliacao">
+      {% for run in runs if run.id %}<option value="{{ run.id }}"{% if run == selected_summary %} selected{% endif %}>Revisão {{ run.revisao }} · Avaliação {{ loop.index }}</option>{% endfor %}
+      </select></div><button class="button secondary">Mostrar resultados</button>
+    </form>{% endif %}
+    <div class="assessment-run">
+      <div class="section-title"><h3>Revisão {{ selected_summary.revisao }}</h3>
+      {% if config.OPERACIONAL and selected_summary.id %}<a href="{{ url_for('ops.assessment', ident=selected_summary.id | short) }}">Ver violações desta avaliação</a>{% endif %}</div>
+      {% for rule in selected_summary.rules %}
+      <section class="rule-bars"><h4>{{ rule.title }}</h4>
+      {% if rule.unit %}<p class="muted assessment-unit">Unidade de resultado · {{ rule.unit }}</p>{% endif %}
+      {{ bars(rule.counts) }}</section>
+      {% else %}<p>Sem resultados por regra neste resumo.</p>{% endfor %}
+    </div>
+    {% elif runs is none %}
+    <p class="panel-body muted">{{ 'Não foi possível consultar os resumos publicados.' if catalog.version else 'Selecione uma versão para consultar os resumos.' }}</p>
+    {% else %}
+    <p class="panel-body muted">{{ 'Sem avaliações compatíveis na página consultada.' if partial else 'Sem avaliações publicadas para esta versão.' }}</p>
+    {% endif %}
+    {% if partial and runs %}<p class="panel-body muted">Resumo da primeira página do histórico.</p>{% endif %}
+  </section>
+  <section class="panel shortcuts">
+    <header class="panel-heading"><h2>Acesso rápido</h2></header>
+    {% if runs is not none or requests_total is not none %}<dl class="aside-metrics">
+      {% if runs is not none %}<div><dt>Avaliações da versão</dt><dd>{{ '≥ ' if partial else '' }}{{ number(runs | length) }}</dd></div>{% endif %}
+      {% if requests_total is not none %}<div><dt>Pedidos acessíveis à sua conta</dt><dd>{{ number(requests_total) }}</dd></div>{% endif %}
+    </dl>{% endif %}
+    <div class="shortcut-list">
+      <a href="{{ url_for('web.lessons', **catalog.params) }}">{{ icon('calendar') }} <span>Consultar horários</span> {{ icon('next') }}</a>
+      <a href="{{ url_for('web.rooms') }}">{{ icon('room') }} <span>Explorar salas</span> {{ icon('next') }}</a>
+      <a href="{{ url_for('web.teachers') }}">{{ icon('people') }} <span>Pesquisar docentes</span> {{ icon('next') }}</a>
+      {% if config.OPERACIONAL %}<a href="{{ url_for('ops.variants', **catalog.params) }}">{{ icon('layers') }} <span>Explorar variantes</span> {{ icon('next') }}</a>
+      <a href="{{ url_for('ops.requests') }}">{{ icon('request') }} <span>Consultar pedidos</span> {{ icon('next') }}</a>{% endif %}
+    </div>
+  </section>
+</div>
+<section class="panel semesters">
+  <header class="panel-heading"><div><h2>Semestres disponíveis</h2>
+    <p>{{ 'Horários da demonstração sintética.' if config.DEMONSTRACAO else 'A referência histórica corresponde ao ano letivo ' ~ historical_year ~ '.' }}</p>
+  </div>{{ icon('archive', 'panel-icon') }}</header>
+  {% if catalog.schedules.itens %}
+  <div class="semester-list">{% for item in catalog.schedules.itens %}
+    <a class="{{ 'chosen' if item == catalog.schedule }}" href="{{ url_for('web.dashboard', horario=item.id, hp=catalog.schedules.pagina) }}">
+      <span>{{ scope_label(item) }}</span>{{ icon('next') }}
+    </a>
+  {% endfor %}</div>
+  {% else %}<p class="panel-body muted">Não existem horários nesta página.</p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

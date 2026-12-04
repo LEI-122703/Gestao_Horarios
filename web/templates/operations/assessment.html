@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import pager, bars with context %}
+{% block content %}
+<header class="page-heading"><h1>Avaliação publicada</h1><a href="{{ url_for('ops.rules') }}">Voltar às regras</a></header>
+<section class="panel"><header class="panel-heading"><h2>Resultados por regra</h2></header>
+<div class="panel-body assessment-grid">
+{% for code,counts in result.regras.items() %}<article class="rule-bars"><h3>{{ rules.get(code, code) }}</h3>
+<p class="muted">{% if code == 'R02' %}Blocos por turma e aulas sem bloco{% elif code in ('R03','R04','R06','R08') %}Pares e aulas sem par{% else %}Resultados individuais{% endif %}</p>
+{{ bars(counts) }}</article>{% endfor %}</div></section>
+<section class="panel section-gap"><header class="panel-heading"><h2>Violações e evidências</h2></header><div class="panel-body">
+<form class="search-form" method="get"><div><label for="regra">Filtrar por regra</label><select id="regra" name="regra">
+<option value="">Todas</option>{% for code in result.regras %}<option value="{{ code }}"{% if code==rule %} selected{% endif %}>{{ rules.get(code,code) }}</option>{% endfor %}
+</select></div><button class="button secondary">Filtrar</button></form>
+{% for item in violations.itens %}<details><summary>{{ item.motivo }}</summary>
+<p>{{ rules.get(item.evidencia.regra,'Regra da avaliação') }}</p><ul>{% for key in item.evidencia.aulas %}
+<li><a href="{{ url_for('calendar.lesson', versao=violations.versao | short, aula=key | short) }}">{% if key in lessons %}{{ lessons[key] | lesson_name }}{% else %}Ver aula afetada{% endif %}</a></li>{% endfor %}</ul>
+<details class="technical"><summary>Evidências do resultado</summary><pre>{{ item.evidencia.evidencia | tojson(indent=2) }}</pre></details></details>
+{% else %}<p>Sem violações nesta página.</p>{% endfor %}</div>{{ pager(violations,{'ident':ident, 'regra':rule}) }}</section>
+{% endblock %}

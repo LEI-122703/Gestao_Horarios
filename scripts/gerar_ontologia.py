@@ -1,20 +1,27 @@
 """Lê modelo.owl e gera apenas horarios.owl com os indivíduos dos CSV do ISCTE."""
 import argparse
 import csv
-from collections import Counter
+import hashlib
+import json
+from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 from decimal import Decimal, InvalidOperation
+from itertools import islice
 from pathlib import Path
 
 from rdflib import Literal, XSD
 
 # Os testes importam este módulo; a linha de comandos executa-o diretamente.
 if __package__:
+    from .calendario_letivo import add_calendar, classify_date, load_calendar
     from .modelo_ontologia import BASE, ROOT, load_model, make, slug, stable_id
     from .validar_capacidade import materialize_violations, write_report
+    from .versoes_horarios import ARQUIVADA, ORIGINAL, import_partition, register_version
 else:
+    from calendario_letivo import add_calendar, classify_date, load_calendar
     from modelo_ontologia import BASE, ROOT, load_model, make, slug, stable_id
     from validar_capacidade import materialize_violations, write_report
+    from versoes_horarios import ARQUIVADA, ORIGINAL, import_partition, register_version
 
 
 def text(value):
@@ -106,8 +113,10 @@ def as_date(value):
             pass
 
     try:
-        days = int(float(value))
-        converted = date(1899, 12, 30) + timedelta(days=days)
+        serial = integer(value)
+        if not serial:
+            return None
+        converted = date(1899, 12, 30) + timedelta(days=serial)
         return converted.isoformat()
     except (TypeError, ValueError, OverflowError):
         return None
@@ -127,12 +136,16 @@ def as_time(value):
             pass
 
     try:
-        minutes = round(float(value) * 24 * 60) % 1440
-        hours = minutes // 60
-        remaining_minutes = minutes % 60
-        return f"{hours:02}:{remaining_minutes:02}:00"
-    except (TypeError, ValueError):
+        fraction = Decimal(value)
+    except InvalidOperation:
         return None
+    if not fraction.is_finite() or not 0 <= fraction < 1:
+        return None
+
+    # Arredonda ao minuto mais próximo e conserva a data junto da meia-noite.
+    minutes = min(round(fraction * 1440), 1439)
+    hours, remaining_minutes = divmod(minutes, 60)
+    return f"{hours:02}:{remaining_minutes:02}:00"
 
 
 def load_rooms(graph, filename):
@@ -175,20 +188,79 @@ def load_rooms(graph, filename):
     return count
 
 
+def source_fingerprints(filename):
+    """Calcula os SHA-256 binário e canónico, normalizando apenas CRLF para LF."""
+    data = Path(filename).read_bytes()
+    binary = hashlib.sha256(data).hexdigest()
+    canonical = hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+    return binary, canonical
+
+
+def source_calendar(filename):
+    """Devolve a proveniência binária e seleciona o calendário pelo hash canónico."""
+    binary, canonical = source_fingerprints(filename)
+    calendar = load_calendar()
+    return binary, calendar if canonical == calendar["sha256_horarios_canonico"] else None
+
+
+def source_records(filename, limit):
+    """Produz as linhas, as chaves de representação e as chaves permanentes."""
+    rows = list(islice(csv_rows(filename), limit))
+    keys = [tuple(sorted(row.items())) for row in rows]
+    totals = Counter(keys)
+    signatures = {}
+    permanent = {}
+    groups = defaultdict(list)
+    for key in totals:
+        signature = stable_id(*(value for column in key for value in column))
+        signatures[key] = signature
+        encoded = json.dumps(key, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        permanent[key] = hashlib.sha256(encoded).hexdigest()
+        groups[signature].append(key)
+
+    # O identificador antigo é preservado quando a assinatura só corresponde
+    # a um conteúdo. Perante colisão, reserva intervalos por conteúdo exato.
+    offsets = {}
+    for group in groups.values():
+        offset = 0
+        for key in sorted(group):
+            offsets[key] = offset
+            offset += totals[key]
+
+    duplicates = Counter()
+    for row, key in zip(rows, keys):
+        duplicates[key] += 1
+        index = duplicates[key]
+        occurrence_key = f"{permanent[key]}-{index}"
+        lesson_key = f"{signatures[key]}-{offsets[key] + index}"
+        yield row, lesson_key, occurrence_key
+
+
+def link_occurrence(graph, aula, identifier):
+    occurrence = make(graph, "OcorrenciaAula", identifier)
+    graph.add((occurrence, BASE.identificadorOcorrencia, Literal(identifier, datatype=XSD.string)))
+    graph.add((aula, BASE.representaOcorrencia, occurrence))
+
+
 def load_classes(graph, filename, limite=None):
     """Importa cada registo como uma aula; limite=None importa o ficheiro todo."""
     if limite is not None and limite < 0:
         raise ValueError("O limite não pode ser negativo.")
 
     count = 0
-    horario = make(graph, "Horario", "csv-iscte", "Horário importado dos CSV ISCTE")
-    version = make(graph, "VersaoHorario", "importacao-csv", "Importação dos CSV ISCTE")
-    graph.add((horario, BASE.temVersao, version))
-    occurrences = {}
     if limite == 0:
         return count
 
-    for line_number, row in enumerate(csv_rows(filename), start=2):
+    digest, calendar = source_calendar(filename)
+    if calendar:
+        year, semesters = add_calendar(graph, calendar)
+        source_key = "csv-iscte-" + slug(calendar["ano_letivo"])
+    else:
+        year, semesters = None, {}
+        _, canonical = source_fingerprints(filename)
+        source_key = f"csv-{canonical}"
+    partitions = {}
+    for line_number, (row, aula_key, occurrence_key) in enumerate(source_records(filename, limite), start=2):
         course = row.get("Curso", "")
         unit = row.get("Unidade de execução", "")
         turn = row.get("Turno", "")
@@ -213,19 +285,6 @@ def load_classes(graph, filename, limite=None):
             graph.add((turno, BASE.pertenceACurso, curso))
             graph.add((curso, BASE.temUnidadeExecucao, unit_node))
 
-        # Usa todas as colunas, em ordem fixa, para identificar o conteúdo.
-        signature_parts = []
-        for column in sorted(row):
-            signature_parts.append(column)
-            signature_parts.append(row[column])
-        signature = stable_id(*signature_parts)
-
-        # Linhas iguais recebem sufixos 1, 2, ... para não perder duplicados.
-        if signature not in occurrences:
-            occurrences[signature] = 0
-        occurrences[signature] += 1
-        aula_key = f"{signature}-{occurrences[signature]}"
-
         label_fields = (
             course, unit, turn, turma,
             row.get("Dia", ""), row.get("Início", ""), row.get("Fim", ""), room,
@@ -236,7 +295,15 @@ def load_classes(graph, filename, limite=None):
                 filled_fields.append(value)
         aula_label = "Aula (" + " - ".join(filled_fields) + ")"
         aula = make(graph, "Aula", aula_key, aula_label)
+        link_occurrence(graph, aula, occurrence_key)
 
+        class_date = as_date(row.get("Dia"))
+        semester, _ = classify_date(row.get("Dia"), class_date, calendar)
+        if semester not in partitions:
+            partitions[semester] = import_partition(
+                graph, source_key, digest, year, semester, semesters.get(semester),
+            )
+        horario, version = partitions[semester]
         graph.add((aula, BASE.temTurno, turno))
         graph.add((aula, BASE.pertenceAHorario, horario))
         graph.add((aula, BASE.pertenceAVersao, version))
@@ -256,9 +323,10 @@ def load_classes(graph, filename, limite=None):
             if number is not None:
                 graph.add((aula, property_, Literal(number, datatype=XSD.integer)))
 
-        class_date = as_date(row.get("Dia"))
         if class_date:
             graph.add((aula, BASE.dataAula, Literal(class_date, datatype=XSD.date)))
+        if semester is not None:
+            graph.add((aula, BASE.emSemestre, semesters[semester]))
         start_time = as_time(row.get("Início"))
         if start_time:
             graph.add((aula, BASE.horaInicio, Literal(start_time, datatype=XSD.time)))
@@ -276,9 +344,6 @@ def load_classes(graph, filename, limite=None):
             if value:
                 graph.add((aula, property_, Literal(value)))
         count += 1
-        # Termina antes de ler a linha seguinte, quando a amostra está completa.
-        if limite is not None and count >= limite:
-            break
     return count
 
 
@@ -296,13 +361,14 @@ SCENARIOS = (
 def add_controlled_scenarios(graph, extended=True):
     """Cria os três exemplos iniciais; extended inclui os casos de regressão."""
     horario = make(graph, "Horario", "demo-capacidade", "Horário de cenários controlados")
-    version = make(graph, "VersaoHorario", "demo-capacidade", "Versão dos cenários controlados")
-    graph.add((horario, BASE.temVersao, version))
+    version = register_version(graph, "demo-capacidade", "Versão dos cenários controlados",
+                               horario, ORIGINAL, ARQUIVADA)
     edificio = make(graph, "Edificio", "demo-capacidade", "Edifício de demonstração")
     for key, title, enrolled, capacity, has_room in SCENARIOS:
         if not extended and key not in ("valida", "sobrelotada", "sem-capacidade"):
             continue
         aula = make(graph, "Aula", f"demo-{key}", title)
+        link_occurrence(graph, aula, f"demo-{key}")
         unidade = make(graph, "UnidadeCurricular", f"demo-{key}", f"UC de demonstração {key}",
                        iri_prefix="unidadeexecucao")
         turno = make(graph, "Turno", f"demo-{key}", f"Turno {key}")
@@ -354,6 +420,20 @@ def write_quality_report(horarios, salas, results, destination):
     without_room = [line for line, row in enumerate(lessons, 2) if not row.get("Sala da aula")]
     invalid_dates = [line for line, row in enumerate(lessons, 2)
                      if row.get("Dia") and as_date(row["Dia"]) is None]
+    _, calendar = source_calendar(horarios)
+    daily = Counter()
+    terms = Counter()
+    pending = Counter()
+    for row in lessons:
+        raw_date = row.get("Dia")
+        iso_date = as_date(raw_date)
+        if iso_date:
+            daily[iso_date] += 1
+        term, reason = classify_date(raw_date, iso_date, calendar)
+        if term is None:
+            pending[reason] += 1
+        else:
+            terms[term] += 1
     catalog = {row["Nome sala"] for row in rooms if row.get("Nome sala")}
     referenced = Counter(row["Sala da aula"] for row in lessons if row.get("Sala da aula"))
     missing_rooms = sorted(set(referenced) - catalog)
@@ -414,8 +494,35 @@ def write_quality_report(horarios, salas, results, destination):
         row = lessons[line - 2]
         lines.append(f"- `horarios.csv:{line}`: curso `{row.get('Curso', '')}`, "
                      f"turno `{row.get('Turno', '')}`, fim `{row.get('Fim', '')}`.")
-    lines += ["", "Não se deduzem datas a partir do dia da semana ou de outras aulas; "
-              "as lacunas permanecem ausentes.", "", "## Salas e capacidades", "",
+    lines += ["", "As datas em falta permanecem por preencher.", "",
+              "## Distribuição temporal e semestres", ""]
+    if daily:
+        days = sorted(daily)
+        lines += [f"Datas de **{days[0]}** a **{days[-1]}**. "
+                  f"Há registos em {len(days)} dias distintos.", ""]
+        months = Counter()
+        month = date.fromisoformat(days[0]).replace(day=1)
+        while month.isoformat()[:7] <= days[-1][:7]:
+            months[month.isoformat()[:7]] = 0
+            month = (month + timedelta(days=32)).replace(day=1)
+        for day, total in daily.items():
+            months[day[:7]] += total
+        lines.extend(f"- {month} — {total} registos." for month, total in months.items())
+        gaps = []
+        for first, last in zip(days, days[1:]):
+            start = date.fromisoformat(first) + timedelta(days=1)
+            end = date.fromisoformat(last) - timedelta(days=1)
+            if (end - start).days >= 6:
+                gaps.append(f"{start.isoformat()} a {end.isoformat()}")
+        lines += ["", "Intervalos de pelo menos sete dias consecutivos sem registos entre "
+                  "as datas extremas: " + (", ".join(gaps) or "nenhum") + "."]
+    lines += ["", "Classificação pela data de início da aula no calendário associado à origem.", ""]
+    lines.extend(f"- {term}.º semestre — {total} registos." for term, total in sorted(terms.items()))
+    lines.extend(f"- Indeterminado ({reason}) — {total} registos."
+                 for reason, total in sorted(pending.items()))
+    if calendar:
+        lines += ["", f"[Calendário letivo do Iscte {calendar['ano_letivo']}]({calendar['fonte']})."]
+    lines += ["", "## Salas e capacidades", "",
               "Exemplos de linhas sem sala: "
               + (", ".join(str(line) for line in without_room[:5]) or "nenhuma") + ".",
               "O importador conserva essas aulas e omite `ocorreEm` quando a sala está vazia. "
@@ -427,8 +534,10 @@ def write_quality_report(horarios, salas, results, destination):
     lines += ["", "`Lotação` é conservada como `lotacaoReportada` e não substitui "
               "a capacidade normal desconhecida do catálogo.", "", "## Identificadores e colisões", "",
               "Os CSV não fornecem um identificador imutável da ocorrência. Os códigos de turno "
-              "não identificam isoladamente uma aula. Os IDs das aulas usam todas as colunas e "
-              "um sufixo para preservar linhas duplicadas; mudar o conteúdo altera o ID.",
+              "não identificam isoladamente uma aula. Os IRIs das representações originais "
+              "conservam as suas chaves e cada linha fica ligada a uma ocorrência permanente. "
+              "As estratégias e os limites de reimportação estão descritos na "
+              "[documentação de identidade e temporalidade](../docs/arquitetura/identidade_e_temporalidade.md).",
               "Colisões de slug entre designações distintas observadas: "
               + "; ".join(f"{name}: {count}" for name, count in collisions.items()) + ".", "",
               "## Resultados da auditoria operacional", ""]
@@ -443,11 +552,17 @@ def write_quality_report(horarios, salas, results, destination):
     return stats
 
 
-def generate_ontology(horarios, salas, amostra=100):
+def generate_ontology(horarios, salas, amostra=100, docentes=None):
     if amostra < 0:
         raise ValueError("O tamanho da amostra não pode ser negativo.")
 
     graph, count, results = build_ontology(horarios, salas)
+    if docentes is not None:
+        if __package__:
+            from .importar_docentes import import_teachers
+        else:
+            from importar_docentes import import_teachers
+        print(f"Docentes: {import_teachers(graph, docentes, horarios)}")
     populated_path = ROOT / "ontology/horarios.owl"
     populated_path.parent.mkdir(parents=True, exist_ok=True)
     graph.serialize(destination=populated_path, format="xml")
@@ -472,6 +587,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--horarios", type=Path, default=ROOT / "data/sample/horarios.csv")
     parser.add_argument("--salas", type=Path, default=ROOT / "data/sample/salas.csv")
+    parser.add_argument("--docentes", type=Path, default=None,
+                        help="Acrescenta atividades docentes do CSV indicado, sem inferir lecionação")
     parser.add_argument(
         "--amostra", type=int, default=100,
         help="Primeiras N aulas do CSV para o relatório de teste (predefinição: 100)",
@@ -489,7 +606,7 @@ def main():
         print("Três exemplos avaliados só em memória; modelo.owl não foi alterado.")
         print("Regra/consulta declaradas; inferência SWRL/SQWRL não executada.")
     else:
-        generate_ontology(args.horarios, args.salas, args.amostra)
+        generate_ontology(args.horarios, args.salas, args.amostra, docentes=args.docentes)
 
 
 if __name__ == "__main__":

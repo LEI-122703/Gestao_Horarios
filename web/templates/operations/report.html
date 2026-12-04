@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-heading"><h1>Relatório de qualidade</h1><p>Revisão {{ report.politica.revisao }} · {{ report.modo_resultado | capitalize }}</p><a href="{{ url_for('ops.comparison') }}">Voltar à comparação</a></header>
+{% if report.modo_resultado == 'parcial' %}<p class="notice warning" role="status"><strong>Comparação parcial.</strong> A classificação abrange apenas a população comum indicada em cada critério. A política usada neste relatório é de avaliação académica.</p>{% endif %}
+{% if report.motivos %}<section class="panel panel-body"><h2>Motivos de incompatibilidade</h2><ul>{% for reason in report.motivos %}<li>{{ reason }}</li>{% endfor %}</ul></section>{% endif %}
+<section class="panel section-gap"><header class="panel-heading"><h2>Classificação e viabilidade</h2></header>
+<p class="panel-body">A posição não determina a viabilidade nem a decisão de publicação. Posições iguais representam empates.</p>
+{% if report.classificacao %}<div class="table-wrap" tabindex="0" role="region" aria-label="Classificação"><table>
+<thead><tr><th>Posição</th><th>Versão</th><th>Pontuação</th><th>Viabilidade</th></tr></thead><tbody>
+{% for row in report.classificacao %}<tr><td>{{ row.posicao }}</td><th scope="row">{{ names.get(row.versao,{}).get('name','Proposta sem designação') }}
+<small>{{ names.get(row.versao,{}).get('authors','') }}</small></th>
+<td class="score"><meter min="0" max="100" value="{{ row.pontuacao.percentagem }}" aria-label="Pontuação">{{ row.pontuacao.percentagem }}</meter>
+<strong>{{ '%.6f' | format(row.pontuacao.percentagem) | replace('.', ',') }}%</strong></td><td>{{ row.viabilidade }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="panel-body">Sem classificação compatível.</p>{% endif %}
+</section>
+<section class="panel section-gap"><header class="panel-heading"><h2>Cobertura e exclusões</h2></header><div class="panel-body">
+{% for key, weight in report.politica.configuracao.pesos.items() if not weight %}<p>{{ key | replace('-', ' ') }} · excluído (peso zero)</p>{% endfor %}
+{% for key, detail in report.criterios.items() %}<details{% if key == criterion %} open{% endif %}><summary>{{ key | replace('-', ' ') | capitalize }} · peso {{ detail.peso }}</summary>
+  <p>{{ number(detail.elegiveis) }} elegíveis · {{ number(detail.comuns) }} avaliadas em comum · {{ number(detail.excluidas) }} excluídas{% if detail.cobertura_comum %} · {{ '%.2f' | format(detail.cobertura_comum.percentagem) | replace('.', ',') }}% de cobertura comum{% endif %}</p>
+  {% for version, value in detail.por_versao.items() %}<p>{{ names.get(version,{}).get('name','Proposta sem designação') }} · {{ value.ocorrencias_em_violacao_excluidas | length }} violações excluídas</p>{% endfor %}
+  <a href="{{ url_for('ops.report', ident=ident, criterio=key) }}#exclusoes">Consultar violações excluídas</a>
+</details>{% endfor %}</div></section>
+{% if criterion %}<section class="panel section-gap" id="exclusoes"><header class="panel-heading"><h2>Violações excluídas · {{ criterion | replace('-', ' ') }}</h2></header>
+<div class="panel-body"><ol start="{{ (current_page - 1) * 20 + 1 }}">{% for version, node in exclusions %}
+<li>{{ names.get(version,{}).get('name','Proposta sem designação') }}<details class="technical"><summary>Identidade da ocorrência</summary><code>{{ node }}</code></details></li>
+{% else %}<li>Sem violações excluídas nesta página.</li>{% endfor %}</ol>
+<nav class="form-actions" aria-label="Páginas de exclusões">
+{% if current_page > 1 %}<a href="{{ url_for('ops.report', ident=ident, criterio=criterion, pagina=current_page-1) }}#exclusoes">Anterior</a>{% endif %}
+{% if next_page %}<a href="{{ url_for('ops.report', ident=ident, criterio=criterion, pagina=current_page+1) }}#exclusoes">Seguinte</a>{% endif %}
+</nav></div></section>{% endif %}
+{% endblock %}

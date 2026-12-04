@@ -65,7 +65,12 @@ O ficheiro fornecido está identificado como parcial. Não inclui o universo esp
 
 ## Rever resultados
 
-[Correspondências por registo](generated/correspondencias_docentes_uc.csv) conserva todas as linhas originais e acrescenta estado, motivo, códigos comparados e candidatos. Campos de alvo ficam vazios nas ambiguidades. [Cobertura por UC](generated/cobertura_docentes_uc.csv) tem uma linha por contexto dos horários e conta docentes distintos, evitando confundir atividades repetidas com pessoas adicionais.
+O comando `python -m scripts.analisar_docentes` gera duas saídas locais.
+`generated/correspondencias_docentes_uc.csv` conserva todas as linhas
+originais e acrescenta estado, motivo, códigos comparados e candidatos.
+Os campos de alvo ficam vazios nas ambiguidades.
+`generated/cobertura_docentes_uc.csv` tem uma linha por contexto dos
+horários e conta docentes distintos.
 
 - Código e nome concordantes num único contexto e ano compatível: 712 registos.
 - Código e nome sem candidato nos horários: 1284 registos.

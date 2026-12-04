@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import scope,cell with context %}
+{% from "operations/forms.html" import guard with context %}
+{% block content %}
+<header class="page-heading"><h1>Variantes</h1><p>Consulte as versões por semestre e acompanhe o estado de cada proposta.</p></header>
+{{ scope(catalog, label, scope_label) }}
+{% if catalog.versions %}
+<section class="panel"><header class="panel-heading"><h2>Versões do horário</h2><span class="tag neutral">{{ number(catalog.versions.total) }} versões</span></header>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Versões do horário"><table>
+<thead><tr><th>Versão</th><th>Estado</th><th>Tipo e origem</th><th>Autor</th><th>Data</th></tr></thead>
+<tbody>{% for item in catalog.versions.itens %}<tr>
+  <th scope="row"><a href="{{ url_for('ops.variant', ident=item.id | short) }}">{{ label(item) }}</a></th>
+  <td><span class="tag neutral">{{ (item | values('estado')) | join(' · ') or 'Sem estado' }}</span></td>
+  <td>{{ cell(item,'tipo') }}{% if item.campos.origem %}<small>{{ (item | values('origem')) | join(' · ') }}</small>{% endif %}</td>
+  <td>{% for entry in item.campos.autor %}{{ people.get(entry.valor) or entry.rotulos | join(' · ') or 'Autor sem designação' }}{% else %}Origem importada{% endfor %}</td>
+  <td>{% for entry in item.campos.criada %}{{ entry.valor | data_hora }}{% else %}—{% endfor %}</td>
+</tr>{% else %}<tr><td colspan="5">Sem versões nesta página.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+{% endif %}
+{% if available %}<section class="panel section-gap"><header class="panel-heading"><h2>Criar variante a partir da referência importada</h2></header>
+<form class="filters" method="post" action="{{ url_for('ops.create_variant') }}">
+  {{ guard() }}<input type="hidden" name="origem" value="{{ catalog.version.id }}">
+  <label for="nome">Nome da variante</label><input id="nome" name="nome" maxlength="120" required>
+  <button class="button primary" type="submit">Criar variante</button>
+</form></section>{% endif %}
+{% endblock %}

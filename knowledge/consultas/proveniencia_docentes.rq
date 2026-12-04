@@ -1,0 +1,9 @@
+PREFIX ads: <https://example.org/ads/iscte#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?atividade ?docente ?ano ?semestre ?estado ?motivo ?candidatos ?nomeUCOrigem ?uc ?perfil ?urlUC ?recolha ?hash ?registo WHERE {
+ ?atividade a ads:AtividadeDocente ; ads:docenteDaAtividade ?docente ; ads:anoLetivoAtividade ?ano ; ads:semestreAtividade ?semestre ; ads:estadoCorrespondenciaAtividade ?estado ; ads:motivoCorrespondenciaAtividade ?motivo ; ads:candidatosAtividade ?candidatos ; ads:nomeUCOrigemAtividade ?nomeUCOrigem ; ads:urlPerfilAtividade ?perfil ; ads:recolhidoEmAtividade ?recolha ; ads:sha256FonteAtividade ?hash ; ads:registoOrigemAtividade ?registo .
+ OPTIONAL { ?atividade ads:ucReconciliadaAtividade ?uc }
+ OPTIONAL { ?atividade ads:urlUCOrigemAtividade ?urlUC }
+} ORDER BY ?atividade ?hash

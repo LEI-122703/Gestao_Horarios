@@ -1,0 +1,83 @@
+{% macro icon(name, classes='') %}
+<svg class="icon {{ classes }}" aria-hidden="true" focusable="false"><use href="{{ url_for('static', filename='icons/interface.svg') }}#{{ name }}"></use></svg>
+{% endmacro %}
+
+{% macro technical(values) %}
+<details class="technical"><summary>Detalhes técnicos</summary><dl>
+{% for name, value in values if value %}<div><dt>{{ name }}</dt><dd><code>{{ value }}</code></dd></div>{% endfor %}
+</dl></details>
+{% endmacro %}
+
+{% macro bars(counts) %}
+{% set total = counts.values() | reject('none') | sum %}
+<dl class="result-bars">
+{% for key,count in counts.items() %}
+  <div class="result-bar {{ ['tone-ok','tone-error','tone-warn','tone-neutral'][loop.index0] }}">
+    <dt>{{ key }}</dt><dd class="bar-count">{{ '{:,}'.format(count).replace(',', ' ') if count is not none else '—' }}</dd>
+    {% if total and count is not none %}<dd class="bar-track"><meter min="0" max="{{ total }}" value="{{ count }}" aria-label="{{ key }}: {{ count }} de {{ total }}">{{ count }} de {{ total }}</meter></dd>{% endif %}
+  </div>
+{% endfor %}
+</dl>
+{% endmacro %}
+
+{% macro cell(item, field) %}
+{% set items = item | values(field) %}
+{% if items %}<ul class="cell-values">{% for value in items %}<li>{{ value }}</li>{% endfor %}</ul>
+{% else %}<span class="missing" title="Sem dados"><span aria-hidden="true">—</span><span class="sr-only">Sem dados</span></span>{% endif %}
+{% endmacro %}
+
+{% macro pager(data, params, key='pagina') %}
+{% if data.tem_anterior or data.tem_seguinte %}
+<nav class="pager" aria-label="{{ 'Páginas de resultados' if key == 'pagina' else 'Páginas de atividades' }}">
+  {% if data.tem_anterior %}<a class="button secondary" href="{{ url_for(request.endpoint, **dict(params, **{key: data.pagina - 1})) }}">Anterior</a>{% else %}<span></span>{% endif %}
+  <span>Página {{ data.pagina }}</span>
+  {% if data.tem_seguinte and data.pagina < 100000 %}<a class="button secondary" href="{{ url_for(request.endpoint, **dict(params, **{key: data.pagina + 1})) }}">Seguinte {{ icon('next') }}</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endif %}
+{% endmacro %}
+
+{% macro empty(title, detail) %}
+<section class="empty"><span class="empty-icon">{{ icon('search') }}</span><h2>{{ title }}</h2><p>{{ detail }}</p></section>
+{% endmacro %}
+
+{% macro list_header(title, data) %}
+<header class="panel-heading"><h2>{{ title }}</h2><span class="tag neutral">{{ '{:,}'.format(data.total).replace(',', ' ') }} resultados</span></header>
+{% endmacro %}
+
+{% macro scope(catalog, label, scope_label, view=none) %}
+<section class="context" aria-label="Âmbito da consulta">
+  {% if catalog.schedules.itens %}
+  <div class="context-choices">
+    <form method="get" class="scope-form">
+      {% if view %}<input type="hidden" name="vista" value="{{ view }}">{% endif %}
+      <input type="hidden" name="hp" value="{{ catalog.schedules.pagina }}">
+      <label for="horario">Horário / semestre</label>
+      <div class="field-action"><select name="horario" id="horario">{% for item in catalog.schedules.itens %}
+        <option value="{{ item.id }}"{% if item == catalog.schedule %} selected{% endif %} title="{{ label(item) }}">{{ scope_label(item) }}{% if not (item | values('ano')) %} — {{ label(item) }}{% endif %}</option>
+      {% endfor %}</select><button class="button secondary" type="submit">Selecionar</button></div>
+    </form>
+    {% if catalog.versions and catalog.versions.itens %}
+    <form method="get" class="scope-form">
+      {% if view %}<input type="hidden" name="vista" value="{{ view }}">{% endif %}
+      <input type="hidden" name="horario" value="{{ catalog.schedule.id }}">
+      <input type="hidden" name="hp" value="{{ catalog.schedules.pagina }}">
+      <input type="hidden" name="vp" value="{{ catalog.versions.pagina }}">
+      <label for="versao">Versão do horário</label>
+      <div class="field-action"><select name="versao" id="versao">{% for item in catalog.versions.itens %}
+        <option value="{{ item.id }}"{% if item == catalog.version %} selected{% endif %}>{{ label(item) }}</option>
+      {% endfor %}</select><button class="button secondary" type="submit">Selecionar</button></div>
+    </form>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% if catalog.schedules.tem_anterior or catalog.schedules.tem_seguinte or
+        (catalog.versions and (catalog.versions.tem_anterior or catalog.versions.tem_seguinte)) %}
+  <div class="context-pages">
+    {% if catalog.schedules.tem_anterior %}<a href="{{ url_for(request.endpoint, hp=catalog.schedules.pagina - 1) }}">Horários anteriores</a>{% endif %}
+    {% if catalog.schedules.tem_seguinte and catalog.schedules.pagina < 100000 %}<a href="{{ url_for(request.endpoint, hp=catalog.schedules.pagina + 1) }}">Mais horários</a>{% endif %}
+    {% if catalog.versions and catalog.versions.tem_anterior %}<a href="{{ url_for(request.endpoint, horario=catalog.schedule.id, hp=catalog.schedules.pagina, vp=catalog.versions.pagina - 1) }}">Versões anteriores</a>{% endif %}
+    {% if catalog.versions and catalog.versions.tem_seguinte and catalog.versions.pagina < 100000 %}<a href="{{ url_for(request.endpoint, horario=catalog.schedule.id, hp=catalog.schedules.pagina, vp=catalog.versions.pagina + 1) }}">Mais versões</a>{% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endmacro %}

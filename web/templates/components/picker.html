@@ -1,0 +1,12 @@
+{% macro picker(key, kind, title, option=none, multiple=false, required=false) %}
+<div class="catalog-picker" data-catalog="{{ url_for('calendar.catalog', kind=kind) }}">
+  <label for="{{ key }}-search">{{ title }}</label>
+  <input id="{{ key }}-search" type="search" maxlength="200" data-catalog-search placeholder="Pesquisar por nome">
+  <select name="{{ key }}" data-catalog-select aria-label="{{ title }}"{% if multiple %} multiple{% endif %}{% if required %} required{% endif %}>
+    {% if not multiple %}<option value="">Selecionar</option>{% endif %}
+    {% if multiple %}{% for entry in option or [] %}<option selected value="{{ entry.valor }}">{{ entry.rotulos | join(' / ') or entry.valor | short }}</option>{% endfor %}
+    {% elif option %}<option selected value="{{ option.id }}">{{ label(option) }}</option>{% endif %}
+  </select>
+  <span data-catalog-state class="muted" role="status"></span>
+</div>
+{% endmacro %}

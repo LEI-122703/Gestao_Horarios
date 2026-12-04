@@ -1,0 +1,11 @@
+PREFIX ads: <https://example.org/ads/iscte#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?versao ?aula ?ocorrencia ?uc ?turno ?turma ?sala ?data ?inicio ?fim ?inscritos WHERE {
+ ?aula a ads:Aula ; ads:pertenceAVersao ?versao ; ads:representaOcorrencia ?ocorrencia ; ads:temTurno ?turno .
+ ?turno ads:eDeUnidade ?uc .
+ OPTIONAL { ?aula ads:temTurma ?turma } OPTIONAL { ?aula ads:ocorreEm ?sala }
+ OPTIONAL { ?aula ads:dataAula ?data } OPTIONAL { ?aula ads:horaInicio ?inicio }
+ OPTIONAL { ?aula ads:horaFim ?fim } OPTIONAL { ?aula ads:inscritosTurno ?inscritos }
+} ORDER BY ?data ?inicio ?aula
