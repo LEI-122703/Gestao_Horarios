@@ -11,7 +11,7 @@ from scripts.cenarios_avaliacao import (
     execution, metric,
 )
 from scripts.modelo_ontologia import BASE as ADS, RULE, load_model, stable_id
-from scripts.preparar_validacao_ontologia import SWRL, generate_copy
+from tests.support.preparar_validacao_ontologia import SWRL, generate_copy
 from scripts.validar_capacidade import materialize_violations
 from scripts.validar_integridade_avaliacoes import comparison_reasons, validate_evaluations
 
@@ -67,7 +67,7 @@ class ModeloRegrasQualidadeTests(TestCase):
         self.assertEqual(len(set(self.graph.subjects(RDF.type, SWRL.Imp))), 2)
 
     def test_copia_logica_de_avaliacoes_e_isolada_do_modelo(self):
-        with TemporaryDirectory() as work, patch('scripts.preparar_validacao_ontologia.OUTPUT_ROOT', Path(work)):
+        with TemporaryDirectory() as work, patch('tests.support.preparar_validacao_ontologia.OUTPUT_ROOT', Path(work)):
             view = Graph().parse(generate_copy(assessment_scenarios=True), format='xml')
         self.assertFalse(list(view.subjects(RDF.type, SWRL.Imp)))
         self.assertTrue(list(view.subjects(RDF.type, ADS.ExecucaoAvaliacao)))

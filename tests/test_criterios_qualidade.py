@@ -3,7 +3,7 @@ from fractions import Fraction
 from rdflib import URIRef, Graph, RDF, Literal
 from scripts import criterios_qualidade as q
 from scripts import motor_regras as m
-from test_motor_regras import fixture, V, A, O, S
+from tests.test_motor_regras import fixture, V, A, O, S
 
 
 def snap(n=4):

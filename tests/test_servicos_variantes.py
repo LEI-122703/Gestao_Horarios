@@ -10,8 +10,8 @@ from scripts.servicos_variantes import ADS,REG,AUD,Variantes,snapshot,BaseInvali
 from scripts.servicos_autorizados import ServicosAutorizados
 from scripts.bases_variantes import inspect,plan
 from scripts.validar_integridade_versoes import validate_versions
-from test_bases_variantes import fixture,V,A,B,O,P,H
-from test_servicos_atualizacao import Store
+from tests.test_bases_variantes import fixture,V,A,B,O,P,H
+from tests.test_servicos_atualizacao import Store
 
 class VariantTests(TestCase):
     @classmethod
@@ -127,14 +127,14 @@ class VariantTests(TestCase):
         self.assertEqual(validate_versions(store.ds.default_graph),[])
 
     def test_isolated_demo_and_refusal(self):
-        from scripts.verificar_criacao_variantes import verify
+        from tests.support.verificar_criacao_variantes import verify
         store=Store(); result=verify(store)
         self.assertEqual(result['representacoes_total'],9)
         before=set(store.ds.quads()); calls=store.calls.count('update')
         with self.assertRaises(ValueError): verify(store)
         self.assertEqual(calls,store.calls.count('update')); self.assertEqual(before,set(store.ds.quads()))
     def test_isolated_endpoint(self):
-        from scripts.verificar_criacao_variantes import IsolatedClient,TEST_URL
+        from tests.support.verificar_criacao_variantes import IsolatedClient,TEST_URL
         from unittest.mock import MagicMock
         s=IsolatedClient(); mock=MagicMock(); mock.__enter__.return_value.read.return_value=b''
         s.opener.open=MagicMock(return_value=mock); s.update('INSERT DATA {}')

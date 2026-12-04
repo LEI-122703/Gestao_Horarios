@@ -537,7 +537,7 @@ def write_quality_report(horarios, salas, results, destination):
               "não identificam isoladamente uma aula. Os IRIs das representações originais "
               "conservam as suas chaves e cada linha fica ligada a uma ocorrência permanente. "
               "As estratégias e os limites de reimportação estão descritos na "
-              "[documentação de identidade e temporalidade](../docs/arquitetura/identidade_e_temporalidade.md).",
+              "[documentação de identidade e temporalidade](../docs/arquitetura/arquitetura.md#identidade-das-ocorrências-e-calendário).",
               "Colisões de slug entre designações distintas observadas: "
               + "; ".join(f"{name}: {count}" for name, count in collisions.items()) + ".", "",
               "## Resultados da auditoria operacional", ""]

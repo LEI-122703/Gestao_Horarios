@@ -10,8 +10,8 @@ __pycache__/
 data/raw/
 # Exportação integral gerada a partir de dados de origem
 ontology/horarios.owl
-# CSV de resultados reproduzíveis; os Markdown mantêm-se em reports/.
-reports/**/generated/*.csv
+# Relatórios reproduzíveis gerados localmente.
+reports/
 # Caches e ficheiros de trabalho, incluindo versões antigas do scraper.
 .cache_docentes_iscte/
 *.part

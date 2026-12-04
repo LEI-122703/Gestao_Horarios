@@ -2,7 +2,7 @@ from unittest import TestCase
 
 from rdflib import DCTERMS, Literal, RDF, URIRef, XSD
 
-from scripts.cenario_integrado import add_integrated_scenario
+from tests.support.cenario_integrado import add_integrated_scenario
 from scripts.gerar_ontologia import as_time
 from scripts.modelo_ontologia import BASE as ADS, load_model
 from scripts.validar_integridade_avaliacoes import validate_evaluations

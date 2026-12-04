@@ -84,9 +84,10 @@ def create_app(config=None, *, contas=None, source=None, operational=None):
         contas = operational.contas() if operational else Contas()
     if source is None:
         source = FusekiClient(timeout=5, allow_update=False)
+    data_directory = directory if operational else directory / 'historico'
     services = ServicosAutorizados(contas, source if operational else ReadSource(source),
-                                   avaliacoes_root=directory / 'avaliacoes' if operational else None,
-                                   politicas_root=directory / 'politicas' if operational else None)
+                                   avaliacoes_root=data_directory / 'avaliacoes',
+                                   politicas_root=data_directory / 'politicas')
     app.extensions['ads_reads'] = {
         'consultar': services.consultar, 'historico': services.historico_avaliacoes,
         'contas': contas.listar,

@@ -6,11 +6,11 @@ from scripts.servicos_ciclo_versoes import AUD,REG,ADS,PROPOSTA,VIGOR,ARQUIVADA,
 from scripts.servicos_atualizacao import DRAFT,iri
 from scripts.autenticacao import Contas,NaoAutorizado,NaoAutenticado
 from scripts.servicos_autorizados import ServicosAutorizados
-from scripts.verificar_criacao_variantes import fixture,V
-from scripts.verificar_ciclo_versoes import verify
+from tests.support.verificar_criacao_variantes import fixture,V
+from tests.support.verificar_ciclo_versoes import verify
 from scripts.servicos_variantes import snapshot
 from scripts.bases_variantes import inspect,plan
-from test_servicos_atualizacao import Store
+from tests.test_servicos_atualizacao import Store
 
 class LifecycleTests(TestCase):
     @classmethod

@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 from rdflib import Dataset, Graph, Literal, URIRef, XSD
-from scripts import validar_persistencia_fuseki as p
+from tests.support import validar_persistencia_fuseki as p
 
 
 class LocalStore:

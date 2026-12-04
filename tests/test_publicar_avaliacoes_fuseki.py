@@ -9,7 +9,7 @@ from pathlib import Path
 from rdflib import Dataset, Graph, Literal, RDF, URIRef, XSD
 from scripts import publicar_avaliacoes_fuseki as p
 from scripts import avaliacoes_versionadas as a
-from test_avaliacoes_versionadas import sample, config, V
+from tests.test_avaliacoes_versionadas import sample, config, V
 
 
 class Fake:
@@ -67,7 +67,7 @@ class PublicationTests(unittest.TestCase):
         self.client.dataset.graph(URIRef(info['grafo'])).add((URIRef('urn:s'),URIRef('urn:p'),Literal('x')))
         with self.assertRaisesRegex(ValueError,'divergente'):p.verify(self.client,one)
     def test_modified_snapshot_refuses(self):
-        one=self.export('one',self.rows[:1]);from test_duracao_regras import add
+        one=self.export('one',self.rows[:1]);from tests.test_duracao_regras import add
         add(self.client.dataset.default_graph,'3','14:00:00','16:00:00')
         with self.assertRaisesRegex(ValueError,'Projeção atual diverge'):p.publish(self.client,one)
         self.assertEqual(self.client.uploads,0)

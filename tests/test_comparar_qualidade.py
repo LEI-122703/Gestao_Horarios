@@ -8,8 +8,8 @@ from unittest import TestCase
 from rdflib import Literal, URIRef
 from scripts import comparar_qualidade as c, criterios_qualidade as q, indicadores_qualidade as i
 from scripts import politicas_qualidade as p
-from scripts.verificar_comparacao_qualidade import prepare, verify, ADS, SMALL, ROOM
-from test_avaliacoes_variantes import Local
+from tests.support.verificar_comparacao_qualidade import prepare, verify, ADS, SMALL, ROOM
+from tests.test_avaliacoes_variantes import Local
 
 KEY='aulas-sobrelotadas'
 DUR='aulas-excesso-duracao'

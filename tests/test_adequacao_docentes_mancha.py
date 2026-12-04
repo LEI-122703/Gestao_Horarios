@@ -3,7 +3,7 @@ import tempfile,unittest
 from pathlib import Path
 from rdflib import Graph,Literal,RDF,RDFS,XSD
 from scripts.motor_regras import ADS,load_snapshot,evaluate,load_catalog,load_window,summarize
-from test_conflitos_regras import add,V
+from tests.test_conflitos_regras import add,V
 
 class RemainingRulesTests(unittest.TestCase):
     def setUp(self):
@@ -78,7 +78,7 @@ class RemainingRulesTests(unittest.TestCase):
         self.assertEqual(evaluate(local,**kwargs),evaluate(remote,**kwargs));self.assertEqual(set(g),before)
         self.assertEqual(len(summarize(local,evaluate(local,**kwargs))['regras']),9)
     def test_isolated_demo(self):
-        from scripts.demonstrar_regras_4e import demo
+        from tests.support.cenarios_regras import demo
         report=demo();counts=report['resumo']['regras']
         self.assertEqual(counts['R08'],{'Conforme':1,'Violação':1,'Indeterminado':0,'Não aplicável':0})
         self.assertEqual(counts['R09'],{'Conforme':2,'Violação':1,'Indeterminado':0,'Não aplicável':0})

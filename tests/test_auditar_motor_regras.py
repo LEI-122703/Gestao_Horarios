@@ -1,6 +1,6 @@
 """Testes das primitivas exploratórias e reconciliação do diagnóstico 4A."""
 import unittest
-from scripts.auditar_motor_regras import audit, blocks, overlap_pairs, tokens
+from tests.support.auditar_motor_regras import audit, blocks, overlap_pairs, tokens
 
 
 class RuleAuditTests(unittest.TestCase):

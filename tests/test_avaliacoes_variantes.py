@@ -10,8 +10,8 @@ from scripts.servicos_autorizados import ServicosAutorizados
 from scripts.servicos_ciclo_versoes import AUD, REG, PROPOSTA, VIGOR, ARQUIVADA
 from scripts.servicos_atualizacao import DRAFT, iri
 from scripts.bases_variantes import inspect, plan
-from scripts.verificar_avaliacoes_variantes import seed_rows, verify, CONFIG, V, SMALL, ADS
-from test_publicar_avaliacoes_fuseki import Fake
+from tests.support.verificar_avaliacoes_variantes import seed_rows, verify, CONFIG, V, SMALL, ADS
+from tests.test_publicar_avaliacoes_fuseki import Fake
 
 class Local(Fake):
     def __init__(self):

@@ -3,13 +3,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from rdflib import RDF,Literal,URIRef,XSD
 from scripts.servicos_decisao_pedidos import ADS,DecisaoPedidos,ConflitoAtualizacao,EscritaIncerta,actor_triples,VIGOR,ARCHIVED
-from scripts.verificar_decisao_pedidos import fixture,verify
+from tests.support.verificar_decisao_pedidos import fixture,verify
 from scripts.autenticacao import Contas,NaoAutorizado
 from scripts.modelo_ontologia import load_model
 from scripts.validar_integridade_pedidos import validate_requests
 from scripts.validar_integridade_versoes import validate_versions
 from scripts.servicos_autorizados import ServicosAutorizados
-from test_servicos_atualizacao import Store
+from tests.test_servicos_atualizacao import Store
 
 class DecisionTests(unittest.TestCase):
     @classmethod

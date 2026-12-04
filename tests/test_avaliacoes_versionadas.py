@@ -7,7 +7,7 @@ from pathlib import Path
 from rdflib import Graph, Literal, RDF, XSD
 from scripts import avaliacoes_versionadas as a
 from scripts.motor_regras import ADS
-from test_duracao_regras import add,V
+from tests.test_duracao_regras import add,V
 
 
 def config(limit=180): return {'regras':{'R02':'obrigatoria'},'limite_duracao':limit,'equivalencias':{},'mancha':None}
@@ -71,7 +71,7 @@ class VersionedTests(unittest.TestCase):
         with self.assertRaises(ValueError):a.build(g,ADS.unknown,rows,'id')
         with self.assertRaises(ValueError):a.export(g,V,rows,'../id',self.out)
     def test_capacity_violation_typed(self):
-        from test_motor_regras import fixture,A,S
+        from tests.test_motor_regras import fixture,A,S
         g=fixture();g.set((A,ADS.inscritosTurno,Literal(45)))
         c=config();c['regras']={'R01':'obrigatoria'};rows=[a.register(self.hist,c)]
         delta,_,manifest=a.build(g,V,rows,'capacidade')
@@ -85,7 +85,7 @@ class VersionedTests(unittest.TestCase):
         (p/'manifesto.json').write_text(a.canonical(manifest),encoding='utf-8')
         with self.assertRaises(ValueError):a.verify_package(p,replay=True)
     def test_replay_preserves_noncanonical_lexical_form(self):
-        from test_motor_regras import fixture,A
+        from tests.test_motor_regras import fixture,A
         g=fixture();g.set((A,ADS.inscritosTurno,Literal('030',datatype=XSD.integer,normalize=False)))
         c=config();c['regras']={'R01':'obrigatoria'};rows=[a.register(self.hist,c)]
         a.export(g,V,rows,'lexical',self.out)
