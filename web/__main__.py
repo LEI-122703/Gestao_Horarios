@@ -8,6 +8,17 @@ from .jobs import worker_lock
 from scripts.autenticacao import prompt_password
 
 
+def run_worker(app, environment, *, stop_requested=lambda: False):
+    with worker_lock(environment.directory / 'operacao.lock'):
+        jobs = app.extensions['ads_jobs']
+        jobs.recover()
+        print('Trabalhador operacional ativo.', flush=True)
+        while not stop_requested():
+            if not jobs.run_one(app.extensions['ads_sessions'], app.extensions['ads_auth'],
+                                app.extensions['ads_operational']):
+                time.sleep(.5)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8000)
@@ -41,14 +52,7 @@ def main():
             print('Reconciliação registada. A tarefa não foi repetida.')
             return
         if args.worker:
-            with worker_lock(environment.directory / 'operacao.lock'):
-                jobs = app.extensions['ads_jobs']
-                jobs.recover()
-                print('Trabalhador operacional ativo.', flush=True)
-                while True:
-                    if not jobs.run_one(app.extensions['ads_sessions'], app.extensions['ads_auth'],
-                                        app.extensions['ads_operational']):
-                        time.sleep(.5)
+            run_worker(app, environment)
         else:
             app.run(host='127.0.0.1', port=args.port, debug=False, use_reloader=False)
     except KeyboardInterrupt:

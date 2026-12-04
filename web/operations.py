@@ -6,15 +6,13 @@ from uuid import uuid4
 
 from flask import Blueprint, abort, current_app, g, jsonify, redirect, render_template, request, session, url_for
 
-from scripts.autenticacao import ConflitoConta
+from scripts.autenticacao import ConflitoConta, NaoAutenticado, NaoAutorizado
 from scripts.criterios_qualidade import CRITERIOS
-from scripts.cliente_fuseki import FusekiError
 from scripts.permissoes import Acao, Perfil, Recurso, permitido
 from scripts.servicos_atualizacao import ConflitoAtualizacao, EscritaIncerta
-from scripts.servicos_avaliacoes import AuditoriaIncerta
 from scripts.servicos_decisao_pedidos import favorable
 from . import auth, forms
-from .jobs import OPERATIONS, READ_JOBS, STATES, invalid, uncertain_error
+from .jobs import OPERATIONS, READ_JOBS, STATES, UNCERTAIN, invalid, uncertain_error
 from .presentation import FIELDS, RULE_LABELS, authors, entities, label, lesson_name, short, values, versions_metadata
 from .routes import PAGE_SIZE, SCOPE_FIELDS, query, scope
 
@@ -119,21 +117,39 @@ def session_key():
 
 
 def direct(data, method, *args, **kwargs):
+    registry = jobs()
     try:
-        with jobs().mutation():
-            if jobs().blocked() or not jobs().consume(session_key(), data['nonce']):
+        with registry.mutation():
+            ident = registry.begin_direct(g.user.pessoa, session_key(), data['nonce'], method, args,
+                                          precondition=kwargs.get('etag', kwargs.get('anterior_sha256')))
+            if ident is None:
                 abort(409)
             try:
-                return getattr(service(), method)(g.auth_token, *args, **kwargs)
-            except (EscritaIncerta, AuditoriaIncerta, FusekiError):
-                g.incident = jobs().incident(g.user.pessoa, session_key(), data['nonce'], method, args)
+                result = getattr(service(), method)(g.auth_token, *args, **kwargs)
+                if not isinstance(result, dict) or not result:
+                    raise EscritaIncerta('Resposta de operação incompleta.')
+            except (NaoAutenticado, NaoAutorizado):
+                registry.end_direct(ident, 'falhou', code=403, message='Operação recusada.')
                 raise
             except ConflitoAtualizacao:
+                registry.end_direct(ident, 'falhou', code=409, message='O recurso mudou ou a operação foi recusada.')
                 raise
             except ValueError as exc:
+                code, message = invalid(exc)
                 if uncertain_error(exc):
-                    g.incident = jobs().incident(g.user.pessoa, session_key(), data['nonce'], method, args)
-                abort(invalid(exc)[0])
+                    registry.end_direct(ident, 'incerta', code=409, message=UNCERTAIN)
+                    g.incident = ident
+                    abort(409)
+                registry.end_direct(ident, 'falhou', code=code, message=message)
+                abort(code)
+            except Exception:
+                registry.end_direct(ident, 'incerta', code=409, message=UNCERTAIN)
+                g.incident = ident
+                raise
+            registry.end_direct(ident, 'concluida', result={
+                key: result[key] for key in ('pedido', 'versao', 'revisao') if key in result
+            })
+            return result
     except BlockingIOError:
         abort(409)
 
@@ -157,12 +173,14 @@ def done(endpoint, **kwargs):
 @bp.get('/tarefas')
 @auth.require(Acao.CONSULTAR)
 def tasks():
+    jobs().recover()
     return render_template('operations/tasks.html', title='Tarefas', tasks=jobs().recent(g.user.pessoa))
 
 
 @bp.get('/tarefas/<ident>')
 @auth.require(Acao.CONSULTAR)
 def task(ident):
+    jobs().recover()
     fields = forms.fields(request.args, {'pagina': 6})
     item = jobs().get(g.user.pessoa, ident, page=forms.page(fields.get('pagina'))) if HEX.fullmatch(ident) else None
     if not item:
@@ -183,7 +201,9 @@ def task(ident):
         sides, metadata, lessons, labels = [], {}, {}, {}
     context = None
     resource = item['resource']
-    if resource and (item['operation'].endswith('_pedido') and item['operation'] != 'submeter_pedido'):
+    if resource and item['target']:
+        context = ('Aula da operação', url_for('calendar.lesson', versao=short(resource), aula=short(item['target'])))
+    elif resource and (item['operation'].endswith('_pedido') and item['operation'] != 'submeter_pedido'):
         context = ('Pedido de mudança de sala', url_for('ops.room_request', ident=short(resource)))
     elif resource:
         name = metadata.get(resource, {}).get('name', 'Versão do horário')
@@ -196,6 +216,7 @@ def task(ident):
 @bp.get('/tarefas/<ident>/estado')
 @auth.require(Acao.CONSULTAR)
 def task_status(ident):
+    jobs().recover()
     item = jobs().get(g.user.pessoa, ident, results=False) if HEX.fullmatch(ident) else None
     if not item:
         abort(404)

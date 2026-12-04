@@ -5,6 +5,7 @@ serve para validar o critério R01, não constitui uma proposta institucional.
 """
 import argparse
 from collections import defaultdict
+from contextlib import nullcontext
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
@@ -174,9 +175,12 @@ def check_history(source,root,registry,tag):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--ambito',choices=('s1','s2'),default='s1')
+    parser.add_argument('--evidencias',type=Path)
     args=parser.parse_args();source=audit.FusekiClient(timeout=600);target=Store()
     log('Origem SÓ LEITURA: '+audit.BASE_URL+' | destino exclusivo: '+audit.TEST_URL);guard_empty(target)
-    with TemporaryDirectory(prefix='ads-7f-') as tmp:
+    if args.evidencias:
+        args.evidencias.mkdir(parents=True, exist_ok=False)
+    with (nullcontext(args.evidencias) if args.evidencias else TemporaryDirectory(prefix='ads-7f-')) as tmp:
         root=Path(tmp);start=perf_counter();log('Verificar referência e histórico 4F.')
         audit.historical_counts(source);refs=audit.bases(source)
         require(all(refs[k]['sha256_identidades_ambito']==h for k,h in audit.IDENTITY_HASHES.items()),'Identidades históricas divergentes.')
@@ -184,7 +188,9 @@ def main():
         path=root/'original.nt';audit.download(source,isolated=False,path=path);baseline=audit.scan(path)
         require(baseline.fingerprint()==audit.OBSERVED_6F1,'Impressão histórica divergente.')
         log('Carregar e verificar cópia isolada.');target.seed(path)
-        copy=root/'copia.nt';audit.download(target,isolated=True,path=copy);audit.preserved(baseline,audit.scan(copy,baseline=baseline),exact=True);copy.unlink()
+        copy=root/'copia.nt';audit.download(target,isolated=True,path=copy);audit.preserved(baseline,audit.scan(copy,baseline=baseline),exact=True)
+        if args.evidencias is None:
+            copy.unlink()
         expected=25849 if args.ambito=='s1' else 33
         result,allowed=workflow(target,audit.HISTORICAL+args.ambito+'-original',expected=expected,root=root)
         log('Verificar originais e representações na cópia final.')
@@ -196,11 +202,14 @@ def main():
         log('Verificar novamente origem 3030 e publicações históricas.')
         audit.historical_counts(source);check_history(source,root,registry,'historico-final')
         end=root/'original-final.nt';audit.download(source,isolated=False,path=end);audit.preserved(baseline,audit.scan(end,baseline=baseline),exact=True)
-        print(json.dumps({'ambito':args.ambito,'dados':'copia temporaria dos dados historicos; contas e alteracao sinteticas',
+        report={'ambito':args.ambito,'dados':'copia dos dados historicos; contas e alteracao sinteticas',
                          'original':baseline.fingerprint(),'triplos_copia_final':final.count,'ocorrencias_permanentes':26019,
                          'representacoes_total':26019+2*expected,'historico_avaliacoes':'preservado','originais':'preservados',
                          'resultado':result,'tempo_total_s':round(perf_counter()-start,3),'maior_query_bytes':target.max_query,
-                         'maior_update_bytes':target.max_update,'maior_preparacao_nt_bytes':getattr(target,'max_stage',0)},ensure_ascii=False,indent=2),flush=True)
+                         'maior_update_bytes':target.max_update,'maior_preparacao_nt_bytes':getattr(target,'max_stage',0)}
+        if args.evidencias:
+            (root/'resultado.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        print(json.dumps(report,ensure_ascii=False,indent=2),flush=True)
         log('Fase 7F: comparação auditada na cópia isolada; nenhuma escrita em /ads.')
 
 if __name__=='__main__':

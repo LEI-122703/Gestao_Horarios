@@ -1,0 +1,405 @@
+{
+  "equivalencia_fuseki_rdflib": true,
+  "combinacoes_regra_ambito": 27,
+  "ocorrencias": 26019,
+  "detalhe": "Resumos e impressões digitais no stdout da etapa.",
+  "resultados_por_ambito": [
+    {
+      "ambito": "s1",
+      "resumo": {
+        "versao": "https://example.org/ads/iscte#versaohorario-csv-iscte-2022-2023-s1-original",
+        "aulas": 25849,
+        "regras": {
+          "R01": {
+            "Conforme": 20292,
+            "Violação": 3338,
+            "Indeterminado": 2219,
+            "Não aplicável": 0
+          },
+          "R07": {
+            "Conforme": 25849,
+            "Violação": 0,
+            "Indeterminado": 0,
+            "Não aplicável": 0
+          },
+          "R02": {
+            "Conforme": 34303,
+            "Violação": 1228,
+            "Indeterminado": 59,
+            "Não aplicável": 0
+          },
+          "R03": {
+            "Conforme": 23685,
+            "Violação": 0,
+            "Indeterminado": 1013,
+            "Não aplicável": 1151
+          },
+          "R04": {
+            "Conforme": 24651,
+            "Violação": 568,
+            "Indeterminado": 409,
+            "Não aplicável": 0
+          },
+          "R06": {
+            "Conforme": 25849,
+            "Violação": 0,
+            "Indeterminado": 0,
+            "Não aplicável": 0
+          },
+          "R05": {
+            "Conforme": 20091,
+            "Violação": 584,
+            "Indeterminado": 3993,
+            "Não aplicável": 1181
+          },
+          "R08": {
+            "Conforme": 0,
+            "Violação": 0,
+            "Indeterminado": 25849,
+            "Não aplicável": 0
+          },
+          "R09": {
+            "Conforme": 0,
+            "Violação": 0,
+            "Indeterminado": 25849,
+            "Não aplicável": 0
+          }
+        },
+        "R02_detalhe": {
+          "unidade_resultados": "bloco por turma ou aula não agrupável",
+          "blocos": 35544,
+          "aulas_nao_agrupaveis": 46,
+          "blocos_indeterminados": 13,
+          "aulas_distintas_em_violacao": 1809
+        },
+        "R03_detalhe": {
+          "unidade_resultados": "par candidato ou aula sem par",
+          "pares": 0,
+          "pares_violacao": 0,
+          "pares_indeterminados": 0,
+          "aulas_distintas_em_violacao": 0,
+          "aulas_distintas_em_pares": 0,
+          "aulas_nao_avaliaveis": 1013,
+          "aulas_sem_par_observado": 23685,
+          "aulas_nao_aplicaveis": 1151
+        },
+        "R04_detalhe": {
+          "unidade_resultados": "par candidato ou aula sem par",
+          "pares": 931,
+          "pares_violacao": 568,
+          "pares_indeterminados": 363,
+          "aulas_distintas_em_violacao": 744,
+          "aulas_distintas_em_pares": 1152,
+          "aulas_nao_avaliaveis": 46,
+          "aulas_sem_par_observado": 24651,
+          "aulas_nao_aplicaveis": 0
+        },
+        "R06_detalhe": {
+          "unidade_resultados": "par candidato ou aula sem par",
+          "pares": 0,
+          "pares_violacao": 0,
+          "pares_indeterminados": 0,
+          "aulas_distintas_em_violacao": 0,
+          "aulas_distintas_em_pares": 0,
+          "aulas_nao_avaliaveis": 0,
+          "aulas_sem_par_observado": 25849,
+          "aulas_nao_aplicaveis": 0
+        },
+        "R08_detalhe": {
+          "unidade_resultados": "par candidato ou aula sem par",
+          "pares": 0,
+          "pares_violacao": 0,
+          "pares_indeterminados": 0,
+          "aulas_distintas_em_violacao": 0,
+          "aulas_distintas_em_pares": 0,
+          "aulas_nao_avaliaveis": 25849,
+          "aulas_sem_par_observado": 0,
+          "aulas_nao_aplicaveis": 0
+        },
+        "R05_detalhe": {
+          "dispensa": 1181,
+          "evidencia_contraditoria": 6,
+          "marca_X": 20091,
+          "sala_fora_catalogo": 55,
+          "sem_mapeamento": 2919,
+          "sem_marca_X": 584,
+          "sem_sala_ou_invalida": 1013
+        }
+      },
+      "sha256_resultados": {
+        "R01": "eb5cd6142415aceec634e004c394d35fcb607d106d6461846c711d07dc864ca6",
+        "R07": "3ab98b65958fa3aa9ad2703931e124267dad8e9ada5b01da17d2f06fb77a9a86",
+        "R02": "1c4ffb8d10110d666edfa4ac80c15a31693f0bbae5f0b27c0e81a605ff2ebb17",
+        "R03": "4c1ef99c9dddbb82a3af24d3776a878b3a437d1a23d0974cab2e970c2b65d5f3",
+        "R04": "1e121b79d8f07e452b83ba43daa74fff53b6e9225002a90898b63aa8153a2a7c",
+        "R06": "d1e2c790351fe248f8a79d37f9fd74e5f94ff5b5127cfdaf1e7f49a1df014fe9",
+        "R05": "d8a87e7cd6a1800b0c1ed98957826548a4879e809a6da204fb465c627c1c016b",
+        "R08": "3ac8866a6f87a4459355364484290c3e008ded9db59ce576b3e6030b3b387923",
+        "R09": "fde44e0f9d516f0d1ff685cc997bc55ec108e55304dbe00c08275c8cf6c94190"
+      }
+    },
+    {
+      "ambito": "s2",
+      "resumo": {
+        "versao": "https://example.org/ads/iscte#versaohorario-csv-iscte-2022-2023-s2-original",
+        "aulas": 33,
+        "regras": {
+          "R01": {
+            "Conforme": 8,
+            "Violação": 0,
+            "Indeterminado": 25,
+            "Não aplicável": 0
+          },
+          "R07": {
+            "Conforme": 33,
+            "Violação": 0,
+            "Indeterminado": 0,
+            "Não aplicável": 0
+          },
+          "R02": {
+            "Conforme": 16,
+            "Violação": 14,
+            "Indeterminado": 0,
+            "Não aplicável": 0
+          },
+          "R03": {
+            "Conforme": 8,
+            "Violação": 0,
+            "Indeterminado": 0,
+            "Não aplicável": 25
+          },
+          "R04": {
+            "Conforme": 33,
+            "Violação": 0,
+            "Indeterminado": 0,
+            "Não aplicável": 0
+          },
+          "R06": {
+            "Conforme": 33,
+            "Violação": 0,
+            "Indeterminado": 0,
+            "Não aplicável": 0
+          },
+          "R05": {
+            "Conforme": 2,
+            "Violação": 2,
+            "Indeterminado": 4,
+            "Não aplicável": 25
+          },
+          "R08": {
+            "Conforme": 0,
+            "Violação": 0,
+            "Indeterminado": 33,
+            "Não aplicável": 0
+          },
+          "R09": {
+            "Conforme": 0,
+            "Violação": 0,
+            "Indeterminado": 33,
+            "Não aplicável": 0
+          }
+        },
+        "R02_detalhe": {
+          "unidade_resultados": "bloco por turma ou aula não agrupável",
+          "blocos": 30,
+          "aulas_nao_agrupaveis": 0,
+          "blocos_indeterminados": 0,
+          "aulas_distintas_em_violacao": 17
+        },
+        "R03_detalhe": {
+          "unidade_resultados": "par candidato ou aula sem par",
+          "pares": 0,
+          "pares_violacao": 0,
+          "pares_indeterminados": 0,
+          "aulas_distintas_em_violacao": 0,
+          "aulas_distintas_em_pares": 0,
+          "aulas_nao_avaliaveis": 0,
+          "aulas_sem_par_observado": 8,
+          "aulas_nao_aplicaveis": 25
+        },
+        "R04_detalhe": {
+          "unidade_resultados": "par candidato ou aula sem par",
+          "pares": 0,
+          "pares_violacao": 0,
+          "pares_indeterminados": 0,
+          "aulas_distintas_em_violacao": 0,
+          "aulas_distintas_em_pares": 0,
+          "aulas_nao_avaliaveis": 0,
+          "aulas_sem_par_observado": 33,
+          "aulas_nao_aplicaveis": 0
+        },
+        "R06_detalhe": {
+          "unidade_resultados": "par candidato ou aula sem par",
+          "pares": 0,
+          "pares_violacao": 0,
+          "pares_indeterminados": 0,
+          "aulas_distintas_em_violacao": 0,
+          "aulas_distintas_em_pares": 0,
+          "aulas_nao_avaliaveis": 0,
+          "aulas_sem_par_observado": 33,
+          "aulas_nao_aplicaveis": 0
+        },
+        "R08_detalhe": {
+          "unidade_resultados": "par candidato ou aula sem par",
+          "pares": 0,
+          "pares_violacao": 0,
+          "pares_indeterminados": 0,
+          "aulas_distintas_em_violacao": 0,
+          "aulas_distintas_em_pares": 0,
+          "aulas_nao_avaliaveis": 33,
+          "aulas_sem_par_observado": 0,
+          "aulas_nao_aplicaveis": 0
+        },
+        "R05_detalhe": {
+          "dispensa": 25,
+          "marca_X": 2,
+          "sem_mapeamento": 4,
+          "sem_marca_X": 2
+        }
+      },
+      "sha256_resultados": {
+        "R01": "1adae70d8d3f176cb335be8bb7a4613d2bdf9f2c4a9b2593caf1c7f6d3317cdf",
+        "R07": "f0c807c3b67117de81223c0a6c18a00df31a2dc10aa418e07d01079c9322f454",
+        "R02": "4348383cdf2f8a82261a7beac2ad5fca322041bba9565483b615954df9475acb",
+        "R03": "f872e6776a5bb3395d3eff0e708a1d429e282bf4c2b51a8f2ebba77302c683a7",
+        "R04": "d9e2083016e0a2162315470188fa1ef285c62bc05d1ab235c759ad48f11acd89",
+        "R06": "9c0cf6fb41a820168f1c3d18a43d8ce4906f320b9be0de3d0cc9c6530828ee7b",
+        "R05": "88a7c9dc261177e96b3ef948566be08d7d1687a03dda57eaf12f44407b026df9",
+        "R08": "05ea16cd756daa4e6d1e48b5ee065c2fb990277f160e5ee67943dec3eeb0e333",
+        "R09": "d512b9bea5a2689794555017f903e1f3514bca23b494948375ed8f4a63195eb0"
+      }
+    },
+    {
+      "ambito": "indeterminado",
+      "resumo": {
+        "versao": "https://example.org/ads/iscte#versaohorario-csv-iscte-2022-2023-indeterminado-original",
+        "aulas": 137,
+        "regras": {
+          "R01": {
+            "Conforme": 69,
+            "Violação": 3,
+            "Indeterminado": 65,
+            "Não aplicável": 0
+          },
+          "R07": {
+            "Conforme": 121,
+            "Violação": 0,
+            "Indeterminado": 16,
+            "Não aplicável": 0
+          },
+          "R02": {
+            "Conforme": 75,
+            "Violação": 37,
+            "Indeterminado": 16,
+            "Não aplicável": 0
+          },
+          "R03": {
+            "Conforme": 72,
+            "Violação": 0,
+            "Indeterminado": 16,
+            "Não aplicável": 49
+          },
+          "R04": {
+            "Conforme": 121,
+            "Violação": 0,
+            "Indeterminado": 16,
+            "Não aplicável": 0
+          },
+          "R06": {
+            "Conforme": 121,
+            "Violação": 0,
+            "Indeterminado": 16,
+            "Não aplicável": 0
+          },
+          "R05": {
+            "Conforme": 38,
+            "Violação": 4,
+            "Indeterminado": 46,
+            "Não aplicável": 49
+          },
+          "R08": {
+            "Conforme": 0,
+            "Violação": 0,
+            "Indeterminado": 137,
+            "Não aplicável": 0
+          },
+          "R09": {
+            "Conforme": 0,
+            "Violação": 0,
+            "Indeterminado": 137,
+            "Não aplicável": 0
+          }
+        },
+        "R02_detalhe": {
+          "unidade_resultados": "bloco por turma ou aula não agrupável",
+          "blocos": 112,
+          "aulas_nao_agrupaveis": 16,
+          "blocos_indeterminados": 0,
+          "aulas_distintas_em_violacao": 43
+        },
+        "R03_detalhe": {
+          "unidade_resultados": "par candidato ou aula sem par",
+          "pares": 0,
+          "pares_violacao": 0,
+          "pares_indeterminados": 0,
+          "aulas_distintas_em_violacao": 0,
+          "aulas_distintas_em_pares": 0,
+          "aulas_nao_avaliaveis": 16,
+          "aulas_sem_par_observado": 72,
+          "aulas_nao_aplicaveis": 49
+        },
+        "R04_detalhe": {
+          "unidade_resultados": "par candidato ou aula sem par",
+          "pares": 0,
+          "pares_violacao": 0,
+          "pares_indeterminados": 0,
+          "aulas_distintas_em_violacao": 0,
+          "aulas_distintas_em_pares": 0,
+          "aulas_nao_avaliaveis": 16,
+          "aulas_sem_par_observado": 121,
+          "aulas_nao_aplicaveis": 0
+        },
+        "R06_detalhe": {
+          "unidade_resultados": "par candidato ou aula sem par",
+          "pares": 0,
+          "pares_violacao": 0,
+          "pares_indeterminados": 0,
+          "aulas_distintas_em_violacao": 0,
+          "aulas_distintas_em_pares": 0,
+          "aulas_nao_avaliaveis": 16,
+          "aulas_sem_par_observado": 121,
+          "aulas_nao_aplicaveis": 0
+        },
+        "R08_detalhe": {
+          "unidade_resultados": "par candidato ou aula sem par",
+          "pares": 0,
+          "pares_violacao": 0,
+          "pares_indeterminados": 0,
+          "aulas_distintas_em_violacao": 0,
+          "aulas_distintas_em_pares": 0,
+          "aulas_nao_avaliaveis": 137,
+          "aulas_sem_par_observado": 0,
+          "aulas_nao_aplicaveis": 0
+        },
+        "R05_detalhe": {
+          "dispensa": 49,
+          "marca_X": 38,
+          "requisito_desconhecido": 16,
+          "sem_mapeamento": 30,
+          "sem_marca_X": 4
+        }
+      },
+      "sha256_resultados": {
+        "R01": "e33104984cf48b5fc2be7ed316ea6a6a2032f1e6393146fa51fc6fbb5b7c9cd9",
+        "R07": "a03c92262e282625b5b512efd30b3ed5374d1cbfe3bb33f8a22a9868a9515391",
+        "R02": "dca35df944b5246973f67ef240ca93912baf3b423e14af0ae3c2db427b749ca8",
+        "R03": "98aa7f50735270226049f0ab4ef59385fef4dfc0ecbfed6300f3682192286bfd",
+        "R04": "e16e8502570fa159c3835d4196ec78687fe882f5ae7353039683fae7a58e01df",
+        "R06": "5d9da281817cd25339f281573734bd12556aab97f71ed7daed4e217f25f22558",
+        "R05": "b2b74e3b7dde02204528c6083bed6ac184d4ae595be84903c8a3f7c232e97962",
+        "R08": "d9c16cfde9ff7b97b17665fc2c4f7be16f544e68150dd4be876e89e0fddafee5",
+        "R09": "0b4a65262d4d7570a41ced5eb2142be5798ec973385cb602189ee28dd1a2c71a"
+      }
+    }
+  ]
+}

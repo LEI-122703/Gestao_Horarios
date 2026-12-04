@@ -112,3 +112,5 @@ disponíveis na sua localização original.
 - Fase 8C — [execução local final](fase-8c/execucao-local.txt): quatro testes específicos (35,805 s), auditoria histórica s2 (324,093 s), uma mudança em 33 aulas, zero diagnósticos e zero escritas no original; regressão 491/491 (1727,754 s), incluindo os vinte testes mais lentos.
 
 - Fase 9 — [registo local de validação do Codex](fase-9/validacao-codex.txt), [revisão independente](fase-9/revisao-independente.txt): interface histórica e operacional, três requisitos demonstrados em s2, três âmbitos de inicialização testados, 37 métodos de teste acrescentados (528 identificados), 18 capturas revistas. Regressão integral, escrita operacional s1 e recuperação sob interrupção pendentes da Fase 10.
+
+- Fase 10 — [execução integral e revisão](fase-10/execucao-local.md): 540/540 testes, 11 etapas aprovadas, 4988,741 s, comparação e pedido s1 completos, interface s2 e consultas s1, histórico preservado. Resultados estruturados selecionados no mesmo diretório.

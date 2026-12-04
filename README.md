@@ -750,4 +750,16 @@ e a [arquitetura da interface](docs/arquitetura/interface_web.md).
 
 ### Encerramento da implementação da interface (Fase 9)
 
-A interface dos requisitos 2, 5 e 7 está implementada e foi demonstrada localmente pelo Codex em s2. Foram acrescentados 37 métodos de teste web (528 identificados por inspeção estática no projeto). O histórico permanece em leitura; o ambiente operacional suporta s1, s2 e o âmbito completo. As evidências estão em [Fase 9](docs/arquitetura/evidencias/fase-9/validacao-codex.txt) e a [revisão independente](docs/arquitetura/evidencias/fase-9/revisao-independente.txt) explicita os limites da validação. A regressão integral, a campanha operacional s1 e a verificação de recuperação ficam para a Fase 10. Não interpretar a comparação demonstrativa de 24,24% de cobertura como uma avaliação global de qualidade.
+A interface dos requisitos 2, 5 e 7 está implementada e foi demonstrada localmente pelo Codex em s2. Foram acrescentados 37 métodos de teste web (528 identificados por inspeção estática no projeto). O histórico permanece em leitura; o ambiente operacional suporta s1, s2 e o âmbito completo. As evidências estão em [Fase 9](docs/arquitetura/evidencias/fase-9/validacao-codex.txt) e a [revisão independente](docs/arquitetura/evidencias/fase-9/revisao-independente.txt) explicita os limites da validação. A regressão integral, a campanha operacional s1 e a verificação de recuperação foram concluídas na Fase 10. Não interpretar a comparação demonstrativa de 24,24% de cobertura como uma avaliação global de qualidade.
+
+## Campanha integral (Fase 10)
+
+A campanha sequencial usa o histórico em leitura e ambientes de teste
+independentes. O launcher PowerShell prepara o manifesto, executa a
+regressão e as provas dos requisitos 2, 5 e 7 e produz o ZIP de evidências.
+Consulte [preparação, execução e recuperação](docs/arquitetura/campanha_fase_10.md).
+
+
+### Resultado da campanha
+
+A execução de 4 de dezembro de 2026 aprovou as 11 etapas e os 540 testes (sem falhas, erros ou ignorados), em 4988,741 s. A comparação de duas propostas e a aplicação de um pedido de sala foram verificadas com 25 849 aulas por versão. Os fluxos web foram demonstrados em s2 e as consultas em s1. O histórico e os ficheiros protegidos mantiveram as impressões digitais. Ver [evidências e limites](docs/arquitetura/evidencias/fase-10/execucao-local.md). A campanha tem uma referência de partida fixa; para a regressão normal do projeto usar `python -m unittest discover -s tests -v --durations 30`.

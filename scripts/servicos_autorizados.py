@@ -76,6 +76,9 @@ class ServicosAutorizados:
     def avaliar_publicar(self,token,versao,*,revisao):
         return self._avaliacoes.avaliar_publicar(token,versao,revisao=revisao)
 
+    def avaliacao_reutilizavel(self,token,versao,*,revisao):
+        return self._avaliacoes.avaliacao_reutilizavel(token,versao,revisao=revisao)
+
     def criar_variante(self,token,origem,*,nome):
         return self._variantes.criar(token,origem,nome=nome)
 

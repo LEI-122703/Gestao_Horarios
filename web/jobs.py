@@ -69,6 +69,9 @@ class Jobs:
                 CREATE TABLE IF NOT EXISTS job_details (
                     id TEXT PRIMARY KEY REFERENCES jobs(id), resource TEXT, reconciled INTEGER
                 );
+                CREATE TABLE IF NOT EXISTS direct_intents (
+                    id TEXT PRIMARY KEY REFERENCES jobs(id), target TEXT, precondition TEXT
+                );
                 CREATE TABLE IF NOT EXISTS structural_rows (
                     id TEXT NOT NULL REFERENCES jobs(id), position INTEGER NOT NULL,
                     content TEXT NOT NULL, PRIMARY KEY(id, position)
@@ -105,8 +108,9 @@ class Jobs:
 
     def get(self, actor, ident, *, page=1, results=True):
         with self.db() as db:
-            row = db.execute('SELECT j.id,operation,status,result,message,code,created,resource,reconciled '
-                             'FROM jobs j LEFT JOIN job_details d ON j.id=d.id WHERE actor=? AND j.id=?',
+            row = db.execute('SELECT j.id,operation,status,result,message,code,created,resource,reconciled,'
+                             'i.target,i.precondition FROM jobs j LEFT JOIN job_details d ON j.id=d.id '
+                             'LEFT JOIN direct_intents i ON j.id=i.id WHERE actor=? AND j.id=?',
                              (actor, ident)).fetchone()
             if not row:
                 return None
@@ -127,37 +131,71 @@ class Jobs:
                               'WHERE actor=? ORDER BY j.rowid DESC LIMIT 20',
                               (actor,)).fetchall()
 
+    @staticmethod
+    def _blocked(db):
+        return db.execute("SELECT j.id FROM jobs j LEFT JOIN job_details d ON j.id=d.id WHERE "
+                          "status='incerta' AND reconciled IS NULL AND operation NOT IN (?,?) LIMIT 1",
+                          tuple(sorted(READ_JOBS))).fetchone() is not None
+
     def blocked(self):
+        self.recover()
         with self.db() as db:
-            return db.execute("SELECT j.id FROM jobs j LEFT JOIN job_details d ON j.id=d.id WHERE "
-                              "status='incerta' AND reconciled IS NULL AND operation NOT IN (?,?) LIMIT 1",
-                              tuple(sorted(READ_JOBS))).fetchone() is not None
+            return self._blocked(db)
 
     def reconcile(self, ident):
         with self.mutation(), self.db() as db:
+            self._recover(db)
             row = db.execute("SELECT id FROM jobs WHERE id=? AND status='incerta'", (ident,)).fetchone()
             if row is None:
                 raise ValueError('Tarefa incerta inexistente.')
             db.execute('INSERT INTO job_details (id,reconciled) VALUES (?,?) ON CONFLICT(id) DO UPDATE '
                        'SET reconciled=excluded.reconciled', (ident, int(time.time())))
 
-    def incident(self, actor, sid, nonce, operation, args):
+    def begin_direct(self, actor, sid, nonce, operation, args, *, precondition=None):
+        """Chamado sob o bloqueio de mutações, antes de invocar o serviço."""
+        if operation not in DIRECT:
+            raise ValueError('Operação imediata inválida.')
         ident = uuid4().hex
         resource = args[0] if args and isinstance(args[0], str) else None
+        target = args[1] if operation in ('atualizar_aula', 'submeter_pedido') and len(args) > 1 else None
         with self.db() as db:
-            db.execute('INSERT INTO jobs (id,actor,sid,nonce,operation,payload,status,message,code,created) '
-                       "VALUES (?,?,?,?,?,'[]','incerta',?,409,?)",
-                       (ident, actor, sid, nonce, operation, UNCERTAIN, int(time.time())))
+            db.execute('BEGIN IMMEDIATE')
+            self._recover(db)
+            if self._blocked(db) or db.execute(
+                'SELECT 1 FROM used_forms WHERE sid=? AND nonce=?', (sid, nonce)
+            ).fetchone():
+                return None
+            inserted = db.execute(
+                'INSERT OR IGNORE INTO jobs (id,actor,sid,nonce,operation,payload,status,created) '
+                "VALUES (?,?,?,?,?,'[]','execucao',?)", (ident, actor, sid, nonce, operation, int(time.time()))
+            )
+            if not inserted.rowcount:
+                return None
             db.execute('INSERT INTO job_details (id,resource) VALUES (?,?)', (ident, resource))
+            db.execute('INSERT INTO direct_intents VALUES (?,?,?)', (ident, target, precondition))
         return ident
+
+    def end_direct(self, ident, status, *, code=None, message=None, result=None):
+        with self.db() as db:
+            db.execute("UPDATE jobs SET status=?, code=?, message=?, result=? WHERE id=? AND status='execucao'",
+                       (status, code, message, json.dumps(result, ensure_ascii=False), ident))
 
     def mutation(self):
         return worker_lock(self.path.with_suffix('.mutation.lock'))
 
+    @staticmethod
+    def _recover(db):
+        # A aquisição do bloqueio garante que execuções anteriores já não o detêm.
+        db.execute("UPDATE jobs SET status='incerta', message=?, code=409, payload='[]' WHERE status='execucao'",
+                   (UNCERTAIN,))
+
     def recover(self):
-        with self.db() as db:
-            db.execute("UPDATE jobs SET status='incerta', message=?, code=409, payload='[]' WHERE status='execucao'",
-                       (UNCERTAIN,))
+        try:
+            with self.mutation(), self.db() as db:
+                self._recover(db)
+        except BlockingIOError:
+            return False
+        return True
 
     def run_one(self, sessions, contas, service):
         try:
@@ -169,13 +207,15 @@ class Jobs:
     def _work(self, sessions, contas, service):
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
+            self._recover(db)
             job = db.execute("SELECT * FROM jobs WHERE status='pendente' ORDER BY rowid LIMIT 1").fetchone()
             if not job:
                 return False
+            blocked = self._blocked(db)
             db.execute("UPDATE jobs SET status='execucao' WHERE id=?", (job['id'],))
         result, message, code, status = None, None, None, 'concluida'
         try:
-            if job['operation'] not in READ_JOBS and self.blocked():
+            if job['operation'] not in READ_JOBS and blocked:
                 raise ConflitoAtualizacao('Escritas suspensas até à reconciliação.')
             record = sessions.get_key(job['sid'])
             if not record or contas.principal(record['token']).pessoa != job['actor']:
@@ -185,15 +225,7 @@ class Jobs:
             output = None
             if operation == 'avaliar_publicar':
                 contas.exigir(token, Acao.AVALIAR)
-                for pagina in range(1, 101):
-                    page = service.historico_avaliacoes(token, pagina=pagina, limite=200)
-                    output = next((entry for entry in page['itens']
-                                   if entry['referencia']['versao'] == args[0]
-                                   and entry['revisao'] == kwargs['revisao']), None)
-                    if output or not page['tem_seguinte']:
-                        break
-                else:
-                    raise ValueError('Histórico demasiado longo para verificar duplicação.')
+                output = service.avaliacao_reutilizavel(token, *args, **kwargs)
             if output is None:
                 if operation == 'comparar_variantes':
                     output = service.capturar_comparacao(token, *args)

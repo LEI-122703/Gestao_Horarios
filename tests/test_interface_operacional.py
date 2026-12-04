@@ -240,14 +240,12 @@ class WebOperationalTests(unittest.TestCase):
     def test_worker_reuses_existing_publication_of_same_version_and_revision(self):
         manager = self.client('gestor')
         execution = str(ADS['4f-execucao-teste'])
-        self.backend.historico_avaliacoes = Mock(return_value={
-            'itens': [{'referencia': {'versao': str(V)}, 'revisao': 1, 'execucao': execution}],
-            'tem_seguinte': False,
-        })
+        self.backend.avaliacao_reutilizavel = Mock(return_value={'execucao': execution})
         self.backend.avaliar_publicar = Mock(side_effect=AssertionError('Publicação repetida'))
         response = self.post(manager, '/regras/avaliar', versao=str(V), revisao='1')
         _, html = self.job(manager, response)
         self.assertIn('Abrir avaliação', html)
+        self.backend.avaliacao_reutilizavel.assert_called_once_with(unittest.mock.ANY, str(V), revisao=1)
         self.backend.avaliar_publicar.assert_not_called()
 
     def test_request_approval_requires_favorable_analysis_and_fresh_etag(self):

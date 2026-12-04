@@ -29,6 +29,6 @@
   {% elif result.execucao %}<a href="{{ url_for('ops.assessment', ident=result.execucao | short) }}">Abrir avaliação</a>
   {% elif result.versao %}<a href="{{ url_for('ops.variant', ident=result.versao | short) }}">Abrir versão</a>{% endif %}
   {% endif %}
-  {{ technical([('Tarefa',job.id),('Recurso de origem',job.resource)]) }}
+  {{ technical([('Tarefa',job.id),('Recurso de origem',job.resource),('Aula',job.target),('Pré-condição registada',job.precondition)]) }}
 </section>
 {% endblock %}

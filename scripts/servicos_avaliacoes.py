@@ -4,6 +4,7 @@ Single application process / operator; immutable originals and submitted variant
 from pathlib import Path
 from threading import RLock
 from uuid import uuid4
+from hashlib import sha256
 import json
 if __package__:
     from . import avaliacoes_versionadas as a, publicar_avaliacoes_fuseki as p
@@ -225,3 +226,46 @@ class Avaliacoes:
             except Exception as exc:
                 raise AuditoriaIncerta(f'Execução {run} publicada; auditoria final não confirmada. Consultar histórico, não repetir.') from exc
             return result
+
+    def avaliacao_reutilizavel(self, token, versao, *, revisao):
+        """Confirma a proveniência atual e o conteúdo RDF de uma avaliação existente."""
+        self.contas.exigir(token, Acao.AVALIAR)
+        if not isinstance(versao, str) or type(revisao) is not int or revisao < 1:
+            raise ValueError('Versão ou revisão inválida.')
+        version = a.m.version_iri(versao)
+        with LOCK:
+            entries, rows, _ = self._history()
+            if revisao > len(rows):
+                raise ValueError('Revisão inexistente.')
+            row = rows[revisao - 1]
+            candidates = [entry for entry in entries.values()
+                          if entry['manifesto']['referencia']['versao'] == str(version)
+                          and entry['manifesto']['revisao'] == revisao]
+            if not candidates:
+                return None
+            self._immutable(version)
+            config = row['configuracao']
+
+            def file_digest(path):
+                return sha256(Path(path).read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+
+            reference = {
+                'versao': str(version),
+                'projecao_sha256': sha256(a.projection_bytes(a.m.project(self.source, version))).hexdigest(),
+                'catalogo_sha256': (a.m.load_catalog(self.catalog, config['equivalencias']).sha256
+                                    if 'R05' in config['regras'] else None),
+            }
+            expected = {
+                'referencia': reference, 'configuracao_sha256': row['sha256'],
+                'mecanismo': a.MECHANISM, 'motor_sha256': file_digest(a.m.__file__),
+                'produtor_sha256': file_digest(a.__file__),
+                'modelo_sha256': file_digest(a.m.ROOT / 'ontology/modelo.owl'),
+            }
+            for entry in sorted(candidates, key=lambda item: item['manifesto']['execucao']):
+                manifest = entry['manifesto']
+                if any(manifest.get(key) != value for key, value in expected.items()):
+                    continue
+                if self.source.fingerprint(entry['grafo']) != entry['impressao']:
+                    raise ValueError('Conteúdo da avaliação publicada divergente.')
+                return {'execucao': manifest['execucao']}
+            return None
