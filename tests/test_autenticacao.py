@@ -5,7 +5,7 @@ import unittest
 from scripts.autenticacao import Contas, ConflitoConta, NaoAutenticado, NaoAutorizado, TTL, ITERATIONS
 from scripts.permissoes import Acao, Perfil
 from scripts.servicos_autorizados import ServicosAutorizados
-from test_servicos_consulta import fixture, Remote, V
+from tests.test_servicos_consulta import fixture, Remote, V
 
 PW='synthetic only password 1'
 PW2='synthetic only password 2'

@@ -7,9 +7,9 @@ from scripts import avaliacoes_versionadas as a, publicar_avaliacoes_fuseki as p
 from scripts.autenticacao import Contas, NaoAutenticado, NaoAutorizado
 from scripts.servicos_autorizados import ServicosAutorizados
 from scripts.servicos_avaliacoes import AuditoriaIncerta
-from test_avaliacoes_versionadas import config, V
-from test_publicar_avaliacoes_fuseki import Fake
-from test_duracao_regras import add
+from tests.test_avaliacoes_versionadas import config, V
+from tests.test_publicar_avaliacoes_fuseki import Fake
+from tests.test_duracao_regras import add
 
 PW='temporary synthetic password only'
 ADS=a.ADS

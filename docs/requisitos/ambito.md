@@ -21,7 +21,7 @@ Não se pretende implementar recolha geral de novas fontes (R1), geração autom
   A aplicação web utiliza Flask e Jinja2.
 - A [matriz](../arquitetura/matriz_rastreabilidade.csv) aponta para as
   provas dos três requisitos atribuídos. A
-  [campanha da Fase 10](../validacao.md)
+  [auditoria das funcionalidades](../validacao.md)
   verifica os serviços e o funcionamento da aplicação.
 - Os dados de 2022/2023 são históricos. A demonstração de um horário
   em vigor usa uma cópia operacional com contas e operações de ensaio.

@@ -6,9 +6,9 @@ from unittest.mock import patch
 from rdflib import Literal, URIRef, RDF
 from scripts.preparacao_variantes import Stage, PREFIX, check_no_pending
 from scripts.servicos_atualizacao import EscritaIncerta, ConflitoAtualizacao
-from scripts.verificar_fase_6 import workflow, ScaleStore, TEST_URL
-from scripts.verificar_avaliacoes_variantes import seed_rows,V,ADS
-from test_avaliacoes_variantes import Local
+from tests.support.auditoria_versoes import workflow, ScaleStore, TEST_URL
+from tests.support.verificar_avaliacoes_variantes import seed_rows,V,ADS
+from tests.test_avaliacoes_variantes import Local
 
 class StageTests(TestCase):
     def setUp(self):

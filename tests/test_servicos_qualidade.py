@@ -5,9 +5,9 @@ from unittest.mock import patch
 from scripts import servicos_qualidade as q
 from scripts.autenticacao import Contas,NaoAutorizado,NaoAutenticado
 from scripts.servicos_autorizados import ServicosAutorizados
-from scripts.verificar_comparacao_qualidade import prepare,pub
-from scripts.verificar_servicos_qualidade import verify
-from test_avaliacoes_variantes import Local
+from tests.support.verificar_comparacao_qualidade import prepare,pub
+from tests.support.verificar_servicos_qualidade import verify
+from tests.test_avaliacoes_variantes import Local
 
 class QualityServiceTests(TestCase):
     @classmethod

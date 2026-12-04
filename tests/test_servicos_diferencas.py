@@ -5,11 +5,11 @@ from rdflib import RDF, Literal, XSD
 from scripts.servicos_diferencas import compare, BaseInvalida, ADS
 from scripts.servicos_autorizados import ServicosAutorizados
 from scripts.autenticacao import Contas,NaoAutorizado,NaoAutenticado
-from scripts.verificar_criacao_variantes import fixture,V,ROOM
-from scripts.verificar_edicao_variantes import verify,ROOM2,TEACHER
+from tests.support.verificar_criacao_variantes import fixture,V,ROOM
+from tests.support.verificar_edicao_variantes import verify,ROOM2,TEACHER
 from scripts.servicos_variantes import snapshot
 from scripts.bases_variantes import inspect,plan
-from test_servicos_atualizacao import Store
+from tests.test_servicos_atualizacao import Store
 
 class DifferenceTests(TestCase):
     @classmethod

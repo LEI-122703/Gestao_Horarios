@@ -7,8 +7,8 @@ from rdflib import Literal, RDF, XSD
 from scripts import servicos_diferencas as d, criterios_qualidade as q
 from scripts.bases_variantes import inspect
 from scripts.servicos_variantes import snapshot
-from scripts.verificar_criacao_variantes import fixture,V
-from test_servicos_atualizacao import Store
+from tests.support.verificar_criacao_variantes import fixture,V
+from tests.test_servicos_atualizacao import Store
 
 class PerformanceEquivalenceTests(TestCase):
     def test_project_matches_previous_normalization(self):

@@ -7,11 +7,11 @@ from unittest.mock import patch
 from rdflib import Graph, Literal, RDF, XSD
 from rdflib.compare import isomorphic
 
-from scripts.cenario_integrado import add_integrated_scenario
+from tests.support.cenario_integrado import add_integrated_scenario
 from scripts.cenarios_avaliacao import add_assessment_scenarios
 from scripts.cenarios_pedidos import add_request_scenarios
 from scripts.modelo_ontologia import BASE as ADS, RULE, load_model, stable_id
-from scripts.preparar_validacao_ontologia import SWRL, generate_copy
+from tests.support.preparar_validacao_ontologia import SWRL, generate_copy
 from scripts.validar_capacidade import materialize_violations
 from scripts.validar_integridade_avaliacoes import validate_evaluations
 from scripts.validar_integridade_pedidos import validate_requests
@@ -51,7 +51,7 @@ class AuditoriaIntegradaTests(TestCase):
         self.assertEqual(unaffected[1], unaffected[2])
 
     def test_copia_integrada_e_repetivel_sem_regras_ou_escrita_no_modelo(self):
-        with TemporaryDirectory() as work, patch('scripts.preparar_validacao_ontologia.OUTPUT_ROOT', Path(work)):
+        with TemporaryDirectory() as work, patch('tests.support.preparar_validacao_ontologia.OUTPUT_ROOT', Path(work)):
             first = Graph().parse(generate_copy(integrated_scenario=True), format='xml')
             second = Graph().parse(generate_copy(integrated_scenario=True), format='xml')
         self.assertTrue(isomorphic(first, second))

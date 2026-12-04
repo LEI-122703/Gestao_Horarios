@@ -4,9 +4,9 @@ from pathlib import Path
 from rdflib import Literal, URIRef, RDF
 from scripts import indicadores_qualidade as i, avaliacoes_versionadas as a, publicar_avaliacoes_fuseki as p
 from scripts import criterios_qualidade as q
-from test_avaliacoes_versionadas import sample,config,V
-from test_publicar_avaliacoes_fuseki import Fake
-from test_motor_regras import fixture,A,S
+from tests.test_avaliacoes_versionadas import sample,config,V
+from tests.test_publicar_avaliacoes_fuseki import Fake
+from tests.test_motor_regras import fixture,A,S
 
 class IndicatorTests(unittest.TestCase):
     def setUp(self):
@@ -66,7 +66,7 @@ class IndicatorTests(unittest.TestCase):
         self.assertEqual(set(r.metricas),set(q.CRITERIOS))
         self.assertTrue(all(v is not None and v.resumo()['total']==2 and v.resumo()['sem_resultado']==0 for v in r.metricas.values()))
     def test_reference_hash_independent_of_representation(self):
-        from test_duracao_regras import add
+        from tests.test_duracao_regras import add
         from rdflib import Graph
         g=Graph();add(g,'1');first=i.m.load_snapshot(g,V)
         # Same permanent occurrence and references, different representation and version.

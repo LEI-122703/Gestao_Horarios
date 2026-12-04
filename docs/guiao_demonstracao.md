@@ -22,7 +22,7 @@ disponível como evidência previamente validada.
   favorável pelos dados locais. Pode deixar um pedido em análise para
   demonstrar aprovação e aplicação. Guarde outro pedido já aplicado
   como alternativa de apresentação.
-- Tenha abertas as evidências s1 e a pasta das capturas. Use o
+- Tenha abertos os resultados de escala em s1. Use o
   [manual por perfil](manual_utilizacao.md) como referência.
 
 ## Roteiro
@@ -30,7 +30,7 @@ disponível como evidência previamente validada.
 ### 0–2 min — Problema, arquitetura e ontologia
 
 Explique a gestão de horários a partir dos CSV históricos de 2022/2023.
-Mostre o [diagrama de componentes](arquitetura/arquitetura_final.md) e
+Mostre o [diagrama de componentes](arquitetura/arquitetura.md) e
 distinga o modelo conceptual, a exportação gerada e o TDB2. Use uma
 aula para explicar a ocorrência permanente e a sua representação em
 cada versão. Mostre o indicador de ambiente operacional.
@@ -73,8 +73,7 @@ e a diferença entre disponibilidade registada e uma reserva externa.
 
 - **Operação demorada** — Abra o relatório ou o pedido aplicado já
   preparado e explique o estado da tarefa em curso.
-- **Navegador indisponível** — Use as capturas do
-  [manual](manual_utilizacao.md) e os resultados s1 da auditoria.
-- **Fuseki indisponível** — Use o diagrama, as capturas e os relatórios
-  guardados. Se houver tempo, reinicie o mesmo armazenamento e confirme
+- **Navegador indisponível** — Use o [manual](manual_utilizacao.md),
+  o BPMN e os resultados s1 da auditoria.
+- **Fuseki indisponível** — Use o diagrama e os relatórios já guardados. Se houver tempo, reinicie o mesmo armazenamento e confirme
   os estados. Uma tarefa incerta fica para inspeção e reconciliação.

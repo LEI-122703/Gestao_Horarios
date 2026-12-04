@@ -37,7 +37,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Falha na verificação dos dados docentes.' }
 `ontology/horarios.owl` é uma saída local ignorada pelo Git. Inclua sempre
 `--docentes` nesta geração para reproduzir o conjunto integrado. O comando
 lê os três CSV versionados e o modelo conceptual. Atualiza a exportação e
-relatórios derivados. A referência tem 26 019 aulas e ocorrências, 467
+relatórios derivados em `reports/`. A referência tem 26 019 aulas e ocorrências, 467
 docentes e 2 421 atividades docentes. Este procedimento utiliza a recolha
 fornecida no repositório.
 
@@ -115,16 +115,31 @@ de navegador separados para apresentar vários perfis em simultâneo.
 
 O arranque `python -m web`, sem `--operacional`, é o modo opcional de
 consulta histórica em [localhost:8000](http://127.0.0.1:8000). Requer o seu
-próprio serviço Fuseki e contas locais. As
-[auditorias de escala](arquitetura/campanha_fase_10.md) têm procedimentos
-próprios. O executor integral preserva a referência histórica de partida.
+próprio serviço Fuseki em 3030, dataset `/ads` e contas locais.
 
-Os pacotes históricos de avaliação ficam por defeito em `tmp/4f/` e
-as políticas de qualidade de referência em `tmp/7c/politicas/`.
-Estes caminhos são locais e ignorados pelo Git. Para recuperar um
-ambiente histórico existente, restaure os pacotes e as políticas a
-partir do arquivo local. A instalação operacional s2 cria o seu
-próprio estado em `instance/operacional/<dataset>/`.
+### Restaurar o estado histórico
+
+Restaure o estado a partir do arquivo local. Use
+`instance/historico/avaliacoes/configuracoes/` para as revisões,
+`instance/historico/avaliacoes/execucoes/` para os pacotes e
+`instance/historico/politicas/` para as políticas de qualidade.
+Estes dados locais são ignorados pelo Git. Cada ambiente operacional
+mantém o seu próprio estado em `instance/operacional/<dataset>/`.
+
+Ao usar os comandos de linha de comandos da referência, indique as
+localizações explícitas. Para gerar um novo pacote local com
+`scripts.avaliacoes_versionadas avaliar`, passe também
+`--saida instance/historico/avaliacoes/execucoes`.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.avaliacoes_versionadas --historico instance/historico/avaliacoes/configuracoes listar
+.\.venv\Scripts\python.exe -m scripts.politicas_qualidade --raiz instance/historico/politicas listar
+.\.venv\Scripts\python.exe -m scripts.publicar_avaliacoes_fuseki verificar instance/historico/avaliacoes/execucoes/r02-180
+```
+
+A verificação do último comando consulta o registo e o grafo já
+publicados. Use [validação e reprodução](validacao.md) para os
+procedimentos de auditoria.
 
 ## Encerramento, reinício e recuperação
 

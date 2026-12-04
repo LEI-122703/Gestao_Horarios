@@ -2,7 +2,7 @@ import subprocess
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import gettempdir, TemporaryDirectory
 from unittest.mock import patch
 
 from rdflib import BNode, Graph, Literal, OWL, RDF, RDFS, XSD
@@ -10,7 +10,7 @@ from rdflib.compare import isomorphic
 
 from scripts.gerar_ontologia import SCENARIOS
 from scripts.modelo_ontologia import BASE, MODEL_PATH, ROOT
-from scripts.preparar_validacao_ontologia import OUTPUT_ROOT, SWRL, generate_copy, remove_rules
+from tests.support.preparar_validacao_ontologia import OUTPUT_ROOT, SWRL, generate_copy, remove_rules
 from scripts.validar_capacidade import validate_graph
 
 
@@ -24,7 +24,7 @@ class CópiasValidaçãoTests(unittest.TestCase):
         cls.original = MODEL_PATH.read_bytes()
         temporary = TemporaryDirectory()
         cls.addClassCleanup(temporary.cleanup)
-        destination = patch("scripts.preparar_validacao_ontologia.OUTPUT_ROOT", Path(temporary.name))
+        destination = patch("tests.support.preparar_validacao_ontologia.OUTPUT_ROOT", Path(temporary.name))
         destination.start()
         cls.addClassCleanup(destination.stop)
         cls.hermit_path = generate_copy()
@@ -85,16 +85,18 @@ class CópiasValidaçãoTests(unittest.TestCase):
         self.assertTrue(isomorphic(self.hermit, parse(second)))
 
     def test_destinos_ignorados_no_git_e_fora_de_ontology(self):
-        # A mesma prova funciona a partir de uma cópia extraída sem .git.
+        self.assertTrue(OUTPUT_ROOT.is_relative_to(Path(gettempdir())))
+        self.assertFalse(OUTPUT_ROOT.is_relative_to(ROOT / "ontology"))
+        self.assertFalse(OUTPUT_ROOT.is_relative_to(ROOT / "tmp"))
+        # A pasta transitória legada continua ignorada num checkout extraído.
         with TemporaryDirectory() as work:
             checkout = Path(work)
             (checkout / ".gitignore").write_bytes((ROOT / ".gitignore").read_bytes())
             subprocess.run(["git", "init", "--quiet", "--template="], cwd=checkout, check=True)
             command = ["git", "-c", "core.excludesFile=", "check-ignore", "--quiet", "--"]
             for name in ("validacao-hermit.owl", "cenarios-swrl.owl"):
-                path = OUTPUT_ROOT / "ads-teste" / name
-                self.assertFalse(path.is_relative_to(ROOT / "ontology"))
-                subprocess.run([*command, str(path.relative_to(ROOT))], cwd=checkout, check=True)
+                path = Path("tmp") / "ads-teste" / name
+                subprocess.run([*command, str(path)], cwd=checkout, check=True)
 
     def test_cenarios_sem_classificacao_previa_e_resultados_operacionais(self):
         self.assertFalse(list(self.scenarios.subjects(RDF.type, BASE.AulaSobrelotada)))

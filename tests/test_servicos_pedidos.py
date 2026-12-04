@@ -6,11 +6,11 @@ from types import SimpleNamespace
 from rdflib import RDF, URIRef, Literal, XSD
 from scripts.autenticacao import Contas,NaoAutenticado,NaoAutorizado
 from scripts.servicos_pedidos import Pedidos,ADS,ConflitoAtualizacao,EscritaIncerta,PENDENTE,CANCELADO,VIGOR
-from scripts.verificar_pedidos import seed_fixture,verify
+from tests.support.verificar_pedidos import seed_fixture,verify
 from scripts.servicos_autorizados import ServicosAutorizados
 from scripts.modelo_ontologia import load_model
 from scripts.validar_integridade_pedidos import validate_requests
-from test_servicos_atualizacao import Store
+from tests.test_servicos_atualizacao import Store
 
 class RequestTests(unittest.TestCase):
     @classmethod

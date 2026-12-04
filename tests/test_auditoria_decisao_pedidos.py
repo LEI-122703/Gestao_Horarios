@@ -1,8 +1,8 @@
 import unittest
 from rdflib import Literal, RDF, XSD
-from scripts.verificar_decisao_pedidos import preservation,inspect_existing,verify
+from tests.support.verificar_decisao_pedidos import preservation,inspect_existing,verify
 from scripts.servicos_decisao_pedidos import ADS,VIGOR,ARCHIVED
-from test_servicos_atualizacao import Store
+from tests.test_servicos_atualizacao import Store
 
 class DecisionAuditTests(unittest.TestCase):
     def test_representation_and_real_changes(self):

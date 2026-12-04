@@ -10,7 +10,7 @@ from scripts.autenticacao import Contas, TTL
 from scripts.cliente_fuseki import FusekiError
 from scripts.modelo_ontologia import BASE as ADS
 from scripts.permissoes import Perfil
-from test_servicos_consulta import A, B, H, Q, S, V, V2, fixture
+from tests.test_servicos_consulta import A, B, H, Q, S, V, V2, fixture
 from web import create_app
 
 

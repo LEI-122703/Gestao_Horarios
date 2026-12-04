@@ -160,4 +160,4 @@ sequenceDiagram
 
 O [BPMN editável](processo_mudanca_sala.bpmn) apresenta ainda
 o cancelamento permitido ao autor enquanto o pedido está pendente.
-Veja a [arquitetura](arquitetura_final.md) e a [matriz](matriz_rastreabilidade.csv).
+Veja a [arquitetura](arquitetura.md) e a [matriz](matriz_rastreabilidade.csv).

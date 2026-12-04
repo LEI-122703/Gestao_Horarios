@@ -23,8 +23,6 @@ uma cópia operacional `s2` do ano letivo de 2022/2023.
 4. Em **Variantes**, abra o rascunho e use **Submeter proposta**. A
    proposta submetida fica disponível para avaliação pelo responsável.
 
-![Edição de uma aula em rascunho](imagens/edicao.png)
-
 ### Comparar propostas — R5
 
 1. Em **Comparação**, a comparação estrutural mostra diferenças
@@ -40,8 +38,6 @@ uma cópia operacional `s2` do ano letivo de 2022/2023.
 4. Consulte os motivos se a política recusar a comparação. Um resultado
    parcial deve ser interpretado com a cobertura e as exclusões
    indicadas. A comparação não torna uma proposta vigente.
-
-![Relatório de qualidade do cenário s2](imagens/qualidade.png)
 
 ### Submeter e acompanhar um pedido — R7
 
@@ -75,8 +71,6 @@ publicar avaliações, colocar propostas em vigor e gerir os pedidos.
 - **Indeterminado** — A informação disponível não permite concluir.
 - **Não aplicável** — A regra não se aplica à unidade verificada.
 
-![Avaliação e violações](imagens/violacoes.png)
-
 ### Decidir e aplicar pedidos
 
 1. Em **Variantes**, publique uma proposta para a tornar **Em vigor**
@@ -90,8 +84,6 @@ publicar avaliações, colocar propostas em vigor e gerir os pedidos.
    em vigor e da sala. Se a operação for confirmada, abre-se uma
    nova versão em vigor e a anterior é arquivada. Perante conflito
    ou incerteza, consulte o estado da tarefa e o histórico.
-
-![Pedido aplicado e histórico](imagens/pedido-aplicado.png)
 
 ## Administrador
 
@@ -119,6 +111,5 @@ login. A função administrativa, por si só, apenas autoriza gestão de contas.
   quando disponível. Registe a incerteza e siga a
   [recuperação operacional](instalacao.md#encerramento-reinício-e-recuperação).
 
-As capturas mostram contas sintéticas e operação numa cópia de dados
-históricos. Consulte o [guião da demonstração](guiao_demonstracao.md)
-para uma sessão curta com os três perfis.
+O [guião de demonstração](guiao_demonstracao.md) usa contas sintéticas
+e uma cópia operacional dos dados históricos.

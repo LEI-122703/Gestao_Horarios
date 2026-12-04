@@ -17,7 +17,7 @@ from scripts.permissoes import Perfil
 from scripts.preparacao_variantes import Stage
 from scripts.publicar_avaliacoes_fuseki import GRAPH_PREFIX
 from scripts.servicos_atualizacao import ConflitoAtualizacao, EscritaIncerta
-from test_interface_web import A, B, H, V, V2, ADS, RecordingSource, demo_dataset
+from tests.test_interface_web import A, B, H, V, V2, ADS, RecordingSource, demo_dataset
 from web import create_app
 from web.calendar import slots
 from web.environment import Environment

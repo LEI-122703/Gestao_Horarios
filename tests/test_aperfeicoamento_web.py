@@ -17,7 +17,7 @@ from scripts.avaliacoes_versionadas import validate_config
 from scripts.modelo_ontologia import BASE as ADS
 from scripts.permissoes import Perfil
 from scripts.servicos_consulta import primeira_data
-from test_interface_web import A, V, RecordingSource, demo_dataset
+from tests.test_interface_web import A, V, RecordingSource, demo_dataset
 from web import create_app
 from web.calendar import instant, slots
 from web.environment import PARTITIONS, S2, SCOPES, Environment, initialize, scope_marker, subset
