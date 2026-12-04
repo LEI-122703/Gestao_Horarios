@@ -61,3 +61,10 @@ auditoria s1 e as 28 capturas referem-se à
 [Violação e avaliação](capturas/violacoes.png) ·
 [Comparação de qualidade](capturas/qualidade.png) ·
 [Pedido aplicado](capturas/pedido-aplicado.png)
+
+## Evidências estruturadas selecionadas
+
+[Contagens da exportação](contagens-exportacao.json) · [Dependências](dependencias.json) ·
+[Demonstração s2](demonstracao-s2.json) · [Persistência](persistencia-s2.json) ·
+[Verificação de ligações](verificacao-ligacoes.json) · [Diagramas](validacao-diagramas.json) ·
+[Revisão independente](revisao-independente.md).

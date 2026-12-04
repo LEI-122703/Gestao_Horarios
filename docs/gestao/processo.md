@@ -16,11 +16,11 @@ As fases deixam revisões no Git e evidências locais ou versionadas.
   fluxos na interface.
 - **Validação** — F10 executou a campanha integral em ambientes
   isolados e preservou a referência. O resultado foi publicado em
-  `origin/goncalo`, commit `208bd92`. F11 prepara a reprodução e a
-  revisão independente na mesma branch.
+  `origin/goncalo`, commit `208bd92`. F11 concluiu a reprodução limpa no mesmo computador e a
+  [revisão independente do arquivo](../arquitetura/evidencias/fase-11/revisao-independente.md) na mesma branch. A documentação F11 foi publicada no commit `2962444`, com push confirmado pelo registo do terminal.
 
 O GitHub privado é a plataforma verificável de publicação dos artefactos
-Git. A branch `goncalo` contém as fases 0 a 10 publicadas, desde a
+Git. A branch `goncalo` contém as fases 0 a 11 publicadas, desde a
 referência inicial `346032e`. `main` mantém-se em `9ee75f9`. O
 [histórico técnico](../historico_fases.md) e o
 [registo da campanha](../arquitetura/evidencias/fase-10/execucao-local.md)
@@ -50,6 +50,6 @@ Os responsáveis individuais continuam por confirmar.
    for o backlog no GitHub privado, identificá-la claramente.
 3. Garantir o acesso do docente ao repositório privado ou a entrega
    pelo canal autorizado e confirmar o formato e prazo definidos pelo docente.
-4. Rever o pacote da Fase 11 e decidir, em grupo, a publicação final após
-   a revisão independente. Preparar as contas sintéticas e ensaiar o
+4. Decidir, em grupo, a integração
+   final, preservando as contribuições dos colegas. Preparar as contas sintéticas e ensaiar o
    [guião de apresentação](../guiao_demonstracao.md).

@@ -1,0 +1,32 @@
+{
+  "java": "version \"21\"",
+  "fuseki": "6.3.0",
+  "prova_e_primeiro_servidor_s": 118.33380389993545,
+  "reinicio_e_verificacao_s": 12.683710100012831,
+  "persistencia_confirmada": true,
+  "resultado": {
+    "aulas_s2": 33,
+    "pedido": "https://example.org/ads/iscte#pedido-mudanca-sala-6a3beb27130640d082147b59d88b6974",
+    "estado": "aplicado",
+    "eventos": 4,
+    "versao_resultante": "https://example.org/ads/iscte#versaohorario-alteracao-bac7063cc03844adbbeed8748f3de160",
+    "avaliacoes": 2,
+    "fingerprints": {
+      "https://example.org/ads/iscte#4f-execucao-5e-2e5f462f71ff452d99e50a27646750b1": {
+        "triplos": 1370,
+        "sha256_valores_rdf": "fd4d12df1b50ff77bbb7302b5b944963bbfb8d90af6d78f002b382913d98b85f"
+      },
+      "https://example.org/ads/iscte#4f-execucao-5e-ad90a9cc81114e8089065a5d955383e6": {
+        "triplos": 1365,
+        "sha256_valores_rdf": "ba89554122fa71975cfd44a9980a5fbb41c71512859042fea9c33d9b75ca20e2"
+      }
+    },
+    "revisoes_publicadas": 1,
+    "tarefas_por_estado": {
+      "concluida": 19,
+      "falhou": 1,
+      "incerta": 1
+    },
+    "contas_sqlite_sha256": "c0b51017054fa238100b5e873022b0c673248bb368173918162ace4f7d34b4a9"
+  }
+}

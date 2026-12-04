@@ -102,4 +102,6 @@ instalação normal usa um dataset operacional com outro nome.
 - **F11** — Consolidação da documentação, dos diagramas e da reprodução
   a partir de uma cópia nova. Consulte a
   [evidência de instalação](arquitetura/evidencias/fase-11/instalacao-limpa.md)
-  e as [ações do grupo](gestao/processo.md#antes-da-entrega).
+  e a [revisão independente](arquitetura/evidencias/fase-11/revisao-independente.md).
+  A documentação foi publicada em `2962444`; as
+  [ações do grupo](gestao/processo.md#antes-da-entrega) permanecem por confirmar.

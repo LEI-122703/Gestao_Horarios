@@ -114,3 +114,5 @@ disponíveis na sua localização original.
 - Fase 9 — [registo local de validação do Codex](fase-9/validacao-codex.txt), [revisão independente](fase-9/revisao-independente.txt): interface histórica e operacional, três requisitos demonstrados em s2, três âmbitos de inicialização testados, 37 métodos de teste acrescentados (528 identificados), 18 capturas revistas. Regressão integral, escrita operacional s1 e recuperação sob interrupção pendentes da Fase 10.
 
 - Fase 10 — [execução integral e revisão](fase-10/execucao-local.md): 540/540 testes, 11 etapas aprovadas, 4988,741 s, comparação e pedido s1 completos, interface s2 e consultas s1, histórico preservado. Resultados estruturados selecionados no mesmo diretório.
+
+- Fase 11 — [instalação limpa](fase-11/instalacao-limpa.md), [revisão independente](fase-11/revisao-independente.md): reprodução no mesmo computador, demonstração dos três requisitos em s2 e preservação do código validado. Evidências estruturadas selecionadas no mesmo diretório. A documentação F11 foi publicada em `2962444`; o encerramento documental complementa esse commit. As ações do grupo permanecem por confirmar.
