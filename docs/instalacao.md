@@ -109,15 +109,22 @@ nome de dataset no Fuseki, no trabalhador e na interface.
 Abra [o ambiente operacional](http://127.0.0.1:8001). Entre com o
 administrador criado no bootstrap e, em **Gestão de contas**, crie dois
 utilizadores académicos e um responsável de horários para o
-[guião de demonstração](../guiao_demonstracao.md). As contas podem combinar
+[guião de demonstração](guiao_demonstracao.md). As contas podem combinar
 perfis quando isso corresponde à autorização pretendida. Utilize contextos
 de navegador separados para apresentar vários perfis em simultâneo.
 
 O arranque `python -m web`, sem `--operacional`, é o modo opcional de
 consulta histórica em [localhost:8000](http://127.0.0.1:8000). Requer o seu
-próprio serviço Fuseki e contas locais. A [configuração da base histórica](base_dados_rdf.md)
-e a [campanha da Fase 10](campanha_fase_10.md) têm procedimentos próprios.
-O executor dessa campanha mantém a referência histórica de partida.
+próprio serviço Fuseki e contas locais. As
+[auditorias de escala](arquitetura/campanha_fase_10.md) têm procedimentos
+próprios. O executor integral preserva a referência histórica de partida.
+
+Os pacotes históricos de avaliação ficam por defeito em `tmp/4f/` e
+as políticas de qualidade de referência em `tmp/7c/politicas/`.
+Estes caminhos são locais e ignorados pelo Git. Para recuperar um
+ambiente histórico existente, restaure os pacotes e as políticas a
+partir do arquivo local. A instalação operacional s2 cria o seu
+próprio estado em `instance/operacional/<dataset>/`.
 
 ## Encerramento, reinício e recuperação
 

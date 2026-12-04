@@ -16,15 +16,21 @@ As fases deixam revisões no Git e evidências locais ou versionadas.
   fluxos na interface.
 - **Validação** — F10 executou a campanha integral em ambientes
   isolados e preservou a referência. O resultado foi publicado em
-  `origin/goncalo`, commit `208bd92`. F11 concluiu a reprodução limpa no mesmo computador e a
-  [revisão independente do arquivo](../arquitetura/evidencias/fase-11/revisao-independente.md) na mesma branch. A documentação F11 foi publicada no commit `2962444`, com push confirmado pelo registo do terminal.
+  `origin/goncalo`, commit `208bd92`. F11 concluiu a reprodução limpa
+  no mesmo computador e a revisão independente do arquivo. A documentação
+  F11 foi publicada no commit `2962444`. O
+  [registo de validação](../validacao.md#instalação-limpa-e-ensaio-em-s2)
+  reúne essas provas.
 
 O GitHub privado é a plataforma verificável de publicação dos artefactos
 Git. A branch `goncalo` contém as fases 0 a 11 publicadas, desde a
 referência inicial `346032e`. `main` mantém-se em `9ee75f9`. O
-[histórico técnico](../historico_fases.md) e o
-[registo da campanha](../arquitetura/evidencias/fase-10/execucao-local.md)
-documentam os marcos principais.
+[registo de validação](../validacao.md) documenta as provas
+principais. A referência inicial do projeto está em âmbito e no Git.
+
+O Codex foi usado como apoio à implementação, à validação local e à
+documentação. A autoria, as responsabilidades e as declarações exigidas
+pelo docente são confirmadas pelo grupo.
 
 ## Critérios de encerramento
 

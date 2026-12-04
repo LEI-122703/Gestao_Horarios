@@ -1,5 +1,0 @@
-triplos 636365
-/opt/pyvenv/lib/python3.13/site-packages/rdflib/plugins/serializers/nt.py:39: UserWarning: NTSerializer always uses UTF-8 encoding. Given encoding was: None
-  warnings.warn(
-{'triplos': 636365, 'sha256_sem_nos_anonimos': '18822144ca490ecc5b5e214b650a5752ee93323789d3c6207532e1577bf01871', 'triplos_com_nos_anonimos': 786, 'digest_anonimos': '44277853407189524610084243661321424183991730209392895169666691117969882321011802'}
-equivalencia leitura repetida; segundos 80.82200205499976

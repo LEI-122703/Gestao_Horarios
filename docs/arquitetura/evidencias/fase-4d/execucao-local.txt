@@ -1,6 +1,0 @@
-Validação local Fase 4D (Windows, Fuseki 6.3.0, RDFLib).
-Resumo fiel do terminal enviado: verificar_conflitos.py --fuseki
-931 pares R04: 568 violações, 363 indeterminados; R03 e R06 sem pares observados. Referência 4A reconciliada. Equivalência Fuseki/RDFLib confirmada.
-11 testes conflitos (0.244s), 9 motor (0.280s), 10 duração (0.241s), 4 auditoria (1.926s): OK.
-importar_fuseki.py --verificar: 636365 triplos, 26019 aulas e ocorrências, 467 professores, 2421 atividades, 3 versões, 3341 violações de capacidade e 3 horários; totais confirmados.
-git diff HEAD -- data/ ontology/: sem output. Não houve commit nesta etapa.

@@ -1,6 +1,0 @@
-test_demo (test_decisao_pedidos.DecisionTests.test_demo) ... ok
-
-----------------------------------------------------------------------
-Ran 1 test in 11.604s
-
-OK

@@ -1,3 +1,0 @@
-Validação comunicada pelo utilizador, Fuseki efémero em http://127.0.0.1:3031/ads-test-6b, Python 3.14.
-Dados exclusivamente sintéticos: 1 original, 2 variantes, 2 autores, 3 ocorrências permanentes, 9 representações, 3 aulas por variante, 2 eventos de criação. Administrador isolado recusado, original preservado, 0 diagnósticos de versões.
-17 testes executados em 18,449 s, OK. Git: alterações esperadas das fases 6A e 6B. Avisos de depreciação do RDFLib não bloquearam a execução.

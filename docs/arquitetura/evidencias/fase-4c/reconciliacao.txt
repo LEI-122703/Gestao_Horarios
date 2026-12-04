@@ -1,4 +1,0 @@
-s1: {"aulas": 25849, "blocos": 35544, "blocos_conformes": 34303, "blocos_violacao_180": 1228, "blocos_indeterminados": 13, "aulas_nao_agrupaveis": 46, "aulas_distintas_em_violacao": 1809, "blocos_violacao_240": 875}
-s2: {"aulas": 33, "blocos": 30, "blocos_conformes": 16, "blocos_violacao_180": 14, "blocos_indeterminados": 0, "aulas_nao_agrupaveis": 0, "aulas_distintas_em_violacao": 17, "blocos_violacao_240": 0}
-indeterminado: {"aulas": 137, "blocos": 112, "blocos_conformes": 75, "blocos_violacao_180": 37, "blocos_indeterminados": 0, "aulas_nao_agrupaveis": 16, "aulas_distintas_em_violacao": 43, "blocos_violacao_240": 0}
-1279 blocos em violação; 1869 aulas distintas afetadas; referência 4A confirmada.

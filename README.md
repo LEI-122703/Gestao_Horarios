@@ -6,7 +6,7 @@ identidade das ocorrências entre versões e mantém um histórico das decisões
 
 Para experimentar os três fluxos, instale o ambiente operacional `s2` e siga
 o [guião de demonstração](docs/guiao_demonstracao.md). As operações à escala
-do primeiro semestre estão nas [evidências da Fase 10](docs/arquitetura/evidencias/fase-10/execucao-local.md).
+do primeiro semestre estão nas [evidências da Fase 10](docs/validacao.md#resultados-da-auditoria-integral).
 
 ## Objetivos e âmbito
 
@@ -80,12 +80,12 @@ reports/              Relatórios de qualidade dos dados
 ```
 
 `ontology/horarios.owl`, `instance/`, ambientes virtuais, bases TDB2,
-exportações, credenciais e artefactos de execução são locais. As evidências
-selecionadas e os dados de origem estão versionados.
+exportações, credenciais e artefactos de execução são locais. Os dados de origem, os resultados
+consolidados e as imagens do manual estão versionados.
 
 ## Instalação
 
-O [manual de instalação](docs/arquitetura/arranque_operacional.md) explica
+O [manual de instalação](docs/instalacao.md) explica
 uma instalação Windows a partir de uma cópia limpa. Tenha Python 3.14,
 um JDK compatível com Fuseki 6.3.0, a distribuição Fuseki e um navegador.
 O Git é útil para obter o projeto e verificar a sua proveniência.
@@ -126,7 +126,7 @@ demonstrar. `s1` tem **25 849** e serve para validação à escala.
 `completo` tem **26 019** e inclui ainda 137 aulas de âmbito indeterminado.
 
 A instalação operacional funciona independentemente do servidor histórico.
-Consulte o manual para [reinício e recuperação](docs/arquitetura/arranque_operacional.md#encerramento-reinício-e-recuperação).
+Consulte o manual para [reinício e recuperação](docs/instalacao.md#encerramento-reinício-e-recuperação).
 
 ## Perfis e utilização
 
@@ -142,7 +142,7 @@ Os passos e estados de cada fluxo estão no [manual de utilização](docs/manual
 
 ## Validação e resultados
 
-A [campanha integral da Fase 10](docs/arquitetura/evidencias/fase-10/execucao-local.md)
+A [campanha integral da Fase 10](docs/validacao.md#resultados-da-auditoria-integral)
 aprovou **540 testes**, com zero falhas, erros ou ignorados, e **11 etapas**
 em **4 988,741 s**. Preservou a referência histórica e as **26 019
 ocorrências permanentes**, verificou **27 combinações regra/âmbito** e
@@ -155,7 +155,7 @@ produziu **28 capturas Chromium**.
 - **R7** — A aplicação do pedido em s1 alterou **uma ocorrência** e
   preservou **25 848** na versão resultante.
 
-O [registo da Fase 11](docs/arquitetura/evidencias/fase-11/instalacao-limpa.md)
+O [registo da Fase 11](docs/validacao.md#instalação-limpa-e-ensaio-em-s2)
 descreve a reprodução operacional curta numa cópia nova, no mesmo computador.
 A auditoria extensa e o cenário interativo s2 têm objetivos e dados distintos.
 
@@ -179,5 +179,5 @@ utilização académica local. Consulte [os limites da validação](docs/arquite
 - [Matriz de rastreabilidade](docs/arquitetura/matriz_rastreabilidade.csv)
 - [Arquitetura](docs/arquitetura/arquitetura_final.md) e [diagramas UML](docs/arquitetura/uml_dominio.md)
 - [Processo BPMN de mudança de sala](docs/arquitetura/processo_mudanca_sala.bpmn) e [vista do processo](docs/arquitetura/processo_mudanca_sala.svg)
-- [Instalação e recuperação](docs/arquitetura/arranque_operacional.md), [manual de utilização](docs/manual_utilizacao.md) e [guião](docs/guiao_demonstracao.md)
-- [Histórico técnico e comandos anteriores](docs/historico_fases.md) e [evidências de auditoria](docs/arquitetura/evidencias/)
+- [Instalação e recuperação](docs/instalacao.md), [manual de utilização](docs/manual_utilizacao.md) e [guião](docs/guiao_demonstracao.md)
+- [Validação e reprodução](docs/validacao.md) e [auditorias de escala](docs/arquitetura/campanha_fase_10.md)

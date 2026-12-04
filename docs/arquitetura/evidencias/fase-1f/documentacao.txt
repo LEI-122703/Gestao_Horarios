@@ -1,7 +1,0 @@
-Ficheiros versionados por extensão: {'(sem extensão)': 1, '.bpmn': 1, '.csv': 4, '.json': 1, '.log': 3, '.md': 12, '.owl': 1, '.png': 18, '.py': 21, '.rq': 1, '.svg': 1, '.txt': 22}
-Sem caminhos pessoais em texto versionado nem ligações locais em falta (saídas reproduzíveis revistas à parte).
-BPMN: 16 nós e 18 fluxos. Cada nó pertence a uma raia e é alcançável; decisões e ciclos revistos.
-Exportação SVG: XML válido, com viewBox e geometria correspondente.
-BPMN 2.0.2 — conforme ao esquema XML normativo da OMG.
-UML: 42 classes e ligações verificadas contra a ontologia. Matriz: 10 linhas e referências verificadas.
-Exportação visual do BPMN renderizada e inspecionada a 1960 × 790.

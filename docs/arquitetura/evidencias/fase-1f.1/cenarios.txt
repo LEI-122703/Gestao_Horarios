@@ -1,7 +1,0 @@
-Modelo lógico: isomorfo à Fase 1F (1666 triplos).
-Versões: isomorfo à Fase 1F (1758 triplos).
-Avaliações: isomorfo à Fase 1F (2152 triplos).
-Pedidos: isomorfo à Fase 1F (2273 triplos).
-Transversal: isomorfo à Fase 1F (2025 triplos).
-Amostra de 100 aulas reais: isomorfo à Fase 1F (5227 triplos).
-Seis cenários SWRL/SQWRL: isomorfo à Fase 1F (1888 triplos).

@@ -1,8 +1,0 @@
-Resumo do registo comunicado pelo operador (Windows/PowerShell).
-12 testes de test_politicas_qualidade.py aprovados em 0,067 s.
-Revisão 1: estrita, cobertura 100%, R01/R02 peso 1, outros peso 0.
-SHA-256 f96019fa6ad09092a80f888478afed0240de897c131b8d0de52e17a5f0ab6c15
-Revisão 2: intersecao-comum, cobertura 90%, pesos iguais aos da revisão 1.
-SHA-256 184219914b75a8859e3009e4be775b88b3c201c34b2171ab25ff697d4e28b180
-Anterior da revisão 2 = SHA-256 da revisão 1. Listagem confirmou duas revisões.
-As revisões locais continuam em tmp/7c/politicas, fora do Git.

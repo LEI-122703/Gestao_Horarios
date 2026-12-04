@@ -1,8 +1,0 @@
-Correção da auditoria 8B — RDFLib 7.5.0, ambiente de desenvolvimento
-test_readonly_recovery (test_auditoria_decisao_pedidos.DecisionAuditTests.test_readonly_recovery) ... ok
-test_representation_and_real_changes (test_auditoria_decisao_pedidos.DecisionAuditTests.test_representation_and_real_changes) ... ok
-
-----------------------------------------------------------------------
-Ran 2 tests in 12.955s
-
-OK

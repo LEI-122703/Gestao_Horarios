@@ -4,7 +4,7 @@ As vistas usam o vocabulário OWL para o domínio e os nomes dos serviços
 efetivos para as interações. Os diagramas de casos de utilização e de
 componentes usam Mermaid com as convenções dessas vistas. As fontes
 editáveis estão nos blocos deste documento. Para cardinalidades e
-inversas completas, consulte o [inventário da ontologia](evidencias/fase-1f/inventario.txt).
+inversas completas, consulte o [modelo conceptual](../../ontology/modelo.owl).
 
 ## Casos de utilização e perfis
 

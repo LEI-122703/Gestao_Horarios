@@ -1,9 +1,0 @@
-Validação local comunicada pelo utilizador (Windows / Python 3.14 / Fuseki real).
-python scripts\verificar_atualizacoes.py
-Âmbitos históricos protegidos: s1, s2, indeterminado.
-Operações recusadas: 6; tentativas de escrita: 0; contas temporárias e sintéticas.
-python -m unittest discover -s tests -p test_servicos_atualizacao.py -v
-Ran 15 tests in 15.121s
-OK
-Primeiro comando de testes tinha um carácter de controlo antes de python; repetição correta aprovada.
-Avisos de depreciação internos do RDFLib; sem falhas nos testes.

@@ -1,8 +1,0 @@
-Cenário transversal fictício — Fase 1F
-validate_versions: 0 violações
-validate_evaluations: 0 violações
-validate_requests: 0 violações
-V001: A101; inscritos=20; limite=15; estado=validacao-violacao
-V002: B202; inscritos=20; limite=30; estado=validacao-conforme
-V003: C303; inscritos=20; limite=30; estado=validacao-conforme
-O002: asserções de aula iguais, exceto a ligação à respetiva versão.

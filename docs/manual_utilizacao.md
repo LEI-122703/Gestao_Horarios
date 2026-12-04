@@ -1,6 +1,6 @@
 # Manual de utilização
 
-Abra a aplicação no endereço indicado no [manual de instalação](arquitetura/arranque_operacional.md).
+Abra a aplicação no endereço indicado no [manual de instalação](instalacao.md).
 Confirme o ambiente e o âmbito na barra superior. Em demonstração, use
 uma cópia operacional `s2` do ano letivo de 2022/2023.
 
@@ -23,7 +23,7 @@ uma cópia operacional `s2` do ano letivo de 2022/2023.
 4. Em **Variantes**, abra o rascunho e use **Submeter proposta**. A
    proposta submetida fica disponível para avaliação pelo responsável.
 
-![Edição de uma aula em rascunho](arquitetura/evidencias/fase-11/capturas/edicao.png)
+![Edição de uma aula em rascunho](imagens/edicao.png)
 
 ### Comparar propostas — R5
 
@@ -41,7 +41,7 @@ uma cópia operacional `s2` do ano letivo de 2022/2023.
    parcial deve ser interpretado com a cobertura e as exclusões
    indicadas. A comparação não torna uma proposta vigente.
 
-![Relatório de qualidade do cenário s2](arquitetura/evidencias/fase-11/capturas/qualidade.png)
+![Relatório de qualidade do cenário s2](imagens/qualidade.png)
 
 ### Submeter e acompanhar um pedido — R7
 
@@ -75,7 +75,7 @@ publicar avaliações, colocar propostas em vigor e gerir os pedidos.
 - **Indeterminado** — A informação disponível não permite concluir.
 - **Não aplicável** — A regra não se aplica à unidade verificada.
 
-![Avaliação e violações](arquitetura/evidencias/fase-11/capturas/violacoes.png)
+![Avaliação e violações](imagens/violacoes.png)
 
 ### Decidir e aplicar pedidos
 
@@ -91,7 +91,7 @@ publicar avaliações, colocar propostas em vigor e gerir os pedidos.
    nova versão em vigor e a anterior é arquivada. Perante conflito
    ou incerteza, consulte o estado da tarefa e o histórico.
 
-![Pedido aplicado e histórico](arquitetura/evidencias/fase-11/capturas/pedido-aplicado.png)
+![Pedido aplicado e histórico](imagens/pedido-aplicado.png)
 
 ## Administrador
 
@@ -117,7 +117,7 @@ login. A função administrativa, por si só, apenas autoriza gestão de contas.
 - **Tarefas** — Pendente, Em execução, Concluída, Falhou ou Resultado
   não confirmado. Uma tarefa concluída encaminha para o recurso,
   quando disponível. Registe a incerteza e siga a
-  [recuperação operacional](arquitetura/arranque_operacional.md#encerramento-reinício-e-recuperação).
+  [recuperação operacional](instalacao.md#encerramento-reinício-e-recuperação).
 
 As capturas mostram contas sintéticas e operação numa cópia de dados
 históricos. Consulte o [guião da demonstração](guiao_demonstracao.md)

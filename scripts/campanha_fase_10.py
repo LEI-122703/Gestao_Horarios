@@ -157,18 +157,15 @@ def peak_memory(process):
 
 def chromium_environment():
     env = os.environ.copy()
-    if importlib.util.find_spec('playwright') is None:
-        configured = env.get('ADS_FASE10_PLAYWRIGHT')
-        candidates = ([Path(configured)] if configured else sorted(
-            (Path.home() / 'Documents' / 'Codex').glob('*/que/work/fase9a/browser-tools'), reverse=True
-        ))
-        package = next((path for path in candidates if (path / 'playwright' / '__init__.py').is_file()), None)
-        require(package is not None, 'Playwright indisponível. Configure ADS_FASE10_PLAYWRIGHT antes da campanha.')
+    configured = env.get('ADS_FASE10_PLAYWRIGHT')
+    if configured:
+        package = Path(configured).expanduser().resolve()
+        require((package / 'playwright' / '__init__.py').is_file(),
+                'ADS_FASE10_PLAYWRIGHT deve indicar o diretório que contém o pacote playwright.')
         env['PYTHONPATH'] = str(package) + (os.pathsep + env['PYTHONPATH'] if env.get('PYTHONPATH') else '')
-    if not env.get('PLAYWRIGHT_BROWSERS_PATH'):
-        browsers = Path.home() / 'AppData' / 'Local' / 'ms-playwright'
-        if browsers.is_dir():
-            env['PLAYWRIGHT_BROWSERS_PATH'] = str(browsers)
+    else:
+        require(importlib.util.find_spec('playwright') is not None,
+                'Instale o Playwright no ambiente .venv ou configure ADS_FASE10_PLAYWRIGHT.')
     env['PYTHONUTF8'] = '1'
     env['PYTHONUNBUFFERED'] = '1'
     env['GIT_TERMINAL_PROMPT'] = '0'

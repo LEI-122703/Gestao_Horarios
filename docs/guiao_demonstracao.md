@@ -6,7 +6,7 @@ disponível como evidência previamente validada.
 
 ## Preparação
 
-- Execute o [manual de instalação](arquitetura/arranque_operacional.md),
+- Execute o [manual de instalação](instalacao.md),
   confirme o Fuseki e o trabalhador e abra contextos separados de
   navegador para dois autores, um responsável e o administrador.
   Use contas sintéticas.
@@ -50,7 +50,7 @@ avaliações e a política e abra a tarefa ou o relatório já guardado.
 Explique cobertura, pesos, exclusões, classificação e viabilidade.
 O cenário reproduzido na instalação limpa cobriu **8 de 33** ocorrências
 no critério demonstrativo. Mostre também a
-[prova s1](arquitetura/evidencias/fase-10/comparacao-s1.json) de 25 849
+[prova s1](validacao.md#resultados-da-auditoria-integral) de 25 849
 aulas por proposta e cobertura de 91,415529%.
 
 ### 8–11 min — Requisito 7
@@ -59,12 +59,12 @@ Mostre a aula em vigor e o formulário de submissão. Troque para o
 responsável e abra as alternativas. Destaque os resultados separados
 de disponibilidade, capacidade e adequação. Aprove com fundamento,
 peça a aplicação e mostre a tarefa, a timeline e a versão resultante.
-Na [prova s1](arquitetura/evidencias/fase-10/pedido-s1.json), mudou
+Na [prova s1](validacao.md#resultados-da-auditoria-integral), mudou
 uma ocorrência e as restantes 25 848 mantiveram-se.
 
 ### 11–12 min — Validação e limites
 
-Apresente a [auditoria](arquitetura/evidencias/fase-10/execucao-local.md)
+Apresente a [auditoria](validacao.md)
 de 540 testes e 11 etapas e a instalação limpa no mesmo computador.
 Mencione o recorte histórico, as lacunas docentes e de mancha horária
 e a diferença entre disponibilidade registada e uma reserva externa.

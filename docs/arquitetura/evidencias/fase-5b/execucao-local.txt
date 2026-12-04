@@ -1,7 +1,0 @@
-Resumo fiel da execução Windows enviada pelo utilizador, não uma nova execução.
-Horários: 3; versões: 3; docentes: 467; atividades: 2421.
-Aulas s1: 25849; s2: 33; indeterminado: 137.
-Turma MEA1: 98; data 2022-12-02: 389; atribuições docente amostra: 0.
-Salas RDF: 132; paginação confirmada. Sem escritas.
-Ran 12 tests in 1.710s — OK.
-Aviso de depreciação RDFLib; sem falhas.

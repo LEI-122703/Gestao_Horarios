@@ -1,6 +1,0 @@
-Validação comunicada pelo utilizador, Fuseki real e Python 3.14.
-verificar_bases_variantes.py: 25849 aulas s1, 33 s2, 137 indeterminado; 26019 ocorrências distintas, 16 aulas sem data no âmbito indeterminado; dois âmbitos elegíveis; nenhuma escrita.
-SHA-256 identidades: s1 a0c98702097f50100144c72acd5dba92fb3c2220ae5e683050de83b5d8a9106f
-s2 734fea868a4b07c1eeab1b3d5db5788d84d09a10ca9d40562ccc9f89bfe334e9
-indeterminado dc47d98c7f1fd259ef0364a59beb663fd432a64af85527fb601a028e6e8fc6b1
-11 testes, 1,496 s, OK. Git: alterações esperadas da 6A.

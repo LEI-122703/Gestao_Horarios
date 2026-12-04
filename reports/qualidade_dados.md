@@ -77,4 +77,6 @@ Colisões de slug entre designações distintas observadas: Sala: 0; Curso: 0; T
 - Violação: **3341** aulas.
 - Indeterminado: **2309** aulas.
 
-A comparação é `inscritosTurno > capacidadeNormal`; os dados de origem não são corrigidos ou completados. O detalhe está em [resultados de capacidade](generated/violacoes_capacidade.csv).
+A comparação é `inscritosTurno > capacidadeNormal`. O detalhe é gerado
+localmente em `generated/violacoes_capacidade.csv` pelo procedimento de
+[instalação](../docs/instalacao.md#1-preparar-o-python-e-a-exportação).

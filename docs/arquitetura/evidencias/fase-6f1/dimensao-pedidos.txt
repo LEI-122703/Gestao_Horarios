@@ -1,5 +1,0 @@
-Medição offline; sem comunicação Fuseki.
-Python 3.13 / RDFLib 7.5.0; modelo e CSV históricos.
-aulas 25849 projecao 432895 novos 458754
-guardas_snapshot_bytes 143257324 colisoes_bytes 3050554 insert_bytes 101273826 subtotal_update_bytes 247581704 s 56.560959906999415
-Subtotal exclui metadados, auditoria e demais guardas. Não é uma medição de latência Fuseki.

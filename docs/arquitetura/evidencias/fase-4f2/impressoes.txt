@@ -1,2 +1,0 @@
-r02-1 {'triplos': 434993, 'sha256_valores_rdf': '69060a4846f40cce63b1712e19593643eac4b5dd146001d2e6ff761e7ea98626'}
-r02-2 {'triplos': 433087, 'sha256_valores_rdf': '3b4b868bfe00a8c5192fe69348e29c7b9343f9c497a378d4eed1b8b787b3cd47'}
