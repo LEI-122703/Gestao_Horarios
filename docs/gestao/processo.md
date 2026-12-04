@@ -1,22 +1,55 @@
-# Processo de trabalho — proposta inicial
+# Processo de gestão do projeto
 
-Estado: proposta a validar pelo grupo; não representa sprints ou reuniões já realizados.
+## Processo demonstrado
 
-- Plataforma: GitHub Issues + GitHub Projects (ou a plataforma já adotada pelo grupo).
-- Processo: Scrum adaptado; definir responsáveis, duração dos sprints, objetivos e reuniões com o grupo.
-- Colunas propostas: Backlog, Ready, In Progress, Review, Done.
-- Cada tarefa deve ter um responsável, critérios de aceitação, referência ao requisito e evidência de validação.
-- Branches de trabalho e pull requests para `main`; evitar alterações concorrentes ao mesmo OWL. O responsável pela ontologia integra edições no Protégé e verifica os axiomas.
-- Não versionar `.venv`, caches, dados gerados ou credenciais. Preservar CSV originais e não colocar dados pessoais adicionais sem autorização.
+O desenvolvimento está organizado por fases numeradas. O
+[backlog versionado](backlog.csv) regista requisitos, dependências e
+critérios de aceitação. A [matriz de rastreabilidade](../arquitetura/matriz_rastreabilidade.csv)
+liga as entregas ao código, aos testes, aos diagramas e à validação.
+As fases deixam revisões no Git e evidências locais ou versionadas.
 
-## Definition of Done
+- **Preparação** — F0 estabeleceu a referência, o âmbito e o backlog.
+  F1 consolidou o modelo conceptual, os identificadores e a validação
+  das relações no Protégé. F2 integrou os dados históricos.
+- **Implementação** — F3 a F8 introduziram persistência RDF, regras,
+  serviços autorizados, versões, comparação e pedidos. F9 reuniu os
+  fluxos na interface.
+- **Validação** — F10 executou a campanha integral em ambientes
+  isolados e preservou a referência. O resultado foi publicado em
+  `origin/goncalo`, commit `208bd92`. F11 prepara a reprodução e a
+  revisão independente na mesma branch.
 
-1. Critérios de aceitação satisfeitos e testados.
-2. Código e conhecimento revistos, sem regressões injustificadas.
-3. Documentação, instruções e limitações atualizadas.
-4. Alterações à ontologia validadas no Protégé com motor compatível quando aplicável.
-5. Commit e revisão no GitHub; evidência real registada na tarefa.
+O GitHub privado é a plataforma verificável de publicação dos artefactos
+Git. A branch `goncalo` contém as fases 0 a 10 publicadas, desde a
+referência inicial `346032e`. `main` mantém-se em `9ee75f9`. O
+[histórico técnico](../historico_fases.md) e o
+[registo da campanha](../arquitetura/evidencias/fase-10/execucao-local.md)
+documentam os marcos principais.
 
-## Sequência proposta
+## Critérios de encerramento
 
-F0 referência e planeamento; F1 modelo conceptual; F2 importação; F3 persistência; F4 regras; F5 consulta/atualização; F6 versões; F7 comparação; F8 pedidos; F9 interface; F10 testes integrados; F11 documentação e entrega. Documentação e testes acompanham cada fase. Não definir datas ou responsáveis fictícios.
+Cada fase identifica o âmbito, os critérios e a prova: testes ou
+reprodução direcionada, registo de integridade e documentação dos limites.
+Alterações ao modelo têm validação própria. A entrega final agrega
+instruções, fontes diagramáticas, prova de reprodução e evidências
+selecionadas, preservando a fonte original dos dados.
+
+A proposta inicial sugeria Scrum adaptado e GitHub Issues/Projects,
+com um quadro de trabalho. O repositório confirma o backlog e a
+publicação dos commits. A utilização efetiva de uma plataforma de
+coordenação adicional, sprints ou reuniões depende de evidência do grupo.
+Os responsáveis individuais continuam por confirmar.
+
+## Antes da entrega
+
+1. Confirmar autoria, elementos do grupo e responsabilidades a indicar
+   no trabalho e na plataforma académica.
+2. Confirmar a plataforma e o processo realmente usados pelo grupo.
+   Se houver quadro ou registos de gestão, acrescentar apenas ligações
+   ou evidências que o docente possa consultar. Se a prova disponível
+   for o backlog no GitHub privado, identificá-la claramente.
+3. Garantir o acesso do docente ao repositório privado ou a entrega
+   pelo canal autorizado e confirmar o formato e prazo definidos pelo docente.
+4. Rever o pacote da Fase 11 e decidir, em grupo, a publicação final após
+   a revisão independente. Preparar as contas sintéticas e ensaiar o
+   [guião de apresentação](../guiao_demonstracao.md).

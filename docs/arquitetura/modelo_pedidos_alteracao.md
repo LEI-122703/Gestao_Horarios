@@ -194,12 +194,15 @@ contratos de implementação do fluxo da Fase 8.
 
 ## Processo BPMN
 
-O diagrama contém eventos de início/fim, atividades, gateways
-exclusivos e raias para solicitante, responsável e futura aplicação.
-O fluxo contempla cancelamento antes da decisão, rejeição, revalidação
-quando a base ou ocupação muda e repetição após um conflito concorrente.
-O ficheiro é um modelo BPMN 2.0.2 editável, com geometria BPMN DI e
-validação contra o esquema oficial. [Especificação da OMG](https://www.omg.org/spec/BPMN/2.0.2)
+O diagrama representa a implementação final com raias para solicitante,
+responsável e aplicação. O autor pode cancelar enquanto o pedido está
+pendente. O responsável analisa, rejeita ou aprova e solicita a aplicação
+separadamente. A aplicação revalida o pedido e confirma a nova versão
+e o evento. Uma escrita incerta aguarda reconciliação pelo operador.
+O ficheiro BPMN 2.0 é editável e contém a geometria BPMN DI utilizada
+pela vista SVG. A secção anterior conserva o contrato conceptual da
+Fase 1E. A [gestão operacional](gestao_operacional_pedidos.md) descreve
+os serviços introduzidos na Fase 8.
 
 [BPMN editável](processo_mudanca_sala.bpmn) · [Exportação visual](processo_mudanca_sala.svg)
 

@@ -1,4 +1,10 @@
-# Interface web — Fase 9A
+# Interface web — evolução e estado final
+
+Para a utilização atual, consulte o [manual](../manual_utilizacao.md), a
+[instalação operacional](arranque_operacional.md) e a
+[arquitetura consolidada](arquitetura_final.md).
+
+## Fase 9A — consulta em leitura
 
 Horários — Gestão académica é uma aplicação académica de consulta. O
 layout usa o esboço fornecido como referência para a navegação e os
@@ -83,7 +89,7 @@ módulos de gestão da Fase 9B surgem como indisponíveis.
 Os testes da interface usam SQLite temporário e um Dataset RDFLib em
 memória. O modo de demonstração é assinalado explicitamente quando
 ativado na configuração injetada. Não consulta a base histórica.
-Ver [arranque e testes da consulta histórica](../../README.md#interface-web-fase-9a).
+Ver [arranque histórico e operacional](arranque_operacional.md#arranque-normal).
 
 ## Fase 9B — Operações no ambiente isolado
 
@@ -190,3 +196,12 @@ completo. A demonstração de escrita continuou no segundo semestre.
 ## Revisão de encerramento da Fase 9
 
 O [registo de validação local](evidencias/fase-9/validacao-codex.txt) e a [revisão independente](evidencias/fase-9/revisao-independente.txt) documentam os resultados e limitações. A implementação está pronta para constituir a referência da campanha final. A regressão integral de 528 métodos identificados, a aplicação à escala s1 e a recuperação de interrupções abruptas durante mutações imediatas ou tarefas devem ser verificadas na Fase 10; não se presume certificação integral pela demonstração s2.
+
+## Estado após a Fase 10
+
+A [campanha integral](evidencias/fase-10/execucao-local.md) aprovou 540
+testes e verificou os fluxos operacionais em s2 e consultas em s1.
+As mutações imediatas passaram a guardar a intenção antes da chamada
+ao serviço. O trabalhador valida a proveniência e o conteúdo RDF antes
+de reutilizar uma avaliação. A [reprodução limpa](evidencias/fase-11/instalacao-limpa.md)
+regista um ensaio posterior de instalação e dos fluxos.

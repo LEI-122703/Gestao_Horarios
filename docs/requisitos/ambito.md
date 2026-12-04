@@ -14,11 +14,20 @@ Fonte: enunciado Moodle26 ADS_03754, pp. 1–3, última alteração indicada em 
 
 Não se pretende implementar recolha geral de novas fontes (R1), geração automática de horários (R3), distribuição global automática de salas (R4), aulas de substituição (R6), alterações ad hoc complexas (R8) ou colaboração em tempo real (R9). Utiliza-se a recolha já existente como entrada, sem a substituir. A criação de variantes e a consulta de salas disponíveis para um pedido são parte dos requisitos atribuídos.
 
-## Decisões por validar
+## Implementação e validação
 
-- Protégé e `ontology/modelo.owl` mantêm-se como fonte do conhecimento conceptual; os scripts apenas populam e consultam.
-- Proposta técnica: Fuseki/TDB2 para persistência RDF e Flask para a interface. Validar com o grupo antes da adoção.
-- Proposta de gestão: Scrum adaptado e GitHub Projects. Confirmar processo, membros, responsáveis e prazos reais.
-- Confirmar regras institucionais, calendário histórico por curso/semestre, identidade das aulas e significado de registos partilhados/duplicados.
-- Não inferir lecionação de aulas ou turnos apenas a partir de associações docentes–UC.
-- Os dados de 2022/2023 são históricos; a demonstração de horário em vigor será uma simulação documentada, a menos que haja dados atuais autorizados.
+- Protégé e `ontology/modelo.owl` são a fonte do conhecimento conceptual.
+  RDFLib importa os dados e o Fuseki/TDB2 mantém a persistência RDF.
+  A aplicação web utiliza Flask e Jinja2.
+- A [matriz](../arquitetura/matriz_rastreabilidade.csv) aponta para as
+  provas dos três requisitos atribuídos. A
+  [campanha da Fase 10](../arquitetura/evidencias/fase-10/execucao-local.md)
+  verifica os serviços e o funcionamento da aplicação.
+- Os dados de 2022/2023 são históricos. A demonstração de um horário
+  em vigor usa uma cópia operacional com contas e operações de ensaio.
+  Uma associação docente–UC, por si só, não estabelece lecionação
+  de aulas ou turnos.
+- Para o requisito transversal, os diagramas, o backlog, a documentação
+  e a publicação Git estão demonstrados. A
+  [gestão do projeto](../gestao/processo.md) regista o que resta confirmar
+  sobre a coordenação do grupo e a entrega.
