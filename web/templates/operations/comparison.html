@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "components/ui.html" import pager with context %}
+{% from "components/ui.html" import pager, criterion_label, coverage_label with context %}
 {% from "components/picker.html" import picker with context %}
 {% from "operations/forms.html" import guard with context %}
 {% block content %}
@@ -21,7 +21,7 @@
       <span data-publication-page aria-live="polite"></span><button type="button" class="button secondary" data-publication-next disabled>Seguinte</button></div>
       <h3>Avaliações selecionadas</h3><ul data-publication-selected></ul><p data-publication-status role="status"></p>
     </fieldset><label for="politica">Política de qualidade</label><select name="revisao" id="politica" required>
-      {% for row in policies.itens %}<option value="{{ row.revisao }}">Revisão {{ row.revisao }} · {{ row.configuracao.modo }}</option>{% endfor %}</select>
+      {% for row in policies.itens %}<option value="{{ row.revisao }}">Revisão {{ row.revisao }} · {{ coverage_label(row.configuracao.modo) }}</option>{% endfor %}</select>
     <button class="button primary">Comparar qualidade</button>
 </form>{% else %}<p class="panel-body">São necessárias duas avaliações publicadas de propostas compatíveis e uma política de qualidade.</p>{% endif %}
 {{ pager(policies, {}, 'politicas') }}
@@ -30,7 +30,7 @@
 <form class="filters" method="post" action="{{ url_for('ops.policy') }}">
   {{ guard() }}<input type="hidden" name="revisao" value="{{ latest.revisao if latest else 0 }}">
   <input type="hidden" name="anterior" value="{{ latest.sha256 if latest else '' }}">
-  <div class="filter-grid">{% for key in criteria %}<div><label for="{{ key }}">{{ key | replace('-', ' ') | capitalize }}</label><input id="{{ key }}" name="{{ key }}" type="number" min="0" max="100" required value="{{ latest.configuracao.pesos[key] if latest else 0 }}"></div>{% endfor %}</div>
+  <div class="filter-grid">{% for key in criteria %}<div><label for="{{ key }}">{{ criterion_label(key) }}</label><input id="{{ key }}" name="{{ key }}" type="number" min="0" max="100" required value="{{ latest.configuracao.pesos[key] if latest else 0 }}"></div>{% endfor %}</div>
   <label for="modo">Modo de cobertura</label><select id="modo" name="modo"><option value="estrita">Estrita</option><option value="intersecao-comum"{% if latest and latest.configuracao.modo == 'intersecao-comum' %} selected{% endif %}>Interseção comum</option></select>
   <label for="minimo">Cobertura mínima (%)</label><input id="minimo" name="minimo" type="number" min="1" max="100" required value="{{ latest.configuracao.cobertura_minima_percentagem if latest else 100 }}">
   <button class="button primary">Registar política</button>

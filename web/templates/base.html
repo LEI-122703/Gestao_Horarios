@@ -27,7 +27,7 @@
       {% endfor %}
       {% endif %}
       {% if management %}
-      <h2>Gestão {% if not config.OPERACIONAL %}<span class="nav-phase" title="Modo de leitura">Fase 9B</span>{% endif %}</h2>
+      <h2>Gestão {% if not config.OPERACIONAL %}<span class="nav-phase" title="Modo de leitura">Leitura</span>{% endif %}</h2>
       {% for name, glyph, endpoint in management %}
       {% if config.OPERACIONAL %}
       <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ icon(glyph) }} {{ name }}</a>

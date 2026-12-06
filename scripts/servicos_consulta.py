@@ -98,6 +98,9 @@ def conditions(kind, filters):
             clauses.append('FILTER NOT EXISTS { ?id ads:dataAula ?d . FILTER(DATATYPE(?d)=xsd:date) }')
         elif key=='pesquisa':
             target = 'ads:nomePessoa' if kind=='docentes' else ('ads:nomeUCOrigemAtividade' if kind=='atividades' else 'rdfs:label')
+            if kind == 'aulas':
+                turno = path('temTurno')
+                target = f'(rdfs:label|{turno}/rdfs:label|{turno}/{path("eDeUnidade")}/rdfs:label)'
             clauses.append(f'FILTER EXISTS {{ ?id {target} ?pesq . FILTER(CONTAINS(LCASE(STR(?pesq)), LCASE({text(value)}))) }}')
         elif key=='turma':
             # Exact comma-delimited token, not substring or inferred course identity.

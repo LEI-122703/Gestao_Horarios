@@ -21,33 +21,7 @@
   </article>
   {% endfor %}
 </section>
-<div class="dashboard-panels">
-  <section class="panel assessment">
-    <header class="panel-heading"><div><h2>Avaliações publicadas</h2><p>Para a versão selecionada</p></div>{{ icon('rules', 'panel-icon') }}</header>
-    {% if runs and selected_summary %}
-    {% if runs | length > 1 %}
-    <form method="get" class="filters search-form">
-      {% for key,value in catalog.params.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
-      <div><label for="avaliacao">Avaliação</label><select id="avaliacao" name="avaliacao">
-      {% for run in runs if run.id %}<option value="{{ run.id }}"{% if run == selected_summary %} selected{% endif %}>Revisão {{ run.revisao }} · Avaliação {{ loop.index }}</option>{% endfor %}
-      </select></div><button class="button secondary">Mostrar resultados</button>
-    </form>{% endif %}
-    <div class="assessment-run">
-      <div class="section-title"><h3>Revisão {{ selected_summary.revisao }}</h3>
-      {% if config.OPERACIONAL and selected_summary.id %}<a href="{{ url_for('ops.assessment', ident=selected_summary.id | short) }}">Ver violações desta avaliação</a>{% endif %}</div>
-      {% for rule in selected_summary.rules %}
-      <section class="rule-bars"><h4>{{ rule.title }}</h4>
-      {% if rule.unit %}<p class="muted assessment-unit">Unidade de resultado · {{ rule.unit }}</p>{% endif %}
-      {{ bars(rule.counts) }}</section>
-      {% else %}<p>Sem resultados por regra neste resumo.</p>{% endfor %}
-    </div>
-    {% elif runs is none %}
-    <p class="panel-body muted">{{ 'Não foi possível consultar os resumos publicados.' if catalog.version else 'Selecione uma versão para consultar os resumos.' }}</p>
-    {% else %}
-    <p class="panel-body muted">{{ 'Sem avaliações compatíveis na página consultada.' if partial else 'Sem avaliações publicadas para esta versão.' }}</p>
-    {% endif %}
-    {% if partial and runs %}<p class="panel-body muted">Resumo da primeira página do histórico.</p>{% endif %}
-  </section>
+<div class="dashboard-panels dashboard-overview">
   <section class="panel shortcuts">
     <header class="panel-heading"><h2>Acesso rápido</h2></header>
     {% if runs is not none or requests_total is not none %}<dl class="aside-metrics">
@@ -62,6 +36,35 @@
       <a href="{{ url_for('ops.requests') }}">{{ icon('request') }} <span>Consultar pedidos</span> {{ icon('next') }}</a>{% endif %}
     </div>
   </section>
+  <section class="panel assessment">
+    <header class="panel-heading"><div><h2>Avaliações publicadas</h2><p>Para a versão selecionada</p></div>{{ icon('rules', 'panel-icon') }}</header>
+    {% if runs and selected_summary %}
+    {% if runs | length > 1 %}
+    <form method="get" class="filters search-form">
+      {% for key,value in catalog.params.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+      <div><label for="avaliacao">Avaliação</label><select id="avaliacao" name="avaliacao">
+      {% for run in runs if run.id %}<option value="{{ run.id }}"{% if run == selected_summary %} selected{% endif %}>Revisão {{ run.revisao }} · Avaliação {{ loop.index }}</option>{% endfor %}
+      </select></div><button class="button secondary">Mostrar resultados</button>
+    </form>{% endif %}
+    <div class="assessment-run">
+      <div class="section-title"><h3>Revisão {{ selected_summary.revisao }}</h3>
+      {% if config.OPERACIONAL and selected_summary.id %}<a href="{{ url_for('ops.assessment', ident=selected_summary.id | short) }}">Ver violações desta avaliação</a>{% endif %}</div>
+      <div class="assessment-grid dashboard-rule-grid">
+      {% for rule in selected_summary.rules %}
+      <section class="rule-bars"><h4>{{ rule.title }}</h4>
+      {% if rule.unit %}<p class="muted assessment-unit">Unidade de resultado · {{ rule.unit }}</p>{% endif %}
+      {{ bars(rule.counts) }}</section>
+      {% else %}<p>Sem resultados por regra neste resumo.</p>{% endfor %}
+      </div>
+    </div>
+    {% elif runs is none %}
+    <p class="panel-body muted">{{ 'Não foi possível consultar os resumos publicados.' if catalog.version else 'Selecione uma versão para consultar os resumos.' }}</p>
+    {% else %}
+    <p class="panel-body muted">{{ 'Sem avaliações compatíveis na página consultada.' if partial else 'Sem avaliações publicadas para esta versão.' }}</p>
+    {% endif %}
+    {% if partial and runs %}<p class="panel-body muted">Resumo da primeira página do histórico.</p>{% endif %}
+  </section>
+
 </div>
 <section class="panel semesters">
   <header class="panel-heading"><div><h2>Semestres disponíveis</h2>

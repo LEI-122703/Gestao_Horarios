@@ -1,6 +1,6 @@
 import unittest
 from rdflib import Graph, RDF, RDFS, Literal, XSD
-from scripts.servicos_consulta import ADS, consultar
+from scripts.servicos_consulta import ADS, consultar, primeira_data, contar_aulas
 
 V,V2,H,A,B,C,D,T,U,K,G,S,P,Q,E=(ADS[x] for x in ('v','v2','h','a','b','c','d','t','u','k','g','s','p','q','e'))
 
@@ -66,10 +66,24 @@ class QueryTests(unittest.TestCase):
         self.assertEqual(self.ids(consultar(self.g,'versoes',filtros={'horario':str(H)})),[str(V),str(V2)])
         self.assertEqual(self.ids(consultar(self.g,'salas',filtros={'pesquisa':'sala 1'})),[str(S)])
     def test_literal_search_and_injection(self):
-        self.assertEqual(self.ids(self.aulas(pesquisa='álgebra')),[str(A),str(B)])
+        self.assertEqual(self.ids(self.aulas(pesquisa='álgebra a')),[str(A)])
+        self.assertEqual(self.ids(self.aulas(pesquisa='álgebra')),[str(A),str(B),str(C)])
         self.assertEqual(self.ids(self.aulas(pesquisa='" ) } UNION { ?id ?p ?o } #')),[])
         for f in ({'versao':str(V)+'> } UNION {'},{'pesquisa':'x\n'},{'turma':'A1,B2'},{'unknown':'x'}):
             with self.assertRaises(ValueError): self.aulas(**f)
+    def test_variant_search_by_uc_and_turno(self):
+        self.g.set((D, RDFS.label, Literal('Representação ocorrencia-d', lang='pt')))
+        self.g.add((D, ADS.dataAula, Literal('2023-02-08', datatype=XSD.date)))
+        filtros = {'versao': str(V2), 'pesquisa': 'ÁLGEB'}
+        for search in ('ÁLGEB', 't1', 'ocorrencia-d'):
+            result = consultar(self.g, 'aulas', filtros=dict(filtros, pesquisa=search), total=True)
+            self.assertEqual(self.ids(result), [str(D)])
+            self.assertEqual(result['total'], 1)
+        self.assertEqual(primeira_data(self.g, str(V2), filtros={'pesquisa': 'álgeb'}), '2023-02-08')
+        self.assertEqual(contar_aulas(self.g, filtros), 1)
+        self.assertEqual(self.ids(self.aulas(pesquisa='ocorrencia-d')), [])
+        self.assertEqual(self.ids(consultar(Remote(self.g), 'aulas', filtros=filtros)), [str(D)])
+
     def test_remote_bounded_and_no_writes(self):
         remote=Remote(self.g); before=set(self.g); kwargs=dict(filtros={'versao':str(V)},pagina=2,limite=1,total=True)
         self.assertEqual(consultar(remote,'aulas',**kwargs),consultar(self.g,'aulas',**kwargs))

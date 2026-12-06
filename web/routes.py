@@ -5,7 +5,7 @@ from scripts.cliente_fuseki import FusekiError
 from scripts.modelo_ontologia import BASE as ADS
 from scripts.permissoes import Acao, permitido
 from . import auth, forms
-from .presentation import ROLE_LABELS, label, number, published_summary, scope_label, values
+from .presentation import ROLE_LABELS, label, number, published_summary, room_search, scope_label, values
 
 
 bp = Blueprint('web', __name__)
@@ -41,8 +41,11 @@ def navigation():
 
 
 def query(kind, criteria=None, *, pagina=1, limite=PAGE_SIZE, total=False, **options):
+    criteria = dict(criteria or {})
+    if kind == 'salas' and 'pesquisa' in criteria:
+        criteria['pesquisa'] = room_search(criteria['pesquisa'])
     return current_app.extensions['ads_reads']['consultar'](
-        g.auth_token, kind, filtros=forms.filters(kind, criteria or {}),
+        g.auth_token, kind, filtros=forms.filters(kind, criteria),
         pagina=pagina, limite=limite, total=total, **options,
     )
 

@@ -231,7 +231,7 @@ pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
   .lessons tbody td::before { content: attr(data-label); display: block; font-size: .72rem; color: var(--muted); font-weight: 650; }
 }
 
-/* Ajustes de apresentação e legibilidade da Fase 9C. */
+/* Ajustes de apresentação e legibilidade. */
 h1, h2, h3, summary, td, th, .crumbs, .crumbs strong, .panel-body, .lesson-block { overflow-wrap: anywhere; }
 .topbar > *, .view-tabs, .detail-heading > *, .section-title > *, .filter-grid > *, .detail-grid > * { min-width: 0; }
 .workspace main { padding-top: clamp(20px, 3vw, 36px); }
@@ -296,4 +296,37 @@ meter::-moz-meter-bar { background: var(--meter, var(--action)); border-radius: 
   .parameter-row label { flex-basis: 100%; }
   .section-title { align-items: center; }
   .public .status-page { width: 100%; }
+}
+
+/* Tabelas e resultados: manter códigos e valores curtos legíveis. */
+.lesson-table .compact-cell, .lesson-table .compact-cell .cell-values {
+  white-space: nowrap; overflow-wrap: normal; word-break: normal;
+  font-variant-numeric: tabular-nums;
+}
+.lesson-table th:nth-child(4), .lesson-table td:nth-child(4) { min-width: 180px; }
+.lesson-table th:nth-child(9), .lesson-table td:nth-child(9) { min-width: 120px; }
+.room-code, .room-code .cell-values { min-width: 90px; overflow-wrap: normal; word-break: normal; }
+.room-code .cell-values li { white-space: nowrap; }
+.dashboard-overview { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.dashboard-overview .shortcut-list { grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr)); }
+.dashboard-rule-grid { margin-top: 12px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+.dashboard-rule-grid .rule-bars h4 { margin-top: 0; }
+.result-detail { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 8px 0; background: var(--white); }
+.result-detail > summary { cursor: pointer; font-weight: 600; }
+.result-detail[open] > summary { margin-bottom: 8px; }
+.result-detail > p, .result-detail > ul { margin-block: 6px; }
+.violation-list { margin-top: 14px; }
+.violation-detail > summary .tag { margin-left: 8px; white-space: normal; font-size: .75rem; }
+.violation-body { border-top: 1px solid var(--line); padding-top: 10px; }
+.violation-body ul { margin-block: 6px; padding-left: 22px; }
+.violation-body li { margin-bottom: 6px; }
+.violation-body li small { display: block; }
+.violation-body pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.score strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .lesson-table th:nth-child(4), .lesson-table td:nth-child(4),
+  .lesson-table th:nth-child(9), .lesson-table td:nth-child(9) { min-width: 0; }
+  .lesson-table .compact-cell, .lesson-table .compact-cell .cell-values { white-space: normal; overflow-wrap: anywhere; }
+  .dashboard-rule-grid { grid-template-columns: minmax(0, 1fr); }
+  .violation-detail > summary .tag { margin-left: 0; }
 }

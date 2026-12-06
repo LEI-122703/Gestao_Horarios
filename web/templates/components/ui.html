@@ -81,3 +81,24 @@
   {% endif %}
 </section>
 {% endmacro %}
+
+{% macro criterion_label(key) -%}
+{{ {'aulas-sobrelotadas': 'Aulas em salas sobrelotadas',
+     'aulas-excesso-duracao': 'Aulas com duração excessiva',
+     'aulas-conflito-sala': 'Aulas com conflitos de sala',
+     'aulas-conflito-turma': 'Aulas com conflitos de turma',
+     'aulas-salas-inadequadas': 'Aulas em salas inadequadas',
+     'aulas-conflito-turno': 'Aulas com conflitos de turno',
+     'aulas-sem-sala': 'Aulas sem sala',
+     'aulas-fora-mancha': 'Aulas fora da mancha horária'}.get(key, key) }}
+{%- endmacro %}
+
+{% macro viability_label(state) -%}
+{{ {'violacoes-observadas': 'Violações observadas',
+     'informacao-incompleta': 'Informação incompleta',
+     'sem-violacoes-observadas-nas-regras-verificadas': 'Sem violações observadas nas regras verificadas'}.get(state, state) }}
+{%- endmacro %}
+
+{% macro coverage_label(mode) -%}
+{{ {'estrita': 'Estrita', 'intersecao-comum': 'Interseção comum'}.get(mode, mode) }}
+{%- endmacro %}

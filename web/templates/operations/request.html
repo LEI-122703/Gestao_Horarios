@@ -54,8 +54,13 @@
   {{ header('analisar', ident, info) }}<button class="button secondary">Analisar alternativas</button>
 </form>{% endif %}
 {% if can_decide and alternatives %}<form class="filters" method="post" action="{{ url_for('ops.request_action', ident=ident, action='aprovar') }}" data-confirm="Confirma a aprovação desta sala? A mudança só é efetuada na aplicação.">
-  {{ header('aprovar', ident, info) }}<label for="sala-aprovar">Alternativa favorável</label><select id="sala-aprovar" name="sala" required>
-    {% for alt in alternatives %}<option value="{{ alt.sala }}">{{ room_names.get(alt.sala, alt.sala | short) }}</option>{% endfor %}
+  {{ header('aprovar', ident, info) }}<label for="sala-aprovar">Alternativa favorável</label>
+  {% set recommended = analyses[-1].recomendada if analyses else none %}
+  {% set recommended_available = recommended in (alternatives | map(attribute='sala') | list) %}
+  <p class="form-help">Alternativas da análise mais recente. Pode escolher outra sala favorável.</p>
+  <select id="sala-aprovar" name="sala" required>
+    {% if not recommended_available %}<option value="" selected disabled>Selecionar sala</option>{% endif %}
+    {% for alt in alternatives %}<option value="{{ alt.sala }}"{% if alt.sala == recommended %} selected{% endif %}>{{ room_names.get(alt.sala, alt.sala | short) }}{{ ' · Recomendada' if alt.sala == recommended else '' }}</option>{% endfor %}
   </select><label for="motivo-aprovar">Fundamentação da aprovação</label><textarea id="motivo-aprovar" name="motivo" maxlength="1000" required></textarea>
   <button class="button primary">Aprovar sala</button>
 </form>{% endif %}
