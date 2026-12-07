@@ -7,6 +7,7 @@ import re
 import tempfile
 from datetime import timezone
 from decimal import Decimal
+from functools import lru_cache
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlencode
@@ -73,13 +74,27 @@ def term_key(term):
 
 
 class Fingerprint:
-    def __init__(self): self.hashes=[]
+    def __init__(self):
+        self.hashes=[]
+        # IRIs de sujeitos/predicados repetem-se em milhões de triplos.
+        # Cache local e limitada; os bytes canónicos e a multiplicidade não mudam.
+        self._iri=lru_cache(maxsize=8192)(lambda value: a.canonical(['iri',value]).encode('utf-8'))
+    def _encoded(self,term):
+        return self._iri(str(term)) if isinstance(term,URIRef) else a.canonical(term_key(term)).encode('utf-8')
     def triple(self,s,p,o):
-        self.hashes.append(hashlib.sha256(a.canonical([term_key(t) for t in (s,p,o)]).encode('utf-8')).digest())
+        raw=b'['+b','.join(self._encoded(t) for t in (s,p,o))+b']'
+        self.hashes.append(hashlib.sha256(raw).digest())
     def finish(self):
         self.hashes.sort(); h=hashlib.sha256()
         for item in self.hashes: h.update(item)
         return {'triplos':len(self.hashes),'sha256_valores_rdf':h.hexdigest()}
+
+
+def fingerprint_graph(graph):
+    """Mesmo hash de valores RDF, para um delta já reproduzido e verificado."""
+    sink=Fingerprint()
+    for row in graph: sink.triple(*row)
+    return sink.finish()
 
 
 def fingerprint(path):
@@ -118,7 +133,8 @@ class Store(FusekiClient):
 
 
 def graphs(client):
-    return {str(row.g) for row in client.select('SELECT DISTINCT ?g WHERE { GRAPH ?g { ?s ?p ?o } }')}
+    # Enumerar grafos e testar existência, em vez de enumerar todos os triplos.
+    return {str(row.g) for row in client.select('SELECT DISTINCT ?g WHERE { GRAPH ?g {} FILTER EXISTS { GRAPH ?g { ?s ?p ?o } } }')}
 
 
 def revision_node(number): return PUB['revisao-'+str(number)]
@@ -217,10 +233,21 @@ def publish(client, dest, *, replay=True):
     return {'execucao':str(run),'grafo':str(graph),'revisao':manifest['revisao'],**fp,'publicacao':'confirmada'}
 
 
-def verify(client,dest):
-    manifest,rows,fp=package(dest);entries,existing=read_registry(client);compatible(existing,rows);check_graphs(client,entries)
+def verify(client,dest,*,progress=None):
+    if progress: progress('A calcular a impressão digital do ficheiro RDF local.')
+    manifest,rows,fp=package(dest)
+    return _verify_registered(client,manifest,rows,fp,progress=progress)
+
+
+def _verify_registered(client,manifest,rows,fp,*,progress=None):
+    # Só usado após package() ou replay integral com igualdade de linhas NT.
+    if fp['triplos']!=manifest['triplos_avaliacao'] or manifest['diagnosticos']!=0:
+        raise ValueError('Contagem ou diagnósticos do pacote divergentes.')
+    if progress: progress('A verificar o registo de publicações e os grafos existentes.')
+    entries,existing=read_registry(client);compatible(existing,rows);check_graphs(client,entries)
     entry=entries.get(manifest['execucao'])
     if entry is None or entry['manifesto']!=manifest or entry['impressao']!=fp: raise ValueError('Pacote não corresponde ao registo publicado.')
+    if progress: progress('A descarregar e verificar integralmente o grafo RDF publicado.')
     if client.fingerprint(entry['grafo'])!=fp: raise ValueError('Conteúdo publicado divergente.')
     return {'execucao':manifest['execucao'],'grafo':entry['grafo'],'revisao':manifest['revisao'],**fp,'verificacao':'equivalente'}
 

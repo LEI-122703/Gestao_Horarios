@@ -124,6 +124,44 @@ class WebOperationalTests(unittest.TestCase):
         self.assertTrue(self.jobs.run_one(self.sessions, self.contas, self.backend))
         return ident, client.get(response.location).get_data(as_text=True)
 
+    def test_variant_transition_preparation_is_async_and_preserves_etag(self):
+        graph = self.graph.default_graph
+        graph.add((V2, ADS.criadaPor, ADS[self.user_id.split('#')[-1]]))
+        graph.add((V2, ADS.estadoVersao, ADS['estado-rascunho']))
+        client, other = self.client(), self.client('outro')
+        self.app.extensions['ads_details'].estado_variante = Mock(side_effect=AssertionError('Captura no GET'))
+        self.backend.estado_variante = Mock(return_value={'versao':str(V2), 'autor':self.user_id,
+            'estado':'rascunho','aulas':25849,'etag':'a'*64})
+        self.backend.submeter_variante = Mock(return_value={'versao':str(V2)})
+        page = client.get('/variantes/v2')
+        self.assertEqual(page.status_code, 200)
+        self.assertIn('Preparar submissão', page.get_data(as_text=True))
+        self.backend.estado_variante.assert_not_called()
+        denied = self.post(other, '/variantes/v2/preparar')
+        self.assertEqual(denied.status_code, 403)
+        response = self.post(client, '/variantes/v2/preparar', page='/variantes/v2')
+        self.backend.estado_variante.assert_not_called()
+        ident, html = self.job(client,response)
+        self.assertIn('Submeter proposta',html)
+        self.assertIn('value="'+'a'*64+'"',html)
+        self.assertEqual(other.get('/tarefas/'+ident).status_code,404)
+        self.backend.submeter_variante.assert_not_called()
+        submit = self.post(client,'/variantes/v2/submeter',page='/tarefas/'+ident,etag='a'*64)
+        self.job(client,submit)
+        self.backend.submeter_variante.assert_called_once()
+        self.assertEqual(self.backend.submeter_variante.call_args.kwargs,{'etag':'a'*64})
+
+    def test_failed_variant_preparation_does_not_block_mutations(self):
+        graph = self.graph.default_graph
+        graph.add((V2, ADS.criadaPor, ADS[self.user_id.split('#')[-1]]))
+        graph.add((V2, ADS.estadoVersao, ADS['estado-rascunho']))
+        client = self.client()
+        self.backend.estado_variante = Mock(side_effect=RuntimeError('Falha simulada'))
+        response = self.post(client,'/variantes/v2/preparar')
+        _, html = self.job(client,response)
+        self.assertNotIn('Submeter proposta',html)
+        self.assertFalse(self.jobs.blocked())
+
     def test_calendar_names_and_incomplete_details(self):
         graph = self.graph.default_graph
         for node in (A, B):

@@ -208,7 +208,13 @@ def task(ident):
     elif resource:
         name = metadata.get(resource, {}).get('name', 'Versão do horário')
         context = (name, url_for('ops.variant', ident=short(resource)))
+    transition_actions = []
+    if item['operation'] == 'estado_variante' and result and item['status'] == 'concluida':
+        resource_state = Recurso(result['autor'], result['estado'], False)
+        transition_actions = [key for key, action in (('submeter', Acao.SUBMETER_VARIANTE), ('publicar', Acao.PUBLICAR))
+                              if permitido(g.user, action, resource_state)]
     return render_template('operations/task.html', title=OPERATIONS[item['operation']], job=item,
+                           transition_actions=transition_actions,
                            sides=sides, result=result, metadata=metadata, lessons=lessons, labels=labels,
                            field_names=FIELDS, resource_context=context)
 
@@ -242,16 +248,21 @@ def variant(ident):
     resource = version_resource(data)
     actions = [key for key, action in (('submeter', Acao.SUBMETER_VARIANTE), ('publicar', Acao.PUBLICAR))
                if permitido(g.user, action, resource)]
-    state = None
-    if actions:
-        try:
-            state = current_app.extensions['ads_details'].estado_variante(g.auth_token, data['id'])
-        except ValueError as exc:
-            abort(invalid(exc)[0])
     schedule = matches(data, 'horario')
     return render_template('operations/variant.html', title=label(data), variant=data, ident=ident,
-                           actions=actions, state=state, schedule=schedule[0] if len(schedule) == 1 else None,
+                           actions=actions, schedule=schedule[0] if len(schedule) == 1 else None,
                            people=authors(matches(data, 'autor')))
+
+
+@bp.post('/variantes/<ident>/preparar')
+@auth.require(Acao.CONSULTAR)
+def prepare_variant(ident):
+    data = form({})
+    version = value('versoes', ident)
+    resource = version_resource(version)
+    if not any(permitido(g.user, action, resource) for action in (Acao.SUBMETER_VARIANTE, Acao.PUBLICAR)):
+        abort(403)
+    return queue(data, 'estado_variante', version['id'])
 
 
 @bp.post('/variantes/criar')

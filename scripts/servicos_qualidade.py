@@ -3,6 +3,7 @@ Políticas locais e relatórios SQLite, sob controlo do servidor.
 """
 from pathlib import Path
 import re
+from time import perf_counter
 from uuid import uuid4
 from . import comparar_qualidade as c, indicadores_qualidade as i, politicas_qualidade as p
 from . import avaliacoes_versionadas as a, publicar_avaliacoes_fuseki as pub
@@ -100,7 +101,12 @@ class Qualidade:
             rows=p.history(self.policies)
             if revisao>len(rows): raise ValueError('Revisão da política inexistente.')
             paths=self._paths(ids)
-            report=c.comparar_pacotes(self.source,paths,historico=rows,revisao=revisao)
+            start=perf_counter()
+            def progress(message):
+                # O trabalhador é um processo independente; não expor no HTTP.
+                print(f'[QUALIDADE +{perf_counter()-start:.1f}s] {message}',flush=True)
+            report=c.comparar_pacotes(self.source,paths,historico=rows,revisao=revisao,progress=progress)
+            progress('A verificar a autorização e a persistir o relatório.')
             if sorted(x['execucao'] for x in report['avaliacoes'])!=sorted(ids): raise ValueError('Execuções divergentes.')
             if p.history(self.policies)[:revisao]!=rows[:revisao]: raise ValueError('Política alterada durante a comparação.')
             # Authorisation, report and audit commit in a single SQLite transaction.

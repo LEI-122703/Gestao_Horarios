@@ -148,7 +148,7 @@ class Avaliacoes:
         rows = self.source.select(f'SELECT DISTINCT ?r WHERE {{ ?r {predicate} ?c . FILTER(STR(?c) = {term}) }}')
         return [row.r for row in rows if isinstance(row.r, URIRef)]
 
-    def _immutable(self,version):
+    def _immutable(self,version, *, compare_version=compare):
         ads=a.ADS
         q=f'''SELECT DISTINCT ?tipo ?estado WHERE {{ {version.n3()} a {ads.VersaoHorario.n3()};
             {ads.tipoVersao.n3()} ?tipo; {ads.estadoVersao.n3()} ?estado . }}'''
@@ -173,13 +173,13 @@ class Avaliacoes:
             meta=state(self.source,{'base':f'{term(version)} {prop("derivaDeVersao","originaVersao")} ?v','autor':f'{term(version)} {prop("criadaPor","criouVersao")} ?v'})
             if meta!={'base':{iri(data['base'])},'autor':{iri(data['ator'])}}: raise ValueError('Metadados da aplicação divergentes.')
             origin,h=root(self.source,version)
-            diff=compare(self.source,str(origin),str(version),limite=1)
+            diff=compare_version(self.source,str(origin),str(version),limite=1)
             return (str(origin),diff['sha256_direita'],diff['sha256_esquerda'])
         if len(states)!=1 or next(iter(states))[0]!=ads['tipo-variante-proposta'] or next(iter(states))[1] not in {PROPOSTA,VIGOR,ARQUIVADA}:
             raise NaoAutorizado('Só se avaliam originais arquivados ou variantes submetidas e não editáveis.')
         origin,horario=root(self.source,version)
         if origin==version: raise ValueError('Origem de variante inválida.')
-        diff=compare(self.source,str(origin),str(version),limite=1)
+        diff=compare_version(self.source,str(origin),str(version),limite=1)
         content=diff['sha256_direita']
         # A submitted variant must match the content frozen by its actual submission.
         q=f"SELECT ?evento ?dados WHERE {{ GRAPH {REG.n3()} {{ ?evento a {AUD.Transicao.n3()}; {AUD.dados.n3()} ?dados }} }}"

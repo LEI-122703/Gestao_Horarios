@@ -11,9 +11,10 @@
 <form class="search-form" method="get"><div><label for="regra">Filtrar por regra</label><select id="regra" name="regra">
 <option value="">Todas</option>{% for code in result.regras %}<option value="{{ code }}"{% if code==rule %} selected{% endif %}>{{ rules.get(code,code) }}</option>{% endfor %}
 </select></div><button class="button secondary">Filtrar</button></form>
-{% for item in violations.itens %}<details><summary>{{ item.motivo }}</summary>
-<p>{{ rules.get(item.evidencia.regra,'Regra da avaliação') }}</p><ul>{% for key in item.evidencia.aulas %}
-<li><a href="{{ url_for('calendar.lesson', versao=violations.versao | short, aula=key | short) }}">{% if key in lessons %}{{ lessons[key] | lesson_name }}{% else %}Ver aula afetada{% endif %}</a></li>{% endfor %}</ul>
-<details class="technical"><summary>Evidências do resultado</summary><pre>{{ item.evidencia.evidencia | tojson(indent=2) }}</pre></details></details>
-{% else %}<p>Sem violações nesta página.</p>{% endfor %}</div>{{ pager(violations,{'ident':ident, 'regra':rule}) }}</section>
+<div class="violation-list">
+{% for item in violations.itens %}<details class="result-detail violation-detail"><summary><span class="violation-reason">{{ item.motivo }}</span><span class="tag neutral">{{ rules.get(item.evidencia.regra,'Regra da avaliação') }}</span></summary>
+<div class="violation-body"><h3>Aulas afetadas</h3><ul>{% for key in item.evidencia.aulas %}
+<li><a href="{{ url_for('calendar.lesson', versao=violations.versao | short, aula=key | short) }}">{% if key in lessons %}{{ lessons[key] | lesson_name }}{% else %}Ver aula afetada{% endif %}</a>{% if key in lessons %}<small class="muted">{{ (lessons[key] | values('data')) | join(' · ') }}{% set starts = lessons[key] | values('inicio') %}{% set ends = lessons[key] | values('fim') %}{% if starts and ends %} · {{ starts | join(' / ') }}–{{ ends | join(' / ') }}{% endif %}{% set rooms = lessons[key] | values('sala') %}{% if rooms %} · {{ rooms | join(' / ') }}{% endif %}</small>{% endif %}</li>{% endfor %}</ul>
+<details class="technical"><summary>Evidências do resultado</summary><pre>{{ item.evidencia.evidencia | tojson(indent=2) }}</pre></details></div></details>
+{% else %}<p>Sem violações nesta página.</p>{% endfor %}</div></div>{{ pager(violations,{'ident':ident, 'regra':rule}) }}</section>
 {% endblock %}

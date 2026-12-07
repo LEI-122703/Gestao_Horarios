@@ -121,7 +121,7 @@ class InterfaceWebTests(unittest.TestCase):
                 account_page = client.get('/administracao/contas')
                 self.assertEqual(account_page.status_code, 200 if admin else 403)
                 markup = client.get(landing).get_data(as_text=True)
-                self.assertEqual('Fase 9B' in markup, academic)
+                self.assertEqual('title="Modo de leitura">Leitura</span>' in markup, academic)
                 self.assertEqual('href="/administracao/contas"' in markup, admin)
 
     def test_csrf_required_for_login_and_logout(self):

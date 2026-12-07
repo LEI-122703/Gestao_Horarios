@@ -43,11 +43,33 @@ def data_hora(value):
         return value
 
 
+# Designações de apresentação; os rótulos e IRIs RDF permanecem intactos.
+ROOM_LABELS = {
+    f'{floor},00E+{room:02d}': f'{floor}E{room:02d}'
+    for floor in (1, 2)
+    for room in (2, 3, 4, 5, 6, 7, 8, 10)
+}
+ROOM_SEARCH = {label.casefold(): original for original, label in ROOM_LABELS.items()}
+
+
+def room_label(value):
+    if value == '0,00E+00':
+        return '0E07 (por confirmar)'
+    return ROOM_LABELS.get(value, value)
+
+
+def room_search(value):
+    return ROOM_SEARCH.get(value.strip().casefold(), value)
+
+
 def values(item, field):
     visible = []
+    is_room = field == 'sala' or (
+        field == 'nome' and str(item.get('id', '')).startswith(str(ADS) + 'sala-')
+    )
     for entry in item['campos'].get(field, []):
         if entry['rotulos']:
-            visible.extend(entry['rotulos'])
+            visible.extend(room_label(v) if is_room else v for v in entry['rotulos'])
             continue
         value = entry['valor']
         if entry['tipo'] == 'iri':
@@ -59,7 +81,7 @@ def values(item, field):
                 pass
         elif field in ('inicio', 'fim') and len(value) == 8 and value.endswith(':00'):
             value = value[:5]
-        visible.append(value)
+        visible.append(room_label(value) if is_room else value)
     return visible
 
 

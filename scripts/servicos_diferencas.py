@@ -3,6 +3,7 @@ Leitura de versões do mesmo original semestral; não altera o RDF.
 """
 from collections import defaultdict
 from functools import lru_cache
+from hashlib import sha256
 import json
 from rdflib import RDF, URIRef
 if __package__:
@@ -53,24 +54,85 @@ def value_set(terms):
     return [json.loads(k) for k in sorted({canonical(term_key(t)) for t in terms})]
 
 
-def project(source,v,base,*,rows=None):
+def _projection_records(source,v,base,*,rows=None):
     by=defaultdict(lambda:defaultdict(set))
     for a,p,o in (snapshot(source,v) if rows is None else rows): by[a][p].add(o)
     expected={m.aula:m.ocorrencia for m in base.membros} if v==base.versao else {a:o for o,_,a in plan(base,v)}
     require(set(by)==set(expected),'Conjunto de representações incompatível com o original.')
-    # Cache estritamente local à projeção: termos repetidos (salas, turmas,
-    # horários) não precisam de nova serialização canónica em cada aula.
-    # Guardar apenas texto imutável; cada resultado mantém listas independentes.
+    for a,o in sorted(expected.items(),key=lambda x:str(x[1])):
+        d=by.pop(a)
+        require(ADS.Aula in d[RDF.type] and d[ADS.pertenceAVersao]=={v} and d[ADS.representaOcorrencia]=={o}
+                and d[ADS.pertenceAHorario]=={base.horario} and d[ADS.emSemestre]=={base.semestre},'Identidade ou âmbito incoerente.')
+        yield a,o,d
+
+
+def _encoder():
+    # Cache estritamente local: termos repetidos não precisam de nova serialização.
     @lru_cache(maxsize=8192)
     def encoded(terms):
         return tuple(sorted({canonical(term_key(t)) for t in terms}))
-    result={}
-    for a,o in expected.items():
-        d=by[a]
-        require(ADS.Aula in d[RDF.type] and d[ADS.pertenceAVersao]=={v} and d[ADS.representaOcorrencia]=={o}
-                and d[ADS.pertenceAHorario]=={base.horario} and d[ADS.emSemestre]=={base.semestre},'Identidade ou âmbito incoerente.')
-        result[str(o)]={'aula':str(a),'campos':{str(p).split('#')[-1]:[json.loads(k) for k in encoded(frozenset(d[p]))] for p in FIELDS}}
-    return result
+    return encoded
+
+
+def project(source,v,base,*,rows=None):
+    encoded=_encoder()
+    return {str(o):{'aula':str(a),'campos':{str(p).split('#')[-1]:[json.loads(k) for k in encoded(frozenset(d[p]))] for p in FIELDS}}
+            for a,o,d in _projection_records(source,v,base,rows=rows)}
+
+
+def _frozen_hash(source,v,base,original=None):
+    """Mesmo SHA256 de digest(project(...)), sem materializar o JSON inteiro.
+
+    Os campos são arrays JSON de termos canónicos; concatenar os valores já
+    codificados evita descodificar e recodificar cada sala, turma, etc.
+    """
+    encoded=_encoder()
+    fields=sorted((str(p).split('#')[-1],p) for p in FIELDS)
+    keys=[canonical(k)+':' for k,p in fields]
+    immutable=[j for j,(_,p) in enumerate(fields) if p not in MUTABLE]
+    kept={} if original is None else None
+    h=sha256(); h.update(b'{');first=True
+    for a,o,d in _projection_records(source,v,base):
+        terms=['['+','.join(encoded(frozenset(d[p])))+']' for _,p in fields]
+        identity=str(o); values=tuple(terms[j] for j in immutable)
+        if original is None: kept[identity]=values
+        else: require(original.get(identity)==values,'Atributo não editável divergente da origem: '+identity)
+        record=canonical(identity)+':{"aula":'+canonical(str(a))+',"campos":{'+','.join(k+v for k,v in zip(keys,terms))+'}}'
+        if not first: h.update(b',')
+        first=False;h.update(record.encode('utf-8'))
+    h.update(b'}')
+    return h.hexdigest(),kept
+
+
+class FrozenComparison:
+    """Prova estrutural de submissão, sem construir uma lista de diferenças.
+
+    Só para uma operação com fonte estável (mesma precondição de compare).
+    Conserva no máximo uma origem; nenhuma cache entre tarefas.
+    """
+    def __init__(self, source):
+        self.source=source
+        self._base=None
+        self._original=None
+        self._sha=None
+
+    def base(self, origin):
+        if self._base is None or self._base.versao!=origin:
+            self._base=inspect(self.source,origin)
+            self._original=None
+            self._sha=None
+        return self._base
+
+    def hashes(self, source, left, right, *, limite=1):
+        require(source is self.source,'Fonte de prova diferente.')
+        a,b=iri(left),iri(right); require(a!=b,'Seleciona duas versões diferentes.')
+        ar,ah=root(source,a); br,bh=root(source,b)
+        require(a==ar==br and ah==bh,'Versões de origens ou horários diferentes.')
+        base=self.base(ar); require(base.elegivel and base.horario==ah,'Âmbito semestral incompatível.')
+        if self._original is None:
+            self._sha,self._original=_frozen_hash(source,ar,base)
+        side,_=_frozen_hash(source,b,base,self._original)
+        return {'sha256_esquerda':self._sha,'sha256_direita':side}
 
 
 def compare_snapshot(source, left, right):

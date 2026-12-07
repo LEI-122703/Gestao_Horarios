@@ -16,13 +16,13 @@
   </div>
   {{ filters(catalog, criteria, options, 'lista') }}
   {% if data.itens %}
-  <div class="table-wrap" tabindex="0" role="region" aria-label="Aulas da versão selecionada"><table>
-    <thead><tr>{% for header in ['Data', 'Início', 'Fim', 'Unidade curricular', 'Turno', 'Turma', 'Sala', 'Inscritos', 'Docentes atribuídos', 'Detalhe'] %}<th scope="col">{{ header }}</th>{% endfor %}</tr></thead>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Aulas da versão selecionada"><table class="lesson-table">
+    <thead><tr>{% for header in ['Data', 'Início', 'Fim', 'Unidade curricular', 'Turno', 'Turma', 'Sala', 'Inscritos', 'Docentes atribuídos', 'Detalhe'] %}<th scope="col"{% if header not in ('Unidade curricular', 'Docentes atribuídos') %} class="compact-cell"{% endif %}>{{ header }}</th>{% endfor %}</tr></thead>
     <tbody>{% for item in data.itens %}<tr>
       {% for field, column in [('data','Data'),('inicio','Início'),('fim','Fim'),('uc','Unidade curricular'),('turno','Turno'),
         ('turma','Turma'),('sala','Sala'),('inscritos','Inscritos'),('docentes_atribuidos','Docentes atribuídos')] %}
-      <td data-label="{{ column }}">{{ cell(item, field) }}</td>{% endfor %}
-      <td><a class="row-link" href="{{ url_for('calendar.lesson', versao=catalog.version.id | short, aula=item.id | short, retorno=retorno) }}">Ver aula</a></td>
+      <td data-label="{{ column }}"{% if field not in ('uc', 'docentes_atribuidos') %} class="compact-cell"{% endif %}>{{ cell(item, field) }}</td>{% endfor %}
+      <td class="compact-cell" data-label="Detalhe"><a class="row-link" href="{{ url_for('calendar.lesson', versao=catalog.version.id | short, aula=item.id | short, retorno=retorno) }}">Ver aula</a></td>
     </tr>{% endfor %}</tbody>
   </table></div>
   {% else %}{{ empty('Nenhuma aula encontrada', 'Experimente alterar os filtros ou selecionar outra versão.') }}{% endif %}

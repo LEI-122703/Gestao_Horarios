@@ -10,7 +10,7 @@
   <div class="table-wrap" tabindex="0" role="region" aria-label="Catálogo de salas"><table>
     <thead><tr><th scope="col">Sala</th><th scope="col">Edifício</th><th scope="col">Capacidade normal</th><th scope="col">Capacidade de exame</th><th scope="col">Características</th><th scope="col">Horários</th></tr></thead>
     <tbody>{% for item in data.itens %}<tr>
-      <th scope="row">{{ cell(item, 'nome') }}</th>
+      <th scope="row" class="room-code">{{ cell(item, 'nome') }}</th>
       {% for field in ('edificio', 'capacidade_normal', 'capacidade_exame', 'caracteristicas') %}<td>{{ cell(item, field) }}</td>{% endfor %}
       <td><a class="row-link" href="{{ url_for('web.lessons', sala=item.id) }}">Ver aulas {{ icon('next') }}</a></td>
     </tr>{% endfor %}</tbody>
