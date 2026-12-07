@@ -1,7 +1,7 @@
 # ADS — Gestão de horários do ISCTE
 
 Aplicação académica para consultar, alterar e avaliar horários e acompanhar
-pedidos de mudança de sala. Usa dados do ISCTE de 2022/2023 e preserva a
+pedidos de mudança de sala. Usa dados do ISCTE-IUL de 2022/2023 e preserva a
 identidade das ocorrências entre versões.
 
 - **R2** — Consultar horários, editar rascunhos autorizados e acompanhar
