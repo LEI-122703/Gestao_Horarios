@@ -5,15 +5,17 @@ A classificação mede qualidade observada; nunca aprova/publica uma versão.
 """
 import argparse
 import gc
-import hashlib
 import json
+import re
 from fractions import Fraction
+from rdflib import Graph
 from pathlib import Path
 import sys
 from . import avaliacoes_versionadas as a, indicadores_qualidade as i
 from . import criterios_qualidade as q, politicas_qualidade as p
-from .bases_variantes import inspect, meta, prop, single
-from .servicos_diferencas import root
+from .bases_variantes import meta, prop, single
+from .qualidade_hash import graph_hash
+from .servicos_diferencas import root, FrozenComparison
 from .servicos_avaliacoes import Avaliacoes
 from .autenticacao import NaoAutorizado
 from .cliente_fuseki import FusekiError
@@ -79,27 +81,46 @@ def _metadata_reasons(items):
     return sorted(set(reasons)),refs
 
 
-def _source_proof(source,items):
+def _current_projection(source,version):
+    # Mesmo WHERE do motor 4F, com transporte N-Triples em vez de JSON SPARQL.
+    # Não altera o motor histórico nem os termos RDF usados no hash.
+    construct=getattr(source,'construct_triples',None)
+    if not callable(construct): return a.m.project(source,version)
+    query=a.m.snapshot_query(version).replace('SELECT DISTINCT ?s ?p ?o WHERE {','CONSTRUCT { ?s ?p ?o } WHERE {',1)
+    graph=Graph()
+    # O transporte operacional exige que o texto comece por CONSTRUCT.
+    query=query[query.index('CONSTRUCT'):]
+    # Expandir o prefixo do motor antes do envio (o WHERE é fixo e interno).
+    query=re.sub(r'\bads:([A-Za-z][A-Za-z0-9_]*)',lambda m:a.ADS[m.group(1)].n3(),query)
+    for triple in construct(query): graph.add(triple)
+    return graph
+
+
+def _source_proof(source,items,progress=None):
     """Verify same archived root and frozen versions, then match every package
     projection to the current trusted source. Exclusive references are thereby
     checked too, without requiring identical sets of rooms in both variants.
     No cross-query snapshot isolation: source must remain quiescent.
     """
     roots=[]; proofs={}; reasons=[]
+    comparison=FrozenComparison(source)
     for item in items:
         v=a.m.version_iri(item.proveniencia['referencia']['versao']); key=str(v)
         try:
-            parent,h=root(source,v); base=inspect(source,parent)
+            if progress: progress(f'A confirmar a origem de {key}.')
+            parent,h=root(source,v); base=comparison.base(parent)
             if not base.elegivel or h!=base.horario or {m.ocorrencia for m in base.membros}!=item.ocorrencias:
                 raise ValueError('Origem ou ocorrências incompatíveis.')
             if item.proveniencia['ambito']['semestres_aulas']!=[str(base.semestre)] or item.proveniencia['ambito']['horario_versao']!=[str(h)]:
                 raise ValueError('Âmbito da avaliação diferente da origem.')
-            frozen=Avaliacoes(None,source)._immutable(v)
+            if progress: progress(f'A confirmar o conteúdo submetido de {key}.')
+            frozen=Avaliacoes(None,source)._immutable(v,compare_version=comparison.hashes)
             info=meta(source,v,{'autor':prop('criadaPor','criouVersao'),'estado':prop('estadoVersao')})
             author=str(single(info['autor'],'Autor')) if v!=parent else None
             status=str(single(info['estado'],'Estado')).split('#estado-')[-1]
-            projection=a.m.project(source,v)
-            actual=hashlib.sha256(a.projection_bytes(projection)).hexdigest()
+            if progress: progress(f'A verificar a projeção atual de {key}.')
+            projection=_current_projection(source,v)
+            actual=graph_hash(projection)
             del projection; gc.collect()
             if actual!=item.proveniencia['referencia']['projecao_sha256']:
                 raise ValueError('Projeção atual diverge da avaliação.')
@@ -165,13 +186,17 @@ def comparar_pacotes(source,pacotes,*,historico,revisao,progress=None):
     paths=[Path(x).resolve() for x in pacotes]
     if not 2<=len(paths)<=MAX_PROPOSTAS or len(set(paths))!=len(paths): raise ValueError('Selecionar 2 a 10 pacotes distintos.')
     reader=ReadOnly(source)
-    items=[i.calcular(path,client=reader,progress=progress) for path in paths]
+    items=[]
+    for index,path in enumerate(paths,1):
+        if progress: progress(f'Pacote {index}/{len(paths)}: {path.name}.')
+        items.append(i.calcular(path,client=reader,progress=progress))
     items.sort(key=lambda x:(x.proveniencia['referencia']['versao'],x.proveniencia['execucao']))
     reasons,refs=_metadata_reasons(items)
     proofs={}
     if not reasons:
         if progress: progress('A confirmar origem, submissão e projeções atuais na fonte de referência.')
-        proofs,failures=_source_proof(reader,items); reasons.extend(failures)
+        proofs,failures=_source_proof(reader,items,progress=progress); reasons.extend(failures)
+    if progress: progress('A calcular a classificação e a cobertura comum.')
     return _report(items,rows[revisao-1],proofs,reasons,refs)
 
 

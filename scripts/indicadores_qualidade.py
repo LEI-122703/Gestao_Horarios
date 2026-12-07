@@ -5,6 +5,7 @@ entre versões e a política de pesos pertencem às fases seguintes.
 """
 import argparse
 import gc
+from datetime import datetime
 import json
 import sys
 from dataclasses import dataclass
@@ -14,6 +15,7 @@ from types import MappingProxyType
 from rdflib import URIRef, RDF, RDFS, Literal
 from . import avaliacoes_versionadas as a, publicar_avaliacoes_fuseki as p
 from . import criterios_qualidade as q
+from .qualidade_hash import graph_hash, file_hash
 from .cliente_fuseki import FusekiClient, FusekiError
 
 m=a.m
@@ -105,6 +107,29 @@ class Indicadores:
                 'criterios':metrics(self.metricas),'viabilidade':metrics(self.viabilidade)}
 
 
+def _reexecutar(dest, manifest, rows, progress):
+    """Mesmo contrato 4F de replay, conservando o delta verificado para as métricas.
+
+    O produtor 4F e o motor são deliberadamente intocados: os seus hashes
+    constam dos pacotes históricos. A igualdade é de manifesto e de todas as
+    linhas NT ordenadas (incluindo multiplicidade), não apenas de contagens.
+    """
+    run=p.run_iri(manifest['execucao'])
+    when=datetime.fromisoformat(manifest['data_execucao'])
+    if when.tzinfo is None: raise ValueError('Data de execução sem fuso horário.')
+    source=a.parse_exact_nt(dest/'projecao.nt')
+    if progress: progress('A reexecutar as regras e a validar o delta RDF.')
+    graph,projection,actual=a.build(source,manifest['referencia']['versao'],rows,
+        str(run)[len(p.RUN_PREFIX):],catalog_path=dest/'catalogo.csv' if manifest['referencia']['catalogo_sha256'] is not None else None,now=when)
+    del projection
+    if progress: progress('A comparar o manifesto e todas as linhas RDF da reexecução.')
+    if actual!={k:v for k,v in manifest.items() if k!='ficheiros_sha256'} or file_hash(dest/'avaliacao.nt')!=graph_hash(graph):
+        raise ValueError('A reexecução diverge do pacote original.')
+    if progress: progress('A reconstruir as identidades e referências da projeção histórica.')
+    snapshot=m.load_snapshot(source,manifest['referencia']['versao'])
+    return snapshot,graph
+
+
 def calcular(dest, *, client=None, progress=None):
     """Reexecução obrigatória; confirmação de publicação opcional, só leitura.
 
@@ -113,26 +138,26 @@ def calcular(dest, *, client=None, progress=None):
     """
     dest=Path(dest)
     manifest=a.read_json(dest/'manifesto.json')
-    if progress: progress("A verificar e reexecutar o pacote original.")
-    a.verify_package(dest,replay=True)
+    if progress: progress('A verificar os hashes e a cadeia de revisões do pacote original.')
+    a.verify_package(dest)
     rows=a.validate_history(a.read_json(dest/'revisoes.json'))
     config=rows[-1]['configuracao']
-    if progress: progress("A reconstruir as identidades e referências da projeção histórica.")
-    source=a.parse_exact_nt(dest/'projecao.nt')
-    snapshot=m.load_snapshot(source,manifest['referencia']['versao'])
-    del source; gc.collect()
+    snapshot,graph=_reexecutar(dest,manifest,rows,progress)
+    gc.collect()
     refs=referencias(snapshot)
-    if progress: progress("A agregar os resultados verificados por ocorrência.")
-    graph=a.parse_exact_nt(dest/'avaliacao.nt')
+    if progress: progress('A agregar os resultados verificados por ocorrência.')
     results=resultados_pacote(graph,manifest,config,snapshot)
+    # Replay já confirmou todas as linhas NT (incluindo multiplicidade).
+    # Reutilizar os termos do delta, em vez de analisar novamente o ficheiro.
+    fp=p.fingerprint_graph(graph) if client is not None else None
     del graph; gc.collect()
     by_rule={rule:q.agregar(snapshot,rule,items) for rule,items in results.items()}
+    del results
     metrics={key:(q.ausencia_sala(snapshot) if rule is None else by_rule.get(rule)) for key,rule in q.CRITERIOS.items()}
     viability={rule:by_rule.get(rule) for rule in q.VIABILIDADE}
-    # Inclui todas as regras obrigatórias, mesmo se também forem critérios.
     viability.update({rule:by_rule[rule] for rule,nature in config['regras'].items() if nature=='obrigatoria'})
-    if progress and client is not None: progress("A confirmar a publicação no Fuseki (só leitura).")
-    publication=p.verify(client,dest) if client is not None else None
+    if progress and client is not None: progress('A confirmar o registo e a impressão digital RDF local e remota (só leitura).')
+    publication=p._verify_registered(client,manifest,rows,fp,progress=progress) if client is not None else None
     a.verify_package(dest)
     if a.read_json(dest/'manifesto.json')!=manifest: raise ValueError('Manifesto alterado durante a leitura.')
     metadata={key:manifest[key] for key in ('execucao','data_execucao','revisao','configuracao_sha256','referencia','mecanismo','motor_sha256','produtor_sha256','modelo_sha256')}

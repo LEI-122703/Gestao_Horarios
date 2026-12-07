@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 from datetime import datetime
+from functools import lru_cache
 from decimal import Decimal
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -58,6 +59,20 @@ class Integrity:
     def __init__(self, graph):
         self.graph = graph
         self.issues = []
+        # Grafo estável durante uma validação. Cache por instância, nunca global.
+        self._parents = lru_cache(maxsize=256)(self._class_parents)
+        self._target_types = lru_cache(maxsize=32768)(self._read_target_types)
+        self._lesson_versions = lru_cache(maxsize=32768)(
+            lambda lesson: frozenset(self.values(lesson, 'pertenceAVersao', 'incluiAulaNaVersao')))
+        self._used_rules = lru_cache(maxsize=128)(
+            lambda run: frozenset(self.values(run, 'usaConfiguracaoRegra')))
+
+    def _class_parents(self, cls):
+        return frozenset(self.graph.transitive_objects(cls, RDFS.subClassOf))
+
+    def _read_target_types(self, target):
+        return frozenset(parent for cls in self.graph.objects(target, RDF.type)
+                         if isinstance(cls, URIRef) for parent in self._parents(cls))
 
     def issue(self, code, node, detail):
         self.issues.append((code, str(node), detail))
@@ -222,7 +237,7 @@ class Integrity:
                 if status != VIOLACAO or self.values(violation, 'violaRegra', 'temViolacaoDaRegra') != {owners.get(config)}:
                     self.issue('evidencia-da-violacao', node, 'a violação deve corresponder ao estado e à identidade da regra')
             if run is not None and config is not None:
-                if config not in self.values(run, 'usaConfiguracaoRegra'):
+                if config not in self._used_rules(run):
                     self.issue('regra-do-resultado', node, 'esta revisão não foi utilizada na execução')
                 if scope is not None:
                     keys.append((node, (str(run), str(config), str(scope))))
@@ -234,7 +249,7 @@ class Integrity:
             involved = self.values(violation, 'violacaoDaAula', 'temViolacao') if violation is not None else set()
             if version is not None:
                 if (targets & versions) - {version} or any(
-                    self.values(lesson, 'pertenceAVersao', 'incluiAulaNaVersao') != {version}
+                    self._lesson_versions(lesson) != {version}
                     for lesson in (targets & lessons) | involved
                 ):
                     self.issue('versao-do-resultado', node, 'pelo menos uma entidade pertence a outra versão')
@@ -248,8 +263,7 @@ class Integrity:
         if not any(self.graph.predicate_objects(target)):
             self.issue('entidade-avaliada-inexistente', result, f'{target} não está descrito no grafo')
             return
-        types = {parent for cls in self.graph.objects(target, RDF.type) if isinstance(cls, URIRef)
-                 for parent in self.graph.transitive_objects(cls, RDFS.subClassOf)}
+        types = self._target_types(target)
         if not types & allowed:
             self.issue('tipo-da-entidade-avaliada', result, f'{target} exige um tipo de domínio compatível com a regra')
         if not str(target).startswith(str(ADS)):
@@ -259,7 +273,7 @@ class Integrity:
                            f'{target} exige um IRI HTTP(S) e uma fonte HTTP(S) explícita em dcterms:source')
         if version is not None and ADS.OcorrenciaAula in types:
             representations = self.values(target, 'temRepresentacao', 'representaOcorrencia') & lessons
-            if not any(self.values(lesson, 'pertenceAVersao', 'incluiAulaNaVersao') == {version}
+            if not any(self._lesson_versions(lesson) == {version}
                        for lesson in representations):
                 self.issue('versao-do-resultado', result, f'{target} não tem representação na versão da execução')
 
@@ -351,7 +365,12 @@ def validate_evaluations(graph):
         explicit_members(graph, ADS.OcorrenciaAula), owners, active)
     check.check_results(runs, owners, explicit_members(graph, ADS.Aula), explicit_members(graph, ADS.Violacao), versions)
     check.check_quality(runs, run_policies, global_values, criteria, versions, chosen, positive)
-    return sorted(check.issues)
+    result = sorted(check.issues)
+    # Evitar ciclos de referência e libertar grafos grandes imediatamente.
+    for cache in (check._parents, check._target_types, check._lesson_versions, check._used_rules):
+        cache.cache_clear()
+    del check._parents, check._target_types, check._lesson_versions, check._used_rules
+    return result
 
 
 def comparison_reasons(graph, left, right):
