@@ -15,6 +15,7 @@ from scripts.servicos_avaliacoes import AuditoriaIncerta
 
 
 OPERATIONS = {
+    'estado_variante': 'Preparar transição de variante',
     'criar_variante': 'Criar variante', 'submeter_variante': 'Submeter variante',
     'publicar_versao': 'Publicar versão', 'avaliar_publicar': 'Publicar avaliação',
     'comparar_variantes': 'Comparar estrutura', 'comparar_qualidade': 'Comparar qualidade',
@@ -28,7 +29,7 @@ DIRECT = {'atualizar_aula', 'registar_configuracao', 'registar_politica_qualidad
 REQUIRED_RESULT = {'criar_variante': 'versao', 'submeter_variante': 'versao', 'publicar_versao': 'versao',
                    'avaliar_publicar': 'execucao', 'comparar_qualidade': 'id',
                    'analisar_pedido': 'pedido', 'decidir_pedido': 'pedido', 'aplicar_pedido': 'pedido'}
-READ_JOBS = {'comparar_variantes', 'comparar_qualidade'}
+READ_JOBS = {'comparar_variantes', 'comparar_qualidade', 'estado_variante'}
 STATES = {
     'pendente': 'Pendente', 'execucao': 'Em execução', 'concluida': 'Concluída',
     'falhou': 'Falhou', 'incerta': 'Resultado não confirmado',
@@ -134,7 +135,8 @@ class Jobs:
     @staticmethod
     def _blocked(db):
         return db.execute("SELECT j.id FROM jobs j LEFT JOIN job_details d ON j.id=d.id WHERE "
-                          "status='incerta' AND reconciled IS NULL AND operation NOT IN (?,?) LIMIT 1",
+                          "status='incerta' AND reconciled IS NULL AND operation NOT IN ("
+                          + ",".join("?" for _ in READ_JOBS) + ") LIMIT 1",
                           tuple(sorted(READ_JOBS))).fetchone() is not None
 
     def blocked(self):
@@ -240,7 +242,11 @@ class Jobs:
                 or not all(output.get(key) for key in ('sha256_esquerda','sha256_direita','esquerda','direita','horario'))
             ):
                 raise EscritaIncerta('Comparação sem prova de conteúdo completa.')
-            result = output if operation == 'comparar_variantes' else {
+            if operation == 'estado_variante' and (output.get('versao') != args[0]
+                    or not isinstance(output.get('etag'), str) or len(output['etag']) != 64
+                    or output.get('estado') not in ('rascunho','proposta','em-vigor','arquivada')):
+                raise ValueError('Captura de variante incompleta.')
+            result = output if operation in ('comparar_variantes', 'estado_variante') else {
                 key: output[key] for key in ('id', 'versao', 'execucao', 'pedido') if key in output
             }
         except (EscritaIncerta, AuditoriaIncerta):

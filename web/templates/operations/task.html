@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "components/ui.html" import technical with context %}
+{% from "operations/forms.html" import guard with context %}
 {% block content %}
 <header class="page-heading"><h1>{{ title }}</h1><p><a href="{{ url_for('ops.tasks') }}">Histórico de tarefas</a></p></header>
 <section class="panel panel-body" {% if job.status in ('pendente','execucao') %}data-job-status="{{ url_for('ops.task_status', ident=job.id) }}"{% endif %}>
@@ -9,7 +10,14 @@
   {% if job.reconciled %}<p>Reconciliação registada em {{ job.reconciled | data_hora }}.</p>{% endif %}
   {% if job.status in ('pendente','execucao') %}<p>Pode sair desta página e consultar o resultado mais tarde.</p><a href="{{ url_for('ops.task', ident=job.id) }}">Atualizar estado</a>{% endif %}
   {% if result %}
-  {% if job.operation == 'comparar_variantes' %}
+  {% if job.operation == 'estado_variante' %}
+    <p>Validação integral concluída: {{ number(result.aulas) }} aulas. Estado capturado: {{ result.estado }}.</p>
+    {% for action in transition_actions %}<form method="post" action="{{ url_for('ops.transition', ident=result.versao | short, action=action) }}"
+      data-confirm="{{ 'Submeter fecha a edição deste rascunho. Pretende continuar?' if action == 'submeter' else 'Publicar esta proposta altera a versão em vigor deste horário. Pretende continuar?' }}">
+      {{ guard() }}<input type="hidden" name="etag" value="{{ result.etag }}">
+      <button class="button primary">{{ 'Submeter proposta' if action == 'submeter' else 'Publicar versão' }}</button>
+    </form>{% else %}<p>Não há transições autorizadas para o estado capturado.</p>{% endfor %}
+  {% elif job.operation == 'comparar_variantes' %}
     <dl class="aside-metrics"><div><dt>Iguais</dt><dd>{{ number(result.iguais) }}</dd></div><div><dt>Alteradas</dt><dd>{{ number(result.alteradas) }}</dd></div><div><dt>Comparadas</dt><dd>{{ number(result.ocorrencias) }}</dd></div></dl>
     {% if result.captura %}<p class="muted">Comparação de {{ result.captura | data_hora }}. Para comparar o estado atual, inicie uma nova comparação.</p>
     {% else %}<p class="muted">Registo anterior à paginação persistente. Inicie uma nova comparação para consultar outras páginas.</p>{% endif %}

@@ -9,12 +9,11 @@
   <dl class="facts"><div><dt>Autor</dt><dd>{% for entry in variant.campos.autor %}{{ people.get(entry.valor) or entry.rotulos | join(' · ') or 'Autor sem designação' }}{% else %}Origem importada{% endfor %}</dd></div>
   <div><dt>Data registada</dt><dd>{% for entry in variant.campos.criada %}{{ entry.valor | data_hora }}{% else %}Sem dados{% endfor %}</dd></div></dl>
   {% if schedule %}<p class="panel-body"><a href="{{ url_for('web.lessons', horario=schedule, versao=variant.id, vista='lista') }}">Consultar aulas desta versão</a></p>{% endif %}
-  {% if state %}<div class="panel-body form-actions">
-    {% for action in actions %}<form method="post" action="{{ url_for('ops.transition', ident=ident, action=action) }}"
-      data-confirm="{{ 'Submeter fecha a edição deste rascunho. Pretende continuar?' if action == 'submeter' else 'Publicar esta proposta altera a versão em vigor deste horário. Pretende continuar?' }}">
-      {{ guard() }}<input type="hidden" name="etag" value="{{ state.etag }}">
-      <button class="button primary">{{ 'Submeter proposta' if action == 'submeter' else 'Publicar versão' }}</button>
-    </form>{% endfor %}
+  {% if actions %}<div class="panel-body">
+    <p>A validação integral pode demorar em horários grandes. É executada pelo trabalhador antes de confirmar a transição.</p>
+    <form method="post" action="{{ url_for('ops.prepare_variant', ident=ident) }}">
+      {{ guard() }}<button class="button primary">Preparar {{ 'submissão' if 'submeter' in actions else 'publicação' }}</button>
+    </form>
   </div>{% endif %}
 </section>
 {{ technical([('Versão',variant.id),('Identificador', (variant | values('identificador')) | join(' · '))]) }}

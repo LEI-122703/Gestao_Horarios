@@ -139,8 +139,13 @@ def outgoing(source,nodes):
 class Variantes:
     def __init__(self,contas,source): self.contas=contas; self.source=source
 
-    def criar(self,token,origem,*,nome):
+    def criar(self,token,origem,*,nome,simulacao=None):
         principal=self.contas.exigir(token,Acao.PROPOR)
+        if simulacao is not None:
+            self.contas.exigir(token,Acao.CONFIGURAR)
+            from .criar_cenario_demonstracao import PREFIX, verify_creation
+            if not isinstance(nome,str) or not nome.startswith(PREFIX):
+                raise ValueError('Identificar explicitamente os dados simulados.')
         if not isinstance(nome,str) or not 1<=len(nome.strip())<=120 or any(ord(c)<32 or 127<=ord(c)<=159 or 0xD800<=ord(c)<=0xDFFF for c in nome):
             raise ValueError('Nome da variante inválido.')
         if getattr(self.source,'allow_update',True) is False: raise ValueError('Backend de leitura.')
@@ -156,6 +161,15 @@ class Variantes:
         mapping=plan(base,target); nodes={target}|{a for _,_,a in mapping}
         event=AUD['evento-'+uuid4().hex]; instant=datetime.now(timezone.utc).isoformat()
         new=create_rows(base,mapping,rows,target,actor,nome.strip(),code,instant)
+        demo_guard=None
+        if simulacao is not None:
+            simulation_hash=verify_creation(self.source,base,rows,simulacao)
+            demo_guard=f'FILTER NOT EXISTS {{ ?demo a {term(ADS.VersaoHorario)} ; {term(RDFS.label)} ?dl . FILTER(STR(?dl)={term(Literal(nome.strip()))}) }}'
+            if not self.source.ask('ASK { '+demo_guard+' }'):
+                raise ValueError('Cenário demonstrativo já existente.')
+            for occurrence,old,a in mapping:
+                teacher=simulacao.get(str(occurrence))
+                if teacher is not None: new.add((a,ADS.lecionadaPor,iri(teacher)))
         author=actor_triples(actor); current=outgoing(self.source,{actor})
         if current and not compatible_actor(actor,current): raise BaseInvalida('IRI de autor já utilizado com dados incompatíveis.')
         stage=None
@@ -168,6 +182,7 @@ class Variantes:
             guards=exact_guards(ps,meta)+snapshot_guards(v,rows)
         guards += [f'FILTER NOT EXISTS {{ ?other {prop("versaoDe","temVersao")} {term(base.horario)} ; {term(ADS.tipoVersao)} {term(ADS["tipo-original-importada"])} . FILTER(!sameTerm(?other,{term(v)})) }}',
                    f'FILTER NOT EXISTS {{ ?other {term(ADS.identificadorVersao)} ?code . FILTER(STR(?code)={term(Literal(code))}) }}',collision_guard({event} if stage else nodes|{event}|({actor} if not current else set()),excluded=stage.graphs if stage else (),subjects_graph=new_graph if stage else None)]
+        if demo_guard: guards.append(demo_guard)
         if current:
             author_ps={'pessoa':f'{term(actor)} {term(RDF.type)} ?v','id':f'{term(actor)} {term(ADS.identificadorPessoa)} ?v'}
             guards+=exact_guards(author_ps,{'pessoa':{o for s,p,o in current if p==RDF.type},'id':{o for s,p,o in current if p==ADS.identificadorPessoa}})
@@ -176,10 +191,14 @@ class Variantes:
                  'instante':instant,'aulas':len(mapping),'sha256_base':base.sha256,
                  'sha256_campos_origem':digest([list(map(term,t)) for t in ordered(rows)]),
                  'sha256_criacao':digest([list(map(term,t)) for t in ordered(new)])}
+        if simulacao is not None:
+            payload.update(simulacao_docentes=True,atribuicoes_simuladas=len(simulacao),sha256_atribuicoes=simulation_hash)
         audit=f'{term(event)} a {term(AUD.Criacao)} ; {term(AUD.dados)} {term(Literal(canonical(payload)))} .'
         conditions='\n'.join(guards)
         if not self.source.ask('ASK { '+conditions+' }'): raise ConflitoAtualizacao('Base alterada ou colisão de identidades.')
         if self.contas.exigir(token,Acao.PROPOR).pessoa!=principal.pessoa: raise NaoAutorizado('Identidade alterada.')
+        if simulacao is not None:
+            self.contas.exigir(token,Acao.CONFIGURAR)
         # Sem DELETE; só sujeitos novos e autor validado. Evento na mesma transação.
         if stage:
             # A subconsulta materializa uma única autorização antes de ler o delta.

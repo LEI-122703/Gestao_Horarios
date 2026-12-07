@@ -3,6 +3,9 @@
 Duração indicativa de **12 minutos**, ajustável ao tempo atribuído pelo docente.
 Use uma cópia operacional de `s2` com 33 aulas. A prova de escala s1 fica
 disponível como evidência previamente validada.
+Para mostrar R08/R09 com dados explicitamente simulados em s1, consulte
+[o cenário docente e de mancha horária](cenario_demonstracao_docentes.md).
+Prepare essas avaliações antecipadamente e conserve o ensaio rápido s2.
 
 ## Preparação
 
